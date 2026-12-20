@@ -17,7 +17,9 @@
         "choices": [],
         "answer": "71",
         "hint": "Start at 82 and move two steps right.",
-        "why": "Index 2 is the third position. The first three indices are 0, 1 and 2."
+        "why": "Index 2 is the third position. The first three indices are 0, 1 and 2.",
+        "id": "arrays.index:0",
+        "guide": "Where does counting begin?"
       },
       {
         "prompt": "What will Python print?",
@@ -37,7 +39,9 @@
         ],
         "answer": "88",
         "hint": "The first score is at index 0.",
-        "why": "Three steps from 82 lands on 88."
+        "why": "Three steps from 82 lands on 88.",
+        "id": "arrays.index:1",
+        "guide": "Which item is one step from the first?"
       },
       {
         "prompt": "What happens at index 5?",
@@ -57,7 +61,9 @@
         ],
         "answer": "IndexError",
         "hint": "Compare the number of scores with the last index.",
-        "why": "Five items have indices 0 through 4. Python raises IndexError beyond that range."
+        "why": "Five items have indices 0 through 4. Python raises IndexError beyond that range.",
+        "id": "arrays.index:2",
+        "guide": "How many indices are there before 5?"
       },
       {
         "prompt": "Fill the gap to change the third score to 100.",
@@ -77,7 +83,9 @@
         ],
         "answer": "2",
         "hint": "Count positions from zero.",
-        "why": "Assignment replaces the item at index 2. The list still has five scores."
+        "why": "Assignment replaces the item at index 2. The list still has five scores.",
+        "id": "arrays.index:3",
+        "guide": "Which part of an assignment chooses the position?"
       },
       {
         "prompt": "A new list has 100 scores. What is its last non-negative index?",
@@ -91,7 +99,142 @@
         ],
         "answer": "99",
         "hint": "Subtract one from the length.",
-        "why": "For a non-empty list of length n, the last non-negative index is n − 1."
+        "why": "For a non-empty list of length n, the last non-negative index is n − 1.",
+        "id": "arrays.index:4",
+        "guide": "Try the same question with three scores."
+      }
+    ]
+  },
+  {
+    "id": "arrays.lists",
+    "title": "Arrays and Python lists",
+    "intro": "Think of a row of labelled slots. A fixed array keeps its length. A Python list can grow by allocating more space for references.",
+    "tasks": [
+      {
+        "id": "arrays.lists.grow",
+        "prompt": "What is the new length?",
+        "code": "a = [3, 5]\na.append(8)",
+        "choices": [
+          "2",
+          "3",
+          "8"
+        ],
+        "values": [],
+        "answer": "3",
+        "guide": "Did you add or replace a slot?",
+        "hint": "Count the original two items and the new one.",
+        "why": "append puts one item at the end. The list becomes [3, 5, 8]."
+      },
+      {
+        "id": "arrays.lists.mixed",
+        "prompt": "Can a Python list store these together?",
+        "code": "a = [7, \"hi\", True]",
+        "choices": [
+          "No",
+          "Yes"
+        ],
+        "values": [],
+        "answer": "Yes",
+        "guide": "What does each list slot hold?",
+        "hint": "A slot refers to a Python object.",
+        "why": "The objects can have different types. A typed array usually restricts the element type."
+      },
+      {
+        "id": "arrays.lists.nested",
+        "prompt": "What does len(a) return?",
+        "code": "a = [[1, 2], [3, 4]]",
+        "choices": [
+          "4",
+          "3",
+          "2"
+        ],
+        "values": [],
+        "answer": "2",
+        "guide": "Which brackets form the outer list?",
+        "hint": "Count the inner lists as individual objects.",
+        "why": "The two slots each refer to a list. len counts only the outer slots."
+      },
+      {
+        "id": "arrays.lists.fixed",
+        "prompt": "A fixed array of length 3 is full. How can you store a fourth item while keeping all three?",
+        "code": "[3, 5, 8]",
+        "choices": [
+          "Write at index 3",
+          "Allocate a larger array",
+          "Replace index 2"
+        ],
+        "values": [],
+        "answer": "Allocate a larger array",
+        "guide": "Which indices already hold values?",
+        "hint": "A fixed array has no spare fourth slot.",
+        "why": "Allocate more storage and copy the values. Python lists handle growth for you."
+      }
+    ]
+  },
+  {
+    "id": "arrays.zero",
+    "title": "Positions and offsets",
+    "intro": "An index counts how far you move from the first item. Moving zero steps keeps you at the start.",
+    "tasks": [
+      {
+        "id": "arrays.zero.first",
+        "prompt": "Which value is zero steps from the start?",
+        "code": "a = [6, 9, 4]",
+        "choices": [
+          "9",
+          "4",
+          "6"
+        ],
+        "values": [],
+        "answer": "6",
+        "guide": "Where do you begin?",
+        "hint": "Zero moves means the first item.",
+        "why": "a[0] returns 6."
+      },
+      {
+        "id": "arrays.zero.fourth",
+        "prompt": "Which index selects the fourth letter?",
+        "code": "a = list(\"FORGE\")",
+        "choices": [
+          "4",
+          "3",
+          "5"
+        ],
+        "values": [],
+        "answer": "3",
+        "guide": "How many letters come before G?",
+        "hint": "Subtract one from the position.",
+        "why": "The fourth item has three items before it."
+      },
+      {
+        "id": "arrays.zero.empty",
+        "prompt": "Which index is valid here?",
+        "code": "a = []",
+        "choices": [
+          "None",
+          "0",
+          "-1"
+        ],
+        "values": [],
+        "answer": "None",
+        "guide": "How many items are present?",
+        "hint": "Even negative indices need an item.",
+        "why": "An empty list has no valid item indices."
+      },
+      {
+        "id": "arrays.zero.range",
+        "prompt": "Which indices does the loop visit?",
+        "code": "for i in range(3):\n    print(i)",
+        "choices": [
+          "1, 2, 3",
+          "0, 1, 2, 3",
+          "0, 1, 2"
+        ],
+        "values": [],
+        "answer": "0, 1, 2",
+        "guide": "What is the first value of range?",
+        "hint": "The stop value is excluded.",
+        "why": "range(3) gives exactly the three offsets of a three-item list."
       }
     ]
   },
@@ -113,7 +256,9 @@
         "choices": [],
         "answer": "90",
         "hint": "Start on the far right.",
-        "why": "The last item is a[-1], even if the list grows."
+        "why": "The last item is a[-1], even if the list grows.",
+        "id": "arrays.reverse:0",
+        "guide": "Which end does a minus sign count from?"
       },
       {
         "prompt": "Select the second score from the end.",
@@ -128,7 +273,9 @@
         "choices": [],
         "answer": "88",
         "hint": "Move left once from the final item.",
-        "why": "For five items, −2 and 3 refer to the same position."
+        "why": "For five items, −2 and 3 refer to the same position.",
+        "id": "arrays.reverse:1",
+        "guide": "Which element would −1 select?"
       },
       {
         "prompt": "Which item changes?",
@@ -143,7 +290,9 @@
         "choices": [],
         "answer": "82",
         "hint": "Try adding the length to −5.",
-        "why": "For a five-item list, −5 maps to index 0. Any more negative index is out of bounds."
+        "why": "For a five-item list, −5 maps to index 0. Any more negative index is out of bounds.",
+        "id": "arrays.reverse:2",
+        "guide": "How many places are available?"
       },
       {
         "prompt": "Which expression always gives the last item of a non-empty list?",
@@ -156,7 +305,426 @@
         ],
         "answer": "a[-1]",
         "hint": "Negative zero is zero.",
-        "why": "a[-1] counts from the end. a[len(a)] is one past the final element."
+        "why": "a[-1] counts from the end. a[len(a)] is one past the final element.",
+        "id": "arrays.reverse:3",
+        "guide": "What happens if the list grows?"
+      }
+    ]
+  },
+  {
+    "id": "arrays.update",
+    "title": "Read and update",
+    "intro": "Indexing reads a slot. Assignment changes what that slot holds. The rest of the list stays in place.",
+    "tasks": [
+      {
+        "id": "arrays.update.read",
+        "prompt": "What does x hold?",
+        "code": "a = [2, 5, 8]\nx = a[1]",
+        "choices": [
+          "1",
+          "5",
+          "8"
+        ],
+        "values": [],
+        "answer": "5",
+        "guide": "Which position follows index 0?",
+        "hint": "Read the second slot.",
+        "why": "The index is 1 and the value there is 5."
+      },
+      {
+        "id": "arrays.update.write",
+        "prompt": "Which list remains?",
+        "code": "a = [2, 5, 8]\na[1] = 7",
+        "choices": [
+          "[2, 7, 8]",
+          "[2, 7, 5, 8]",
+          "[7, 5, 8]"
+        ],
+        "values": [],
+        "answer": "[2, 7, 8]",
+        "guide": "Does assignment create room?",
+        "hint": "Replace the value in slot 1.",
+        "why": "The 7 takes the place of 5. No other item moves."
+      },
+      {
+        "id": "arrays.update.inc",
+        "prompt": "What is a[-1] now?",
+        "code": "a = [2, 5, 8]\na[-1] += 3",
+        "choices": [
+          "3",
+          "8",
+          "11"
+        ],
+        "values": [],
+        "answer": "11",
+        "guide": "Which slot does −1 mean?",
+        "hint": "Read 8, then add 3.",
+        "why": "Python writes the sum 11 into the last slot."
+      },
+      {
+        "id": "arrays.update.bounds",
+        "prompt": "What happens on the second line?",
+        "code": "a = [2, 5, 8]\na[3] = 9",
+        "choices": [
+          "Adds 9",
+          "IndexError",
+          "Replaces 8"
+        ],
+        "values": [],
+        "answer": "IndexError",
+        "guide": "Does slot 3 exist?",
+        "hint": "The largest valid index is 2.",
+        "why": "An assignment requires a slot. Use a.append(9) to add a new one."
+      }
+    ]
+  },
+  {
+    "id": "arrays.insert",
+    "title": "Make room for a value",
+    "intro": "Insert before a position. Start moving items at the far right so each value has a free slot waiting for it.",
+    "tasks": [
+      {
+        "id": "arrays.insert.shift",
+        "prompt": "Which value moves first to make room at index 1?",
+        "code": "a = [2, 5, 8]\na.insert(1, 7)",
+        "choices": [
+          "5",
+          "2",
+          "8"
+        ],
+        "values": [],
+        "answer": "8",
+        "guide": "Where is the empty slot?",
+        "hint": "Move the last item before shifting its neighbour.",
+        "why": "Moving 8 first protects it when 5 slides into its old slot."
+      },
+      {
+        "id": "arrays.insert.result",
+        "prompt": "What is a after the insertion?",
+        "code": "a = [2, 5, 8]\na.insert(1, 7)",
+        "choices": [
+          "[2, 7, 8]",
+          "[2, 7, 5, 8]",
+          "[2, 5, 7, 8]"
+        ],
+        "values": [],
+        "answer": "[2, 7, 5, 8]",
+        "guide": "Where was index 1?",
+        "hint": "7 goes before 5.",
+        "why": "The suffix [5, 8] moves right and the length grows by one."
+      },
+      {
+        "id": "arrays.insert.front",
+        "prompt": "How many existing values shift?",
+        "code": "a = [2, 5, 8]\na.insert(0, 7)",
+        "choices": [
+          "3",
+          "0",
+          "1"
+        ],
+        "values": [],
+        "answer": "3",
+        "guide": "Which items are at or beyond 0?",
+        "hint": "The entire list follows the new value.",
+        "why": "All three existing values move one slot to the right."
+      },
+      {
+        "id": "arrays.insert.end",
+        "prompt": "How many values shift when inserting at the end, ignoring resizing?",
+        "code": "a = [2, 5, 8]\na.insert(len(a), 7)",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "values": [],
+        "answer": "0",
+        "guide": "Is anything after the insertion point?",
+        "hint": "The next free position follows 8.",
+        "why": "No existing value shifts. Growing the underlying storage can still involve a copy."
+      }
+    ]
+  },
+  {
+    "id": "arrays.delete",
+    "title": "Close the gap",
+    "intro": "Removing an item leaves a gap. Its right neighbour moves left first, followed by the rest of the suffix.",
+    "tasks": [
+      {
+        "id": "arrays.delete.return",
+        "prompt": "What does x receive?",
+        "code": "a = [2, 5, 8]\nx = a.pop(1)",
+        "choices": [
+          "5",
+          "8",
+          "1"
+        ],
+        "values": [],
+        "answer": "5",
+        "guide": "Which item is at index 1?",
+        "hint": "pop returns the removed item.",
+        "why": "5 is removed and returned. The list becomes [2, 8]."
+      },
+      {
+        "id": "arrays.delete.front",
+        "prompt": "How many values shift left?",
+        "code": "a = [2, 5, 8]\ndel a[0]",
+        "choices": [
+          "3",
+          "0",
+          "2"
+        ],
+        "values": [],
+        "answer": "2",
+        "guide": "Which items survive after 2?",
+        "hint": "Each remaining item shifts once.",
+        "why": "5 and 8 both move one position left."
+      },
+      {
+        "id": "arrays.delete.last",
+        "prompt": "What remains after pop with no argument?",
+        "code": "a = [2, 5, 8]\na.pop()",
+        "choices": [
+          "[5, 8]",
+          "[2, 5]",
+          "[2, 8]"
+        ],
+        "values": [],
+        "answer": "[2, 5]",
+        "guide": "What is the default end of a stack?",
+        "hint": "pop() removes the final item.",
+        "why": "Removing the last value leaves no gap between remaining values."
+      },
+      {
+        "id": "arrays.delete.value",
+        "prompt": "Which value disappears?",
+        "code": "a = [2, 5, 8]\na.remove(2)",
+        "choices": [
+          "2",
+          "8",
+          "5"
+        ],
+        "values": [],
+        "answer": "2",
+        "guide": "Is the argument an index or a value?",
+        "hint": "remove searches for a matching value.",
+        "why": "remove(2) deletes the first match. pop(2) would remove 8."
+      }
+    ]
+  },
+  {
+    "id": "arrays.slice",
+    "title": "Slice a range",
+    "intro": "A slice copies selected references into a new list. Include the start and stop just before the end boundary.",
+    "tasks": [
+      {
+        "id": "arrays.slice.middle",
+        "prompt": "Which values are copied?",
+        "code": "a = [2, 5, 8, 9]\na[1:3]",
+        "choices": [
+          "[5, 8, 9]",
+          "[5, 8]",
+          "[2, 5]"
+        ],
+        "values": [],
+        "answer": "[5, 8]",
+        "guide": "Which index is the first one?",
+        "hint": "Visit indices 1 and 2.",
+        "why": "The stop index 3 is excluded."
+      },
+      {
+        "id": "arrays.slice.tail",
+        "prompt": "What does the expression return?",
+        "code": "a = [2, 5, 8, 9]\na[-2:]",
+        "choices": [
+          "[8, 9]",
+          "[2, 5]",
+          "[8]"
+        ],
+        "values": [],
+        "answer": "[8, 9]",
+        "guide": "Where is the second item from the end?",
+        "hint": "Omitting the stop includes the rest.",
+        "why": "Start at 8 and include the final 9."
+      },
+      {
+        "id": "arrays.slice.stride",
+        "prompt": "Which list is produced?",
+        "code": "a = [2, 5, 8, 9]\na[::2]",
+        "choices": [
+          "[5, 9]",
+          "[2, 5]",
+          "[2, 8]"
+        ],
+        "values": [],
+        "answer": "[2, 8]",
+        "guide": "What does the third slice parameter specify?",
+        "hint": "Start at 0 and step by 2.",
+        "why": "The selected indices are 0 and 2."
+      },
+      {
+        "id": "arrays.slice.clip",
+        "prompt": "What happens when the stop is too large?",
+        "code": "a = [2, 5, 8]\na[2:99]",
+        "choices": [
+          "IndexError",
+          "[8]",
+          "[]"
+        ],
+        "values": [],
+        "answer": "[8]",
+        "guide": "Is this a slice or a single lookup?",
+        "hint": "Slice boundaries are clipped to the available range.",
+        "why": "Index 2 is valid. The slice ends at the end of the list."
+      }
+    ]
+  },
+  {
+    "id": "arrays.copy",
+    "title": "Copies and references",
+    "intro": "Two names can point to one list. A shallow copy gives you a separate outer list, while nested objects can still be shared.",
+    "tasks": [
+      {
+        "id": "arrays.copy.alias",
+        "prompt": "What is a[0] now?",
+        "code": "a = [2, 5]\nb = a\nb[0] = 7",
+        "choices": [
+          "2",
+          "5",
+          "7"
+        ],
+        "values": [],
+        "answer": "7",
+        "guide": "How many lists were created?",
+        "hint": "Both names point to the same list.",
+        "why": "The mutation is visible through either name."
+      },
+      {
+        "id": "arrays.copy.copy",
+        "prompt": "What is a[0] now?",
+        "code": "a = [2, 5]\nb = a.copy()\nb[0] = 7",
+        "choices": [
+          "7",
+          "2",
+          "5"
+        ],
+        "values": [],
+        "answer": "2",
+        "guide": "Did copy create a separate outer list?",
+        "hint": "Only b receives a replacement in slot 0.",
+        "why": "a retains its original first reference."
+      },
+      {
+        "id": "arrays.copy.nested",
+        "prompt": "What is a[0][0] now?",
+        "code": "a = [[2], [5]]\nb = a[:]\nb[0][0] = 7",
+        "choices": [
+          "7",
+          "2",
+          "5"
+        ],
+        "values": [],
+        "answer": "7",
+        "guide": "Did the slice copy the inner list too?",
+        "hint": "Both first slots refer to the same inner list.",
+        "why": "The shallow copy shares nested lists. Changing that inner list affects both views."
+      },
+      {
+        "id": "arrays.copy.rebind",
+        "prompt": "What is the length of a?",
+        "code": "a = [2, 5]\nb = a\nb = []",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "values": [],
+        "answer": "2",
+        "guide": "Did any line mutate the original list?",
+        "hint": "The last line gives b a new object.",
+        "why": "Rebinding b leaves a pointing to the original list."
+      }
+    ]
+  },
+  {
+    "id": "arrays.cost",
+    "title": "What does it cost?",
+    "intro": "Count the work as n grows. Compare a direct lookup with moving a whole row of items in a Python list.",
+    "tasks": [
+      {
+        "id": "arrays.cost.access",
+        "prompt": "How does lookup time grow with n?",
+        "code": "a[n // 2]   # n > 0",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "values": [],
+        "answer": "O(1)",
+        "guide": "Do we visit earlier items?",
+        "hint": "An index gives the slot directly.",
+        "why": "One indexed read takes constant time for ordinary list indexing."
+      },
+      {
+        "id": "arrays.cost.front",
+        "prompt": "What is the time cost for n existing items?",
+        "code": "a.insert(0, 7)",
+        "choices": [
+          "O(1)",
+          "O(n²)",
+          "O(n)"
+        ],
+        "values": [],
+        "answer": "O(n)",
+        "guide": "How many items move?",
+        "hint": "Each existing reference moves once.",
+        "why": "Moving n references takes linear time."
+      },
+      {
+        "id": "arrays.cost.slice",
+        "prompt": "How much extra space does a k-item slice use?",
+        "code": "b = a[:k]   # 1 ≤ k ≤ n",
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(k²)"
+        ],
+        "values": [],
+        "answer": "O(k)",
+        "guide": "What does the new list store?",
+        "hint": "Count the copied references.",
+        "why": "The new list holds k references, so its extra space is linear in k."
+      },
+      {
+        "id": "arrays.cost.append",
+        "prompt": "Across many appends, what is the amortised time per append?",
+        "code": "a.append(7)",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "values": [],
+        "answer": "O(1)",
+        "guide": "Does every append resize the list?",
+        "hint": "Python keeps spare capacity after growth.",
+        "why": "Occasional resizing costs O(n), but a sequence of n appends from empty costs O(n) overall."
+      },
+      {
+        "id": "arrays.cost.loop",
+        "prompt": "How does the total work grow when draining a list this way?",
+        "code": "while a:\n    a.pop(0)",
+        "choices": [
+          "O(n)",
+          "O(1)",
+          "O(n²)"
+        ],
+        "values": [],
+        "answer": "O(n²)",
+        "guide": "How many items shift on each removal?",
+        "hint": "Add (n − 1) + (n − 2) + … + 1.",
+        "why": "The sum is n(n − 1)/2 shifts. Use a deque for repeated removal from the front."
       }
     ]
   },
@@ -181,7 +749,9 @@
         ],
         "answer": "0",
         "hint": "Which value leaves the first number unchanged when added?",
-        "why": "Before visiting a number, the sum of the empty prefix is zero."
+        "why": "Before visiting a number, the sum of the empty prefix is zero.",
+        "id": "arrays.traversal:0",
+        "guide": "What is the sum before the loop starts?"
       },
       {
         "prompt": "After adding 4 and 2, what does total hold?",
@@ -200,7 +770,9 @@
         ],
         "answer": "6",
         "hint": "Keep the previous total.",
-        "why": "The running sum includes both visited numbers."
+        "why": "The running sum includes both visited numbers.",
+        "id": "arrays.traversal:1",
+        "guide": "What does += do to the old total?"
       },
       {
         "prompt": "What is printed after the whole loop?",
@@ -214,7 +786,9 @@
         ],
         "answer": "16",
         "hint": "Trace the total after each addition.",
-        "why": "The total changes from 0 to 4, 6, 13 and finally 16."
+        "why": "The total changes from 0 to 4, 6, 13 and finally 16.",
+        "id": "arrays.traversal:2",
+        "guide": "What is the total before adding 3?"
       },
       {
         "prompt": "What breaks if you reset total inside the loop?",
@@ -227,7 +801,9 @@
         ],
         "answer": "It prints 3",
         "hint": "Trace just the final iteration.",
-        "why": "Each reset discards the previous sum. Only the last value survives."
+        "why": "Each reset discards the previous sum. Only the last value survives.",
+        "id": "arrays.traversal:3",
+        "guide": "Which line runs again at each visit?"
       }
     ]
   },
@@ -253,7 +829,9 @@
         ],
         "answer": "11",
         "hint": "Even the smallest possible partner for 11 is too large.",
-        "why": "Every other partner is at least 1. No pair using 11 can total 8."
+        "why": "Every other partner is at least 1. No pair using 11 can total 8.",
+        "id": "arrays.pairs:0",
+        "guide": "Which end makes this sum too large?"
       },
       {
         "prompt": "The sum is now 7. Which value can you discard?",
@@ -271,7 +849,9 @@
         ],
         "answer": "1",
         "hint": "6 is the largest remaining partner.",
-        "why": "Even with 6, the value 1 falls short. Move the left pointer right."
+        "why": "Even with 6, the value 1 falls short. Move the left pointer right.",
+        "id": "arrays.pairs:1",
+        "guide": "Can 1 work with a smaller partner?"
       },
       {
         "prompt": "Which pair finishes the search?",
@@ -288,7 +868,9 @@
         ],
         "answer": "2 + 6",
         "hint": "The two positions must be different.",
-        "why": "2 and 6 reach 8. Using 4 twice would reuse one position."
+        "why": "2 and 6 reach 8. Using 4 twice would reuse one position.",
+        "id": "arrays.pairs:2",
+        "guide": "Can one position be used twice?"
       },
       {
         "prompt": "Which condition keeps the positions distinct?",
@@ -301,7 +883,9 @@
         ],
         "answer": "left < right",
         "hint": "Stop when the pointers meet.",
-        "why": "Once the pointers meet, only one candidate remains. A pair needs two positions."
+        "why": "Once the pointers meet, only one candidate remains. A pair needs two positions.",
+        "id": "arrays.pairs:3",
+        "guide": "What happens if the pointers meet?"
       },
       {
         "prompt": "What makes these elimination rules reliable?",
@@ -314,7 +898,9 @@
         ],
         "answer": "Sorted order",
         "hint": "Can you rely on the endpoints being the smallest and largest here?",
-        "why": "In ascending order the endpoints bound every remaining value. That guarantee disappears when the list is shuffled."
+        "why": "In ascending order the endpoints bound every remaining value. That guarantee disappears when the list is shuffled.",
+        "id": "arrays.pairs:4",
+        "guide": "Which endpoint must hold the smallest value?"
       }
     ]
   }

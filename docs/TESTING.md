@@ -1,12 +1,15 @@
 # Verification
 
 ## Local checks
-Use JDK 17 with the Gradle wrapper and Android SDK 37. Run `./gradlew testDebugUnitTest assembleDebug`. The five unit tests exercise missed answers, restart serialization and XP deduplication, review lapses, catalogue integrity and generated pointer rounds.
+Use JDK 17 with the Gradle wrapper and Android SDK 37. Run `./gradlew testDebugUnitTest assembleDebug`. The unit tests exercise missed answers, restart serialization and XP deduplication, review lapses, catalogue integrity and generated pointer rounds.
 
 ## Android
 Install the debug APK on a fresh Android emulator. The Windows UI check reads the emulator UI hierarchy and taps controls with ADB. It requires one running emulator with English labels, default font size, a tall phone display and no existing AlgoForge profile. Run `python tools/smoke.py`. It writes study data on that emulator. Use a disposable test profile.
 
 It covers onboarding, a wrong answer, retry, process restart after Continue, completion, 45 XP, rating Good, opening Arena, creating a new round, viewing the notebook, theme switching and four remaining cards. Manual checks include tracing a sorted pair, reviewing layout in both themes and inspecting screenshots. Test large fonts, landscape and physical devices before a public release.
+
+## Version 0.3 checks
+After onboarding, start on Home and run python tools/labs.py on the test emulator. For upgrade testing, finish Meet the array on v0.2, rate one card Good, finish one step in Count from the end and install v0.3 over it. Verify 45 XP, four cards due and challenge two of lesson four. For backup testing, export to Downloads, import the same document and merge. Verify the recovery copy is available and opens a second preview.
 
 ## Offline Python feasibility
 The optional :probe project is a separate test application with a fixed sum and no external source input. Run `./gradlew -Pprobe :probe:assembleDebug` to build it. The ordinary app build excludes the module.

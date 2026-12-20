@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.*
     val lessons=model.lessons
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var page by rememberSaveable { mutableStateOf("") }
+    var openLab by rememberSaveable { mutableStateOf(false) }
     val tabs=listOf("Home","Learn","Arena","Library","Profile")
     val icons=listOf(Icons.Default.Home,Icons.Default.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
     val theme=when(p?.theme) {
@@ -45,7 +46,7 @@ import androidx.compose.ui.unit.*
         val next=lessons.firstOrNull { (p.positions[it.id]?:0)>0 && it.id==p.current }
             ?: lessons.firstOrNull { (p.positions[it.id]?:0)>0 }
             ?: lessons.firstOrNull { it.id !in p.completed } ?: lesson
-        fun start(l:Lesson) { save(p.copy(current=l.id));page="lesson" }
+        fun start(l:Lesson,lab:Boolean=false) { save(p.copy(current=l.id));openLab=lab;page="lesson" }
         BackHandler(enabled=page!=""||tab!=0) { if(page!="") page="" else tab=0 }
         Scaffold(bottomBar={
             if(p.name.isNotEmpty() && page=="") NavigationBar(containerColor=colors.surface,tonalElevation=0.dp) {
@@ -56,12 +57,12 @@ import androidx.compose.ui.unit.*
                 }
             }
         }) { insets ->
-            key(tab,page,p.name.isBlank(),lesson.id,p.step) {
+            key(tab,page,p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
                 Column(Modifier.fillMaxSize().padding(insets).imePadding().verticalScroll(rememberScrollState())
                     .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     when {
                         p.name.isBlank()->Welcome(p,save)
-                        page=="lesson"->LessonView(lesson,p,save,{page=""},{page="done"})
+                        page=="lesson"->LessonView(lesson,p,save,{page=""},{page="done"},openLab,{openLab=!openLab})
                         page=="done"->{
                             Bot(90)
                             Label("ARRAYS   /   "+lesson.title.uppercase())
@@ -74,11 +75,24 @@ import androidx.compose.ui.unit.*
                         tab==0->Home(p,lessons,next,{start(next)},{tab=it})
                         tab==1->{
                             Label("LEARNING PATH   /   PYTHON")
-                            Heading("Arrays")
-                            Body("Choose any lesson. Your place is saved after each correct answer.")
+                            Heading("Array Fundamentals")
+                            Body("Choose any lesson. Tap Continue to save each step. Open a lab in lessons 6–10 to experiment.")
+                            Panel {
+                                Label("INTERACTIVE LABS")
+                                listOf("insert" to "Insert","delete" to "Delete","slice" to "Slice","copy" to "Copy","cost" to "Cost").chunked(3).forEach { group ->
+                                    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                        group.forEach { (id,title) ->
+                                            OutlinedButton(onClick={start(lessons.first { it.id=="arrays.$id" },true)},
+                                                modifier=Modifier.weight(1f),contentPadding=PaddingValues(4.dp)) { Text(title) }
+                                        }
+                                    }
+                                }
+                            }
                             lessons.forEachIndexed { i,l ->
+                                if(i==10) Heading("Practice previews",22)
+                                if(i in listOf(0,5)) Label(if(i==0)"01–05    /    INDEXING" else "06–10    /    OPERATIONS")
                                 Panel(Modifier.clickable{start(l)}) {
-                                    Label("0${i+1}    "+when {
+                                    Label("${(i+1).toString().padStart(2,'0')}    "+when {
                                         (p.positions[l.id]?:0)>0 -> "RESUME"
                                         l.id in p.completed -> "COMPLETED  ✓"
                                         else -> "${l.tasks.size} CHALLENGES"
@@ -122,9 +136,9 @@ import androidx.compose.ui.unit.*
     }
     Heading("Hi, ${p.name}",30)
     Panel {
-        Label("ARRAYS    /    LESSON 0${lessons.indexOf(next)+1}",colors.primary)
+        Label("ARRAYS    /    LESSON ${(lessons.indexOf(next)+1).toString().padStart(2,'0')}",colors.primary)
         Heading(next.title,25)
-        Cells(next.tasks.first().values,selected=when(next.id) {
+        if(next.tasks.first().values.isEmpty()) Code(next.tasks.first().code) else Cells(next.tasks.first().values,selected=when(next.id) {
             "arrays.index" -> 2
             "arrays.reverse" -> next.tasks.first().values.lastIndex
             else -> 0
@@ -141,33 +155,34 @@ import androidx.compose.ui.unit.*
         TextButton(onClick={go(1)}) { Text("See lessons  →") }
     }
     LinearProgressIndicator(progress={p.completed.size.toFloat()/lessons.size},modifier=Modifier.fillMaxWidth().height(7.dp).clip(rounded),trackColor=colors.surfaceVariant)
-    Body("${p.completed.size} of ${lessons.size} starter lessons complete")
+    Body("${p.completed.size} of ${lessons.size} lessons complete")
 }
 
-@Composable fun LessonView(l:Lesson,p:Progress,save:(Progress)->Unit,exit:()->Unit,finish:()->Unit) {
+@Composable fun LessonView(l:Lesson,p:Progress,save:(Progress)->Unit,exit:()->Unit,finish:()->Unit,lab:Boolean,toggleLab:()->Unit) {
     val q=l.tasks[p.step]
     var pick by rememberSaveable { mutableStateOf("") }
-    var hint by rememberSaveable { mutableStateOf(false) }
     val correct=pick==q.answer
     fun select(value:String) {
         if(pick.isNotEmpty()) return
         pick=value
-        if(value!=q.answer) save(p.answer(l.id,false,l.tasks.size))
+        if(value!=q.answer) save(p.submit(l,false))
     }
     Row(verticalAlignment=Alignment.CenterVertically) {
         IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
         Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        TextButton(onClick={hint=!hint}){Text(if(hint)"Hide hint" else "Hint")}
+        if(l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
+            TextButton(onClick=toggleLab){Text(if(lab)"Close lab" else "Open lab")}
     }
     LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)
     if(p.step==0) { Heading(l.title); Body(l.intro) }
+    if(lab) Panel { Lab(l.id) }
     Panel {
         Code(q.code)
         Heading(q.prompt,20)
         if(q.values.isNotEmpty()) Cells(q.values,q.values.indexOfFirst{it.toString()==pick},
             choose=if(q.choices.isEmpty()) {v->select(v.toString())} else null)
-        if(pick.isEmpty()) q.choices.chunked(if(q.choices.any{it.length>10}) 1 else 2).forEach { row ->
+        if(pick.isEmpty()) q.choices.chunked(if(q.choices.any{it.length>7}) 1 else 2).forEach { row ->
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 row.forEach { a ->
                     OutlinedButton(onClick={select(a)},modifier=Modifier.weight(1f).heightIn(min=50.dp),shape=RoundedCornerShape(12.dp)) {
@@ -182,9 +197,9 @@ import androidx.compose.ui.unit.*
         Body(if(correct) q.why else q.hint,colors.onSurface)
         Action(if(correct)"Continue" else "Try again") {
             if(correct) {
-                save(p.answer(l.id,true,l.tasks.size))
+                save(p.submit(l,true))
                 if(p.step+1==l.tasks.size) finish()
             } else pick=""
         }
-    } else if(hint) Body(q.hint,colors.secondary)
+    } else Coach(q,p,save)
 }

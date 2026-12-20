@@ -7,6 +7,8 @@ data class Progress(
     val name: String = "",
     val theme: String = "Midnight",
     val current: String = "",
+    val cursors:Map<String,String> = emptyMap(),
+    val help:Map<String,Int> = emptyMap(),
     val positions: Map<String,Int> = emptyMap(),
     val completed: Set<String> = emptySet(),
     val missed: Map<String,Int> = emptyMap(),
@@ -34,7 +36,7 @@ fun today() = java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US).forma
 data class Lesson(val id:String,val title:String,val intro:String,val tasks:List<Question>)
 
 @Serializable
-data class Question(val prompt:String,val code:String,val values:List<Int>,val choices:List<String>,
+data class Question(val id:String,val guide:String,val prompt:String,val code:String,val values:List<Int>,val choices:List<String>,
     val answer:String,val hint:String,val why:String) {
     val options get() = choices.ifEmpty { values.map(Int::toString) }
 }

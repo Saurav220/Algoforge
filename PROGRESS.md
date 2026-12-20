@@ -1,20 +1,17 @@
 # AlgoForge progress
 
-## 0.2.0 • First playable Android build
-- Local Android project, launcher artwork, editable name, Home, Learn, Arena, Library and Profile.
-- Four starter lessons, 18 checked questions, hints, explanations, retries, XP, resumable progress, study day count and missed questions.
-- Generated Pointer Pilot rounds and scheduled FSRS recall after each lesson.
-- JDK 17, SDK 37, Android 15 Pixel 5 emulator named AlgoForge35. See docs/TESTING.md for the isolated interpreter result.
-- Local debug APK in dist. No signing or publishing for production.
+## 0.3.0 • Array Fundamentals
+- 10 fundamentals lessons plus Running totals and Two pointers. The 51 checked questions unlock matching recall cards.
+- Learn shortcuts open five labs. Insert and Delete support index selection, animated steps, pause, replay and back. Slice has range controls, Copy compares shared and separate outer lists, and Cost displays operation counts.
+- Byte offers a question, clue and worked answer. The highest level requested is recorded by stable question ID. Profile offers retry prompts alongside the mistake notebook.
+- Local Room state migrates v0.2 positions. Profile supports JSON export, validation, preview, merge, replacement and a single recovery copy.
+- The signed debug build is in dist/AlgoForge-0.3.0-debug.apk. Install over v0.2 with the same debug key. Uninstalling erases local state.
 
-## Next work
-1. Stabilise persistent question IDs before editing existing tasks. Add portable backup and restore with preview, migration and invalid-data tests.
-2. Expand Array Fundamentals with insertion and deletion animations, copy versus reference, slicing and operating costs. Add the guided discovery path, including the stuck button.
-3. Continue through the 36-lesson plan in docs/CONTENT_AUTHORING.md. Add independent recognition drills, mastery evidence and meaningful adaptive review.
-4. Resolve Python isolation before implementing free-form execution. Then add progressive code exercises, a judge and a mini-boss.
-5. Develop quests, streaks, analytics, optional reminders, companion reactions and the remaining array modules. Web follows the Android experience.
+## Verified
+13 JVM tests passed. The Android 15 AlgoForge35 emulator retained 45 XP, four due reviews and the second question of Count from the end after the v0.2 upgrade. Verified step playback, assistance, export through Downloads, merge and recovery. The final lab smoke test entered all five labs, played deletion and confirmed mutating a copy leaves the source unchanged. APK v2 signature verified. Physical hardware, screen readers and other API levels remain untested.
 
-This is a starter build. XP is awarded once per lesson. Days count lesson completion dates. It does not yet award mastery, offer a code editor, sync devices or restore backups.
+## Next
+Develop traversal lessons and independent mixed recognition, then mastery evidence, a mini-boss and daily planning. Free-form Python execution remains blocked by isolated startup in the separate Chaquopy probe. The current lessons use checked questions. See docs/TESTING.md and docs/DECISIONS.md.
 
-## Verified on 0.2.0
-Five unit tests passed. The emulator completed tools/smoke.py, including a forced restart, missed answer, 45 XP, one rated card, notebook and theme changes. A manually solved Arena round counted one victory. Reinstalling the packaged debug APK retained 45 XP and four due cards. APK v2 signature verified. No physical device was used.
+## 0.2.0 • Previous milestone
+Four starter lessons, 18 questions, profile and four themes, local progress, mistake notebook, FSRS recall and Pointer Pilot. Five unit tests and the original emulator smoke test passed.

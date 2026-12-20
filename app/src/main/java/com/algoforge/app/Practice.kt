@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.*
 
 fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed }
-    .flatMap { l -> l.tasks.mapIndexed { i,q -> "${l.id}:$i" to q } }
+    .flatMap { l -> l.tasks.map { q -> q.id to q } }
     .sortedBy { p.reviews[it.first]?.dueAt?:0 }
 
 @Composable fun Library(p:Progress,lessons:List<Lesson>,save:(Progress)->Unit) {
@@ -36,7 +36,7 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
         var reveal by rememberSaveable(id) {mutableStateOf(false)}
         Panel {
             Label("DUE NOW   /   ${due.size}")
-            Heading(q.prompt.replace("Tap the score","Recall the score").replace("Select the","Recall the"),20)
+            Heading(q.prompt.replace("Tap the","Recall the").replace("Select the","Recall the"),20)
             Code(q.code)
             if(q.values.isNotEmpty() && !q.code.contains("[" + q.values.joinToString(", ") + "]")) Code(q.values.toString())
             if(!reveal) Action("Reveal answer"){reveal=true}
@@ -124,11 +124,28 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
             }
         }
     }
+    BackupPanel(p,lessons,save)
+    if(p.help.isNotEmpty()) {
+        Heading("Try again without help",18)
+        lessons.forEach { l ->
+            l.tasks.filter { it.id in p.help }.forEach { q ->
+                var reveal by rememberSaveable(q.id) {mutableStateOf(false)}
+                Panel {
+                    Label(l.title+"   /   "+listOf("","Prompt","Clue","Solution")[p.help.getValue(q.id)])
+                    Code(q.code)
+                    if(q.values.isNotEmpty()) Code(q.values.toString())
+                    Body(q.prompt.replace("Tap the","Recall the"))
+                    if(reveal) Body(q.answer+"  •  "+q.why,colors.secondary)
+                    TextButton(onClick={reveal=!reveal}){Text(if(reveal)"Hide answer" else "Check recall")}
+                }
+            }
+        }
+    }
     Heading("Mistake notebook",20)
     if(p.missed.isEmpty()) Body("Missed questions will appear here for revision.")
     lessons.forEach { l ->
-        l.tasks.forEachIndexed { i,q ->
-            p.missed["${l.id}:$i"]?.let { count ->
+        l.tasks.forEach { q ->
+            p.missed[q.id]?.let { count ->
                 Panel { Label("${l.title}   /   $count missed"); Heading(q.prompt,18);Code(q.code);Body(q.why) }
             }
         }
