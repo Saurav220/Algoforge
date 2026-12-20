@@ -1,5 +1,16 @@
 # AlgoForge progress
 
+## 1.4.0 • Linked Lists
+
+- Added a separate Linked Lists path with ten lessons, 40 recall questions, ten searchable mental models and ten editable labs. The catalog now has 100 lessons, 403 questions and 44 models. Linked Lists checks stay separate from Arrays and Strings stars.
+- Follow node identities through a search, insertion, deletion, reversal, middle search, nth-from-end removal, Floyd’s cycle entry, stable merge and intersection. Play, pause, step back, predict the next pointer or copy a Python example with the current inputs. Two consecutive five-question practice rounds cover the track.
+- Added Chain Hydra, the ninth mini-boss. Five saved stages include two typed responses. A first victory earns 250 XP and a trophy. Rematches preserve the reward. A missed stage links to its lab.
+- Wrote failing tests first. All 122 JVM tests passed with zero skips, including a v1.3 backup with a partially answered Strings exam, 64 deterministic Hydra runs, diagram wrapping, link snapshots, duplicate values, every small loop entry and independent progress merges. The Python checker matched 30 examples and 138 frames and passed 10,234 additional checks. The earlier 30 Strings examples, 27,352 comparisons and 2,000 assessment answers passed. Lint reported zero errors and 21 existing warnings.
+- The Android 15 emulator retained 2,090 XP, eight due reviews and two Arrays stars on upgrade. Checked all ten default lab results, an incorrect prediction and correction, reverse stepping, playback, a six-node edit with negatives and duplicates, a self-loop, disabling a cycle, copying Python, a practice round and opening the next one. Updated the intersection example so both pointers switch heads before meeting.
+- Tested a Hydra miss, lab link, retry, restart, two typed answers, victory and rematch at 2,340 XP. Resumed Nodes at question two after a restart, then verified 2,385 XP, twelve due reviews and the next recommendation. Library search, the Floyd model check, the saved verification and Profile shortcut passed. The Strings summary retained three stars.
+- Verified APK v2 signing with the v1.3 certificate, no internet permission and byte-identical Arrays and Strings assets. Installed `dist/AlgoForge-1.4.0-debug.apk` (code 15) over v1.3.0 on WSA. Verified the original install date, cold launch, all ten lab entries on Learn → Linked Lists and identical emulator, local and WSA SHA-256 `f38eb8c582ff1d6bdfeb1456f3fc90254c3cd5e4cab477de8235c7f748574607`. No test answers were submitted on WSA.
+- Labs accept up to eight values from −99 to 99 per list. Python examples run outside the Android app. Physical devices, screen readers and every possible input combination remain untested.
+
 ## 1.3.0 • Strings Mastery
 
 - Added an unlabelled ten-question exam across Foundations and Advanced, scored five-question pattern-recognition rounds and a separate retention check. A first score of 8/10 starts seven days. The check requires 4/5. A failed check offers fresh problems without resetting the wait.

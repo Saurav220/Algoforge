@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.*
             }
         }
         fun openStrings() { page="stringsHub" }
+        fun openLinks() { chapter=9; tab=1; page="" }
         BackHandler(enabled = page != "" || tab != 0) { closePage() }
         Scaffold(
             containerColor = colors.background,
@@ -153,7 +154,10 @@ import androidx.compose.ui.unit.*
                             StringHeader("Strings models",::closePage)
                             MentalModelsView(p,save,stringsOnly=true)
                         }
-                        page == "stringDrill" -> StringDrill({ page = "" }) { id ->
+                        page == "linkDrill" -> PatternDrill("LINKED LISTS","Back to Linked Lists",::linkSprint,{ page = "" }) { id ->
+                            start(lessons.first { it.id == id }, true)
+                        }
+                        page == "stringDrill" -> PatternDrill("ADVANCED STRINGS","Back to Advanced",::patternSprint,{ page = "" }) { id ->
                             start(lessons.first { it.id == id }, true)
                         }
                         page == "lesson" -> LessonView(lesson, p, save, { page = "" }, {
@@ -188,20 +192,21 @@ import androidx.compose.ui.unit.*
                             Action("Back home") { page = ""; tab = 0 }
                             if (next != lesson) SecondaryAction("Next • ${next.title}") { start(next) }
                         }
-                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it }, ::openStrings, { page="arraysHub" })
+                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it }, ::openStrings, { page="arraysHub" }, ::openLinks)
                         tab == 1 -> {
                             Label("LEARNING PATH   /   PYTHON")
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ForgeChip(chapter < 7, { if (chapter >= 7) chapter = 0 }, "Arrays")
-                                ForgeChip(chapter >= 7, {
-                                    if (chapter < 7) chapter = if (p.current in AdvancedTopic.byId) 8 else 7
+                                ForgeChip(chapter in 7..8, {
+                                    if (chapter !in 7..8) chapter = if (p.current in AdvancedTopic.byId) 8 else 7
                                 }, "Strings")
+                                ForgeChip(chapter == 9, ::openLinks, "Linked Lists")
                             }
-                            if (chapter >= 7) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (chapter in 7..8) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ForgeChip(chapter == 7, { chapter = 7 }, "Foundations")
                                 ForgeChip(chapter == 8, { chapter = 8 }, "Advanced")
                                 ForgeChip(false, ::openStrings, "Mastery")
-                            } else Row(
+                            } else if (chapter < 7) Row(
                                 Modifier.fillMaxWidth().horizontalScroll(chipScroll),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -209,7 +214,27 @@ import androidx.compose.ui.unit.*
                                     ForgeChip(chapter == index, { chapter = index }, title)
                                 }
                             }
-                            if (chapter == 8) {
+                            if (chapter == 9) {
+                                val linked = lessons.filter { it.id in LinkTopic.byId }
+                                val completed = linked.count { it.id in p.completed }
+                                val recommended = p.recommend(linked)
+                                Heading("Linked Lists",24)
+                                Body("Follow a node, change a link and predict where the next pointer lands.")
+                                Label("$completed / ${linked.size} LESSONS COMPLETE")
+                                ForgeProgressBar(completed.toFloat()/linked.size,color=colors.secondary,height=5.dp)
+                                val verb = when {
+                                    (p.positions[recommended.id] ?: 0)>0 -> "Resume"
+                                    recommended.id in p.completed -> "Replay"
+                                    else -> "Start"
+                                }
+                                Action("$verb   •   ${recommended.title}") { start(recommended) }
+                                LabGridPanel("POINTER LABS",LinkTopic.entries.map { it.tile }) { n ->
+                                    start(linked.first { it.id==LinkTopic.entries[n].id },true)
+                                }
+                                SecondaryAction("Spot the pattern   •   5 questions") { page="linkDrill" }
+                                BossEntry(p,Opponent.HYDRA) { page=Opponent.HYDRA.page }
+                                Label("01–10   /   LINKED LISTS")
+                            } else if (chapter == 8) {
                                 val topics = AdvancedTopic.entries
                                 val completed = p.completed.count { it in AdvancedTopic.byId }
                                 Heading("Advanced Strings", 24)
@@ -289,6 +314,7 @@ import androidx.compose.ui.unit.*
                             }
                             lessons.forEachIndexed { i, l ->
                                 val section = when (l.id) {
+                                    in LinkTopic.byId -> 9
                                     in AdvancedTopic.byId -> 8; in stringModes -> 7; in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
                                     in rangeModes -> 3; in pointerModes -> 2; in modes -> 1; else -> 0
                                 }
@@ -348,7 +374,7 @@ import androidx.compose.ui.unit.*
                         }
                         tab == 2 -> Arena(p, save, { page = it.page }, { page = "exam" }, { page = "delayed" }, ::openStrings)
                         tab == 3 -> Library(p, lessons, save)
-                        else -> Profile(p, lessons, save, ::openStrings)
+                        else -> Profile(p, lessons, save, ::openStrings, ::openLinks)
                     }
                 }
             }
@@ -444,7 +470,7 @@ import androidx.compose.ui.unit.*
     Action("Start learning") { save(p.copy(name = name.trim().ifEmpty { "Saurav" })) }
 }
 
-@Composable fun Home(p: Progress, lessons: List<Lesson>, next: Lesson, start: () -> Unit, go: (Int) -> Unit, strings: () -> Unit, arrays: () -> Unit) {
+@Composable fun Home(p: Progress, lessons: List<Lesson>, next: Lesson, start: () -> Unit, go: (Int) -> Unit, strings: () -> Unit, arrays: () -> Unit, links: () -> Unit) {
     val pos = p.positions[next.id] ?: 0
     val due = cards(p, lessons).count { (p.reviews[it.first]?.dueAt ?: 0) <= System.currentTimeMillis() }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -504,7 +530,7 @@ import androidx.compose.ui.unit.*
     }
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Heading("Arrays & Strings", 18)
+            Heading("Study progress", 18)
             Spacer(Modifier.weight(1f))
             Text(
                 "See lessons  →",
@@ -520,6 +546,7 @@ import androidx.compose.ui.unit.*
         HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
         MasteryLink("Arrays",p.mastery.stars,arrays)
         MasteryLink("Strings",p.stringStars,strings)
+        SecondaryAction("Linked Lists   •   ${p.completed.count { it in LinkTopic.byId }} / ${LinkTopic.entries.size} lessons",action=links)
         val pending=p.strings.mixed.pending.size
         when {
             p.strings.ready(retentionClock(p.strings)) -> SecondaryAction("Take Strings retention check",action=strings)
@@ -559,13 +586,17 @@ private fun MasteryLink(track:String,stars:Int,open:()->Unit) {
         IconButton(onClick = exit) { Icon(Icons.Default.Close, "Close lesson", tint = colors.onSurface) }
         Label("${topic(l)}   /   ${p.step + 1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if (l.id in AdvancedTopic.byId || l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
+        if (l.id in LinkTopic.byId || l.id in AdvancedTopic.byId || l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
             TextButton(onClick = toggleLab) {
                 Text(if (lab) "Close lab" else "Open lab", color = colors.primary, fontWeight = FontWeight.SemiBold)
             }
         }
     }
     ForgeProgressBar((p.step + 1f) / l.tasks.size, color = colors.primary, height = 6.dp)
+    if (lab && l.id in LinkTopic.byId) {
+        LinkLab(l, toggleLab)
+        return
+    }
     if (lab && l.id in AdvancedTopic.byId) {
         AdvancedLab(l, toggleLab)
         return

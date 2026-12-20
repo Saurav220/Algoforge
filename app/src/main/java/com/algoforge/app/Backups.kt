@@ -98,6 +98,7 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
         AlertDialog(onDismissRequest={incoming=null},title={Text("Review backup")},text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                 Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nArrays   ${other.mastery.stars}/5 stars • Best ${other.mastery.examBest}/10\nStrings   ${other.stringStars}/5 stars • Best ${other.strings.mixed.best}/10")
+                Body("Linked Lists   ${other.completed.count { it in LinkTopic.byId }} lessons • ${other.linkedVerified.size} verified models")
                 Body(Opponent.entries.reversed().joinToString("\n") { opponent ->
                     val boss = other.encounter(opponent)
                     "${opponent.nickname}   ${if (boss.cleared) "Defeated" else "${boss.stage}/5"}"

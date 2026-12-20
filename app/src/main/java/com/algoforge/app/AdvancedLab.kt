@@ -250,9 +250,14 @@ private fun TraceTape(label:String, text:String, active:IntRange, cursor:Int?, t
 
 @Composable
 private fun PythonExample(topic:AdvancedTopic,input:AdvancedInput) {
-    val context=LocalContext.current
     val model=advancedModels.first { it.id=="model.${topic.id}" }
     val source=remember(topic,input) { pythonExample(topic,input) }
+    CopyablePython(source,model.complexity)
+}
+
+@Composable
+internal fun CopyablePython(source: String, complexity: String) {
+    val context=LocalContext.current
     var copied by remember(source) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
         Label("YOUR EXAMPLE")
@@ -262,5 +267,5 @@ private fun PythonExample(topic:AdvancedTopic,input:AdvancedInput) {
         }) { Text(if (copied) "Copied ✓" else "Copy code") }
     }
     Code(source,header="PYTHON",scrollLines=true)
-    Body(model.complexity)
+    Body(complexity)
 }

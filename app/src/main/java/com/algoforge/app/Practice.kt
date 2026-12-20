@@ -135,7 +135,8 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
         Panel {
             Label("BATTLE GUIDE")
             Heading("Prepare for battle", 20)
-            Body("Train for the Phantom in Advanced Strings, the Bard in Strings, the Sovereign in Patterns, the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
+            Body("Train for Chain Hydra in Linked Lists. Try the Reverse and Cycle entry labs, then test yourself with Spot the pattern.")
+            Body("For every boss, a miss opens a practice link to the matching skill. You can retry the stage without losing progress.")
         }
         return
     }
@@ -190,7 +191,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     Label("Rounds solved • ${p.best}", colors.onSurfaceVariant)
 }
 
-@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit, strings:()->Unit) {
+@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit, strings:()->Unit, links:()->Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(
             Modifier
@@ -238,6 +239,13 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
         Body("Stars are tracked separately and never inferred from lesson XP.")
     }
     StringsSummary(p,strings)
+    Panel(accent = colors.secondary) {
+        Label("LINKED LISTS")
+        MetricRow("Lessons complete","${p.completed.count { it in LinkTopic.byId }} / ${LinkTopic.entries.size}")
+        MetricRow("Verified models","${p.linkedVerified.size} / ${linkModels.size}")
+        MetricRow("Chain Hydra",if (p.hydra.cleared) "Defeated" else "${p.hydra.stage} / 5 stages")
+        SecondaryAction("Practise Linked Lists",action=links)
+    }
     val clearedBosses = Opponent.entries.filter { p.encounter(it).cleared }
     if (clearedBosses.isNotEmpty()) {
         Label("TROPHIES   /   ${clearedBosses.size} OF ${Opponent.entries.size}", colors.tertiary)

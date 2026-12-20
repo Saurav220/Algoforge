@@ -1,5 +1,13 @@
 # AlgoForge content
 
+## Linked Lists
+
+Keep `linked_lists.json` in `LinkTopic` order. The permanent `linked.<skill>` key connects each lesson, lab, practice link and `model.linked.<skill>` reference card. Write standalone questions because a learner may see them later in Library. Letters name objects. Two nodes with the same number may be distinct.
+
+In `LinkedLists.kt`, use the original index as a node ID throughout each trace. The second input starts after the first input’s IDs. A null reference means None. The extra node S is the dummy predecessor. Record new maps for each step and attach the prediction to the state after the move. A cycle or shared tail must reuse existing IDs. Never follow an unbounded cyclic walk to display a result.
+
+Keep the Python model and its generated example in `LinkModels.kt` consistent with the lab. Add samples, edge cases and independent checks when changing either. Changes to the Hydra deck must preserve the question a saved run and stage refer to.
+
 ## Strings Mastery
 
 Keep assessment prompts separate from lesson cards, model checks and boss stages. Use stable `strings.*` lesson IDs for targeted practice. A mixed or retention prompt must not announce the chapter or algorithm. The answer, explanation and pattern name are only shown after submission. Multiple-choice answers must be distinct. For code blanks, specify the allowed form in the prompt and add equivalent expressions to the accepted alternatives. Never evaluate learner input.

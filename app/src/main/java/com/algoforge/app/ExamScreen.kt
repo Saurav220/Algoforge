@@ -287,8 +287,8 @@ internal fun formatCountdown(ms: Long): String {
     ) {
         Label(
             if (stringsOnly) "STRINGS   ${p.stringExplained.size} / 20   •   VERIFY 5 FOR A STAR"
-            else "VERIFIED   ${p.verifiedModels.size} / ${mentalModels.size}   •   STRINGS   ${p.stringExplained.size} / 20",
-            if (p.stringExplained.size >= 5) colors.tertiary else colors.secondary
+            else "VERIFIED   ${p.verifiedModels.size} / ${mentalModels.size}   •   LINKED LISTS   ${p.linkedVerified.size} / ${linkModels.size}",
+            if (stringsOnly && p.stringExplained.size >= 5) colors.tertiary else colors.secondary
         )
     }
     OutlinedTextField(

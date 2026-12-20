@@ -1,0 +1,672 @@
+[
+  {
+    "id": "linked.nodes",
+    "title": "Nodes, links and identity",
+    "intro": "A node holds a value and one link called next. Start at head, follow each arrow and stop at None. Letters identify objects, even when their values match.",
+    "tasks": [
+      {
+        "id": "linked.nodes.hop",
+        "guide": "Which node does head name before the hop?",
+        "prompt": "Which value prints after one hop?",
+        "code": "# A(4) → B(9) → C(4) → None\nhead = A\nprint(head.next.val)",
+        "values": [],
+        "choices": [
+          "4",
+          "9",
+          "None"
+        ],
+        "answer": "9",
+        "hint": "Read the number inside B.",
+        "why": "head points at A. Its next link leads to B, whose value is 9."
+      },
+      {
+        "id": "linked.nodes.identity",
+        "guide": "Count the calls to Node.",
+        "prompt": "What does Python print?",
+        "code": "a = Node(7)\nb = Node(7)\nprint(a is b)",
+        "values": [],
+        "choices": [
+          "True",
+          "False",
+          "7"
+        ],
+        "answer": "False",
+        "hint": "Each call creates a separate object.",
+        "why": "Both values are 7. The identity test is False because the objects are distinct."
+      },
+      {
+        "id": "linked.nodes.alias",
+        "guide": "Did p receive a copy or a reference?",
+        "prompt": "Which nodes can you still reach from head?",
+        "code": "# A(2) → B(5) → None\nhead = A\np = head\np.next = None",
+        "values": [],
+        "choices": [
+          "A only",
+          "B only",
+          "A and B"
+        ],
+        "answer": "A only",
+        "hint": "Both names refer to the same first node.",
+        "why": "p and head name A. Changing A.next cuts off B from this walk, even if some other name still refers to B."
+      },
+      {
+        "id": "linked.nodes.cost",
+        "guide": "Try index zero, then index two.",
+        "prompt": "How many next links must you follow for a valid index i?",
+        "code": "# Only head is available.\n# We want index i, starting at 0.",
+        "values": [],
+        "choices": [
+          "1",
+          "i + 1",
+          "i"
+        ],
+        "answer": "i",
+        "hint": "The head itself takes zero hops.",
+        "why": "Each hop advances one index. Reaching index i takes i hops and accessing the tail can take linear time."
+      }
+    ]
+  },
+  {
+    "id": "linked.search",
+    "title": "Search without losing the head",
+    "intro": "Walk with a local cursor. Stop at the first match or at None. A single pass works on unsorted values and leaves the list intact.",
+    "tasks": [
+      {
+        "id": "linked.search.start",
+        "guide": "Which variable appears on the left?",
+        "prompt": "What is head.val now?",
+        "code": "# head → 3 → 1 → 8 → None\ncur = head\ncur = cur.next",
+        "values": [],
+        "choices": [
+          "1",
+          "3",
+          "8"
+        ],
+        "answer": "3",
+        "hint": "The assignment moves only cur.",
+        "why": "cur now points to 1. No node or head reference changed, so head.val is still 3."
+      },
+      {
+        "id": "linked.search.first",
+        "guide": "When does the loop condition first become false?",
+        "prompt": "Where does cur stop?",
+        "code": "# A(5) → B(8) → C(8)\ncur = A\nwhile cur and cur.val != 8:\n    cur = cur.next",
+        "values": [],
+        "choices": [
+          "C",
+          "None",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "The first 8 is already enough.",
+        "why": "The scan moves from A to B. At B the comparison fails and the loop stops before C."
+      },
+      {
+        "id": "linked.search.guard",
+        "guide": "Read each expression from the left.",
+        "prompt": "Which condition tests for 6 safely?",
+        "code": "cur = None\n# Safe even on an empty list\nif ___:\n    print('found')",
+        "values": [],
+        "choices": [
+          "cur and cur.val == 6",
+          "cur.val == 6 and cur",
+          "cur or cur.val == 6"
+        ],
+        "answer": "cur and cur.val == 6",
+        "hint": "An and expression can skip its right side when the left side is false.",
+        "why": "When cur is None, short-circuiting avoids reading .val. A real node allows the value check."
+      },
+      {
+        "id": "linked.search.miss",
+        "guide": "Could a match still occur at the last node?",
+        "prompt": "How many node values must a complete scan inspect?",
+        "code": "# 9 → 4 → 7 → None\n# Search for 2 on this unsorted list.",
+        "values": [],
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "None marks the end and has no value.",
+        "why": "Every node could be the target. A miss checks all three nodes, so worst-case time is O(n) with O(1) extra space."
+      }
+    ]
+  },
+  {
+    "id": "linked.insert",
+    "title": "Insert without dropping the tail",
+    "intro": "Give a new node its successor before redirecting the incoming link. A temporary dummy node makes insertion at index zero work the same way as insertion in the middle.",
+    "tasks": [
+      {
+        "id": "linked.insert.order",
+        "guide": "Which link will the last line overwrite?",
+        "prompt": "What preserves B and C when inserting X after A?",
+        "code": "# A → B → C, with X separate\nprev = A\nX.next = ___\nprev.next = X",
+        "values": [],
+        "choices": [
+          "prev",
+          "None",
+          "prev.next"
+        ],
+        "answer": "prev.next",
+        "hint": "Before insertion, A.next still reaches B.",
+        "why": "Save the old successor in X.next, then connect A to X. The walk becomes A → X → B → C."
+      },
+      {
+        "id": "linked.insert.loop",
+        "guide": "Evaluate the second line after the first one ran.",
+        "prompt": "What now follows X?",
+        "code": "# A → B, with X separate\nA.next = X\nX.next = A.next",
+        "values": [],
+        "choices": [
+          "B",
+          "X itself",
+          "None"
+        ],
+        "answer": "X itself",
+        "hint": "A.next has already changed.",
+        "why": "The second assignment sets X.next to X, creating a self-loop. Save the old link first."
+      },
+      {
+        "id": "linked.insert.front",
+        "guide": "Which node is just a temporary handle?",
+        "prompt": "What should the caller receive as the new head?",
+        "code": "dummy = Node(0, head)\nx = Node(6, dummy.next)\ndummy.next = x",
+        "values": [],
+        "choices": [
+          "dummy.next",
+          "dummy",
+          "head"
+        ],
+        "answer": "dummy.next",
+        "hint": "Return the first real node after the dummy.",
+        "why": "dummy.next points to the new 6. The old head follows it, including when the old list was empty."
+      },
+      {
+        "id": "linked.insert.cost",
+        "guide": "Count the writes independent of list length.",
+        "prompt": "How much time does the splice take?",
+        "code": "# prev is already known.\nx = Node(3)\nx.next = prev.next\nprev.next = x",
+        "values": [],
+        "choices": [
+          "O(n)",
+          "O(log n)",
+          "O(1)"
+        ],
+        "answer": "O(1)",
+        "hint": "You do not need to find prev here.",
+        "why": "Two link writes suffice. Looking up an insertion position from the head can still cost O(n)."
+      }
+    ]
+  },
+  {
+    "id": "linked.delete",
+    "title": "Delete through a predecessor",
+    "intro": "To remove the first match, keep a pointer to the node before it. Bypass the victim with one write. A dummy predecessor protects the head case.",
+    "tasks": [
+      {
+        "id": "linked.delete.skip",
+        "guide": "Where should A lead afterwards?",
+        "prompt": "Which expression removes B while keeping C?",
+        "code": "# A → B → C → None\nprev = A\nprev.next = ___",
+        "values": [],
+        "choices": [
+          "prev.next.next",
+          "prev.next",
+          "prev"
+        ],
+        "answer": "prev.next.next",
+        "hint": "Read two hops from A before writing.",
+        "why": "The old prev.next is B. Its next is C, so changing A.next to C bypasses B."
+      },
+      {
+        "id": "linked.delete.front",
+        "guide": "The dummy sits one step before the first real node.",
+        "prompt": "What is dummy.next.val after removing the first node?",
+        "code": "# head → 5 → 2 → None\ndummy = Node(0, head)\ndummy.next = dummy.next.next",
+        "values": [],
+        "choices": [
+          "0",
+          "5",
+          "2"
+        ],
+        "answer": "2",
+        "hint": "Skip 5 and look at the new first node.",
+        "why": "The link out of the dummy moves to 2. Return dummy.next so the caller sees the changed head."
+      },
+      {
+        "id": "linked.delete.first",
+        "guide": "How many links must be bypassed?",
+        "prompt": "Which values remain in order?",
+        "code": "# 6 → 2 → 2 → 7\n# Delete only the first 2.",
+        "values": [],
+        "choices": [
+          "6 → 7",
+          "6 → 2 → 7",
+          "2 → 2 → 7"
+        ],
+        "answer": "6 → 2 → 7",
+        "hint": "Stop immediately after the first removal.",
+        "why": "Only the first matching node leaves the chain. Its equal-valued neighbor remains."
+      },
+      {
+        "id": "linked.delete.guard",
+        "guide": "Which object is dereferenced twice?",
+        "prompt": "Which guard makes this bypass safe?",
+        "code": "# prev is the last real node.\nif ___:\n    prev.next = prev.next.next",
+        "values": [],
+        "choices": [
+          "prev is not None",
+          "prev.next is not None",
+          "prev.val != 0"
+        ],
+        "answer": "prev.next is not None",
+        "hint": "A real predecessor can still have no successor.",
+        "why": "Reading prev.next.next requires prev.next to be a node. At the tail the guard skips the write."
+      }
+    ]
+  },
+  {
+    "id": "linked.reverse",
+    "title": "Reverse one link at a time",
+    "intro": "Keep a reversed prefix and an untouched suffix. Save the next node, flip the link, then advance both hands. Trace the split before you try the code.",
+    "tasks": [
+      {
+        "id": "linked.reverse.save",
+        "guide": "What is about to be overwritten?",
+        "prompt": "Which expression keeps the unprocessed suffix reachable?",
+        "code": "# A → B → C, cur = A\nnxt = ___\ncur.next = prev",
+        "values": [],
+        "choices": [
+          "cur.next",
+          "prev",
+          "cur"
+        ],
+        "answer": "cur.next",
+        "hint": "The saved reference must reach B.",
+        "why": "cur.next is the only forward route from A to B. Save it before pointing A back at prev."
+      },
+      {
+        "id": "linked.reverse.prefix",
+        "guide": "Separate the flipped link from the two variable assignments.",
+        "prompt": "Which nodes do prev and cur name now?",
+        "code": "# A → B → C → None\nprev, cur = None, A\nnxt = cur.next\ncur.next = prev\nprev, cur = cur, nxt",
+        "values": [],
+        "choices": [
+          "B and C",
+          "A and B",
+          "None and A"
+        ],
+        "answer": "A and B",
+        "hint": "The processed prefix now has one node.",
+        "why": "A.next is None. prev names A, while cur starts the remaining B → C chain."
+      },
+      {
+        "id": "linked.reverse.bug",
+        "guide": "Which value was just written to cur.next?",
+        "prompt": "Why does this stop after one node?",
+        "code": "# cur starts at the first node.\nprev = None\ncur.next = prev\ncur = cur.next",
+        "values": [],
+        "choices": [
+          "prev is the old tail",
+          "cur is still the head",
+          "It follows the flipped link"
+        ],
+        "answer": "It follows the flipped link",
+        "hint": "The original successor was never saved.",
+        "why": "The new link leads back to None. Advance with the saved successor to keep the rest of the list."
+      },
+      {
+        "id": "linked.reverse.return",
+        "guide": "Which chain includes every processed node?",
+        "prompt": "Which variable holds the new head?",
+        "code": "# After the reversal loop:\n# prev → C → B → A → None\n# cur = None",
+        "values": [],
+        "choices": [
+          "cur",
+          "prev",
+          "nxt"
+        ],
+        "answer": "prev",
+        "hint": "The reversed prefix now spans the whole list.",
+        "why": "prev heads the reversed list. The algorithm rewrites each link once with O(1) extra space and also returns None for an empty input."
+      }
+    ]
+  },
+  {
+    "id": "linked.middle",
+    "title": "Find the middle in one pass",
+    "intro": "Walk slow one hop and fast two hops. When fast runs out, slow is halfway along. Decide which middle you want for even lengths.",
+    "tasks": [
+      {
+        "id": "linked.middle.step",
+        "guide": "Where does one hop land from A?",
+        "prompt": "Which pair do slow and fast reach?",
+        "code": "# A → B → C → D → E\nslow = fast = A\nslow = slow.next\nfast = fast.next.next",
+        "values": [],
+        "choices": [
+          "A and C",
+          "B and D",
+          "B and C"
+        ],
+        "answer": "B and C",
+        "hint": "The second pointer travels exactly twice as far.",
+        "why": "slow advances to B while fast advances through B to C."
+      },
+      {
+        "id": "linked.middle.guard",
+        "guide": "Can fast already be None?",
+        "prompt": "Which guard allows two safe hops, even on empty lists?",
+        "code": "slow = fast = head\nwhile ___:\n    slow = slow.next\n    fast = fast.next.next",
+        "values": [],
+        "choices": [
+          "fast and fast.next",
+          "fast.next and fast",
+          "slow"
+        ],
+        "answer": "fast and fast.next",
+        "hint": "Check the object before the first .next and again before the second.",
+        "why": "Both fast and fast.next must be nodes. The result of the second hop may safely be None."
+      },
+      {
+        "id": "linked.middle.even",
+        "guide": "Count the number of two-hop moves.",
+        "prompt": "Which value does slow hold on exit?",
+        "code": "# 2 → 4 → 6 → 8 → None\nslow = fast = head\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next",
+        "values": [],
+        "choices": [
+          "4",
+          "6",
+          "8"
+        ],
+        "answer": "6",
+        "hint": "fast lands on None after two moves.",
+        "why": "slow advances twice, to 4 then 6. Starting both pointers at head chooses the second middle."
+      },
+      {
+        "id": "linked.middle.left",
+        "guide": "Try a two-node list. slow should stay at the first node.",
+        "prompt": "How can you choose the first middle for an even length?",
+        "code": "# Nonempty list, first middle wanted.\nslow = head\nfast = ___\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next",
+        "values": [],
+        "choices": [
+          "None",
+          "head",
+          "head.next"
+        ],
+        "answer": "head.next",
+        "hint": "Give fast a one-node head start.",
+        "why": "With fast at the second node, a two-node list takes zero iterations. Even lengths stop one slow step earlier."
+      }
+    ]
+  },
+  {
+    "id": "linked.nth",
+    "title": "Remove the nth node from the end",
+    "intro": "Advance a lead pointer n nodes ahead of a dummy. Move both pointers together until lead reaches the tail. The trailing pointer now sits just before the target.",
+    "tasks": [
+      {
+        "id": "linked.nth.gap",
+        "guide": "Does dummy count as a hop?",
+        "prompt": "Where is lead after opening a gap of two?",
+        "code": "# dummy → A → B → C → D\nlead = dummy\nfor _ in range(2):\n    lead = lead.next",
+        "values": [],
+        "choices": [
+          "B",
+          "C",
+          "A"
+        ],
+        "answer": "B",
+        "hint": "The first hop arrives at A.",
+        "why": "Two hops from dummy land at B. Keep the trailing pointer on dummy until this gap is open."
+      },
+      {
+        "id": "linked.nth.stop",
+        "guide": "We need prev before the victim.",
+        "prompt": "For valid n, which condition stops lead on the last node?",
+        "code": "# lead is n hops ahead of prev.\nwhile ___:\n    lead = lead.next\n    prev = prev.next\nprev.next = prev.next.next",
+        "values": [],
+        "choices": [
+          "lead",
+          "lead.next",
+          "prev.next"
+        ],
+        "answer": "lead.next",
+        "hint": "Allow one more step only when lead has a successor.",
+        "why": "The loop stops with lead at the tail. Testing lead instead would move one extra time and put prev on the target."
+      },
+      {
+        "id": "linked.nth.head",
+        "guide": "Count backwards from C.",
+        "prompt": "Which node becomes head after removal?",
+        "code": "# A → B → C → None\n# n = 3, counted from 1 at the tail",
+        "values": [],
+        "choices": [
+          "A",
+          "C",
+          "B"
+        ],
+        "answer": "B",
+        "hint": "The third from the end is the first node.",
+        "why": "The gap spans the entire list. prev stays at dummy, so bypassing A leaves B as head."
+      },
+      {
+        "id": "linked.nth.invalid",
+        "guide": "Can this chain supply three real nodes?",
+        "prompt": "What should the gap-building loop detect?",
+        "code": "# A → B → None\n# n = 3, reject invalid requests.",
+        "values": [],
+        "choices": [
+          "lead runs past the tail",
+          "The list must be reversed",
+          "B is the target"
+        ],
+        "answer": "lead runs past the tail",
+        "hint": "Watch for None after advancing lead.",
+        "why": "Reject n larger than the length before modifying any link. A one-based rank must also be positive."
+      }
+    ]
+  },
+  {
+    "id": "linked.cycle",
+    "title": "Detect a cycle and find its entry",
+    "intro": "Use Floyd’s two speeds to detect a loop with constant extra space. After a meeting, return one pointer to head and walk both one step at a time to the entry.",
+    "tasks": [
+      {
+        "id": "linked.cycle.identity",
+        "guide": "Can two different nodes store 4?",
+        "prompt": "Which condition correctly tests a meeting?",
+        "code": "# A(4) → B(4) → C(1) → None\nslow, fast = A, B",
+        "values": [],
+        "choices": [
+          "slow.val == fast.val",
+          "slow is fast",
+          "slow.next is fast"
+        ],
+        "answer": "slow is fast",
+        "hint": "Use Python’s object identity test.",
+        "why": "The values agree at A and B, but the nodes differ. Floyd’s meeting test compares identities after movement."
+      },
+      {
+        "id": "linked.cycle.meet",
+        "guide": "List the pair after each iteration.",
+        "prompt": "Where do they first meet after moving?",
+        "code": "# A → B → C → D, D.next = B\n# Start both at A. Move slow by 1\n# and fast by 2, then compare.",
+        "values": [],
+        "choices": [
+          "B",
+          "C",
+          "D"
+        ],
+        "answer": "D",
+        "hint": "The first two pairs are (B, C) and (C, B).",
+        "why": "The third pair is (D, D). The collision confirms a cycle even though the entry is B."
+      },
+      {
+        "id": "linked.cycle.reset",
+        "guide": "Which motion keeps the remaining distances aligned?",
+        "prompt": "How should the pointers move to find the entry?",
+        "code": "# A → B → C → D, D.next = B\n# slow and fast just met at D.\nslow = A",
+        "values": [],
+        "choices": [
+          "One hop each",
+          "One and two hops",
+          "Only fast moves"
+        ],
+        "answer": "One hop each",
+        "hint": "From A and D the same next node is reachable in one hop.",
+        "why": "The distance from head to the entry matches the distance from the meeting point modulo the loop length. Equal steps meet at B."
+      },
+      {
+        "id": "linked.cycle.tail",
+        "guide": "Could a pointer leave a closed loop via None?",
+        "prompt": "If the guard fails before a meeting, what is established?",
+        "code": "# A → B → C → None\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next\n    if slow is fast:\n        break",
+        "values": [],
+        "choices": [
+          "The head is the entry",
+          "There is no reachable cycle",
+          "The list is empty"
+        ],
+        "answer": "There is no reachable cycle",
+        "hint": "A loop would keep both hops available forever.",
+        "why": "Reaching the end rules out a cycle from this head. The list can be nonempty."
+      }
+    ]
+  },
+  {
+    "id": "linked.merge",
+    "title": "Merge two sorted chains",
+    "intro": "Use a dummy output head. Attach the smaller front node and move just that input forward. Reuse the existing nodes, taking the left one first on ties.",
+    "tasks": [
+      {
+        "id": "linked.merge.pick",
+        "guide": "Which candidate is guaranteed to be smallest?",
+        "prompt": "Which node should follow the dummy?",
+        "code": "# left  → 2 → 8\n# right → 3 → 4\n# Both inputs are sorted.",
+        "values": [],
+        "choices": [
+          "3",
+          "8",
+          "2"
+        ],
+        "answer": "2",
+        "hint": "Compare the two current heads.",
+        "why": "2 is at most both front values. Sorted order guarantees that no hidden node is smaller."
+      },
+      {
+        "id": "linked.merge.advance",
+        "guide": "Which front node did you just use?",
+        "prompt": "After attaching left, which input update consumes exactly that node?",
+        "code": "if left.val <= right.val:\n    tail.next = left\n    ___\ntail = tail.next",
+        "values": [],
+        "choices": [
+          "left = left.next",
+          "right = right.next",
+          "left = right"
+        ],
+        "answer": "left = left.next",
+        "hint": "The right list has not contributed yet.",
+        "why": "Advance only left. Leaving it in place could link a node to itself on a later step."
+      },
+      {
+        "id": "linked.merge.tie",
+        "guide": "Label the two copies of 3 before sorting.",
+        "prompt": "Which node order respects the tie rule?",
+        "code": "# A(3) → B(5) and C(3) → D(4)\n# Choose left on equal values.",
+        "values": [],
+        "choices": [
+          "C A D B",
+          "A C D B",
+          "A C B D"
+        ],
+        "answer": "A C D B",
+        "hint": "A and C tie. The next smaller value is 4.",
+        "why": "Take A first, then C, then D and B. Each source keeps its internal order."
+      },
+      {
+        "id": "linked.merge.rest",
+        "guide": "Which assignment changes a link in the result?",
+        "prompt": "Which single line attaches all remaining nodes?",
+        "code": "# left = None\n# right → 7 → 9\n# tail ends the merged prefix.",
+        "values": [],
+        "choices": [
+          "tail = right",
+          "tail.next = right.next",
+          "tail.next = right"
+        ],
+        "answer": "tail.next = right",
+        "hint": "The rest of right is already connected.",
+        "why": "Linking tail to right preserves both 7 and 9. Moving the local tail variable alone would leave the output unchanged."
+      }
+    ]
+  },
+  {
+    "id": "linked.intersection",
+    "title": "Find a shared tail",
+    "intro": "Two acyclic lists intersect only when they reach the same object. Switch heads at None so both pointers cover the same combined distance, even with unequal prefixes.",
+    "tasks": [
+      {
+        "id": "linked.intersection.shared",
+        "guide": "Are X and Y the same node?",
+        "prompt": "Where do the lists first intersect?",
+        "code": "# X(6) → Z(9)\n# Y(6) → Z(9)\n# Z is one shared object.",
+        "values": [],
+        "choices": [
+          "X",
+          "Z",
+          "Y"
+        ],
+        "answer": "Z",
+        "hint": "Equal data can live in separate nodes.",
+        "why": "The nodes carrying 6 differ. Z is the first identical object on both walks."
+      },
+      {
+        "id": "linked.intersection.switch",
+        "guide": "Which prefix has p not walked yet?",
+        "prompt": "What goes in the blank?",
+        "code": "# p started at a, q started at b.\nwhile p is not q:\n    p = p.next if p else ___\n    q = q.next if q else a",
+        "values": [],
+        "choices": [
+          "a",
+          "None",
+          "b"
+        ],
+        "answer": "b",
+        "hint": "Each pointer should traverse both inputs.",
+        "why": "After reaching None, p starts at b. The paths then compensate for the difference in prefix lengths."
+      },
+      {
+        "id": "linked.intersection.disjoint",
+        "guide": "Can identical value sequences prove sharing?",
+        "prompt": "What do the switching pointers ultimately return?",
+        "code": "# A(1) → B(2) → None\n# C(1) → D(2) → None\n# All nodes are distinct.",
+        "values": [],
+        "choices": [
+          "None",
+          "B",
+          "D"
+        ],
+        "answer": "None",
+        "hint": "Both pointers can also meet at the end marker.",
+        "why": "No node is shared. Both walks eventually reach None together, which is the no-intersection answer."
+      },
+      {
+        "id": "linked.intersection.cost",
+        "guide": "Does either pointer need a set of visited nodes?",
+        "prompt": "What is the worst-case time and extra space?",
+        "code": "# Acyclic lists of lengths m and n.\n# Compare identities and switch heads.",
+        "values": [],
+        "choices": [
+          "O(mn) and O(1)",
+          "O(m+n) and O(1)",
+          "O(m+n) and O(m)"
+        ],
+        "answer": "O(m+n) and O(1)",
+        "hint": "Each visits at most both chains.",
+        "why": "Each pointer traverses at most m+n nodes with a constant number of references. A visited set would cost extra memory."
+      }
+    ]
+  }
+]

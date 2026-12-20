@@ -29,6 +29,19 @@ import androidx.compose.ui.unit.*
             p.close()
             drawPath(p, color)
         }
+        if (opponent == Opponent.HYDRA) {
+            val jade = if (won) glow else Color(0xff52d9be)
+            // Three angular heads, joined at a single tail.
+            plate(jade, 8,54, 24,54, 40,72, 40,36, 60,36, 60,72, 76,54, 92,54, 84,74, 50,98, 16,74)
+            plate(ink, 46,40, 54,40, 54,81, 50,87, 46,81)
+            for ((x,y) in listOf(19 to 30, 50 to 4, 81 to 30)) {
+                plate(jade, x-17,y, x,y+7, x+17,y, x+15,y+22, x,y+36, x-15,y+22)
+                plate(ink, x-11,y+10, x,y+15, x+11,y+10, x+9,y+20, x,y+28, x-9,y+20)
+                plate(glow, x-8,y+15, x-2,y+18, x-4,y+21, x-8,y+19)
+                plate(glow, x+8,y+15, x+2,y+18, x+4,y+21, x+8,y+19)
+            }
+            return@Canvas
+        }
         if (opponent == Opponent.PHANTOM) {
             val violet = if (won) glow else Color(0xffb793ff)
             plate(violet, 5, 44, 21, 16, 50, 4, 79, 16, 95, 44, 85, 90, 66, 78, 50, 97, 34, 78, 15, 90)

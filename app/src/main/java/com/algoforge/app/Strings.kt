@@ -2,9 +2,14 @@ package com.algoforge.app
 
 val stringModes = listOf("slice","build","clean","counts","mirror","anagram","subseq","unique","matches","runs").map { "strings.$it" }
 
-fun topic(l: Lesson) = if (l.id.startsWith("strings.")) "STRINGS" else "ARRAYS"
+fun topic(l: Lesson) = when {
+    l.id.startsWith("linked.") -> "LINKED LISTS"
+    l.id.startsWith("strings.") -> "STRINGS"
+    else -> "ARRAYS"
+}
 fun lessonNumber(l: Lesson, lessons: List<Lesson>) =
     when (l.id) {
+        in LinkTopic.byId -> LinkTopic.byId.getValue(l.id).ordinal+1
         in stringModes -> stringModes.indexOf(l.id)+1
         in AdvancedTopic.byId -> stringModes.size + AdvancedTopic.byId.getValue(l.id).ordinal + 1
         else -> lessons.indexOf(l)+1

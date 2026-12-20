@@ -1,6 +1,25 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.3 covers Arrays and Strings with 90 lessons, 363 recall questions, eight mini-bosses and 34 searchable mental models. Arrays and Strings have separate mastery exams, results and seven-day checks.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.4 covers Arrays, Strings and Linked Lists with 100 lessons, 403 recall questions, nine mini-bosses and 44 searchable mental models. Arrays and Strings have separate mastery exams, results and seven-day checks.
+
+## Try Linked Lists
+
+Open **Learn → Linked Lists → Reverse**. Tap **Step** once to save the successor, then **Your turn**. Where will A.next point after `cur.next = prev`? Try an answer and watch the two chains separate. Use **Back** to inspect the previous links, **Play** and **Pause** to watch the trace, or **Finish** to see the result.
+
+Letters identify objects and numbers show their values. **Edit nodes** accepts up to eight integers from −99 to 99 per list. Leave a list blank for an empty chain. In **Cycle entry**, choose which node the tail points to. In **Intersection**, choose where the second list joins the first. **Tricky case** in Intersection uses equal values on completely separate nodes.
+
+| Lessons | What to practise |
+| --- | --- |
+| 1–2 | Follow next links, distinguish object identity from value and find the first match. |
+| 3–5 | Insert into a gap, bypass a node with a dummy predecessor and reverse a chain in place. |
+| 6–8 | Find the second middle, remove the nth node from the end and locate a cycle entry. |
+| 9–10 | Merge sorted lists with stable ties and find a shared tail by switching heads. |
+
+Each lesson unlocks four recall cards and 45 XP on first completion. **Show Python → Copy code** copies a runnable example with the current inputs. The app itself uses Kotlin traces offline. Search **Library → Mental models** for `linked lists` to check your understanding of each method. Profile tracks these checks separately from Arrays and Strings stars.
+
+Play **Spot the pattern** twice in a row to cover all ten methods. A miss links to the corresponding lab. When you’re ready, open **Arena → Challenge Hydra**. Chain Hydra has three multiple-choice challenges and two typed answers. Clear all five for a trophy and a one-time 250 XP. You can leave, resume a saved stage or play a rematch.
+
+[Chapter](docs/screenshots/linked-lists.png) · [Predict a link](docs/screenshots/linked-predict.png) · [Cycle entry](docs/screenshots/linked-cycle.png) · [Intersection](docs/screenshots/linked-intersection.png) · [Chain Hydra](docs/screenshots/hydra.png)
 
 ## Try Strings Mastery
 
@@ -84,10 +103,10 @@ Open Arena → Challenge Breaker. Classify an approach, compute `out[1]` with a 
 Open Learn → Patterns. Step through Dutch flag 3-way partitioning, Cyclic sort and Missing # duplicate detection. Merge renders visual timeline bars across Overlapping, Nested and Disjoint presets, while Greedy end contrasts sorting by end time (`3`) against start time (`1`). Diff array marks `+d` / `-d` endpoints before a single prefix pass. Grid scan lets you tap any cell to inspect valid 4-neighbours, Spiral / 90° animates wall-shrinking traversal and transpose-plus-reverse rotation, XOR / vote demonstrates XOR cancellation and Boyer-Moore majority vote, and Pick pattern drills eight mixed prompts.
 
 ## Sixth mini-boss
-Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All eight bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All nine bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Mastery Exam, Delayed Transfer and Mental Models
-Open **Arena → Arrays Mastery** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 34 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
+Open **Arena → Arrays Mastery** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 44 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

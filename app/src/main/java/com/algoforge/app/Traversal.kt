@@ -78,7 +78,8 @@ enum class Opponent(val title:String,val nickname:String,val page:String) {
     BREAKER("Bound Breaker","Breaker","breaker"),
     SOVEREIGN("Matrix Sovereign","Sovereign","sovereign"),
     BARD("Echo Bard","Bard","bard"),
-    PHANTOM("Pattern Phantom","Phantom","phantom")
+    PHANTOM("Pattern Phantom","Phantom","phantom"),
+    HYDRA("Chain Hydra","Hydra","hydra")
 }
 
 fun Progress.encounter(opponent:Opponent)=when(opponent) {
@@ -90,6 +91,7 @@ fun Progress.encounter(opponent:Opponent)=when(opponent) {
     Opponent.SOVEREIGN->sovereign
     Opponent.BARD->bard
     Opponent.PHANTOM->phantom
+    Opponent.HYDRA->hydra
 }
 fun challenges(opponent:Opponent,run:Int)=when(opponent) {
     Opponent.GUARDIAN->battle(run)
@@ -100,6 +102,7 @@ fun challenges(opponent:Opponent,run:Int)=when(opponent) {
     Opponent.SOVEREIGN->sovereignBattle(run)
     Opponent.BARD->bardBattle(run)
     Opponent.PHANTOM->phantomBattle(run)
+    Opponent.HYDRA->hydraBattle(run)
 }
 private fun Progress.recordEncounter(opponent:Opponent,value:Boss)=when(opponent) {
     Opponent.GUARDIAN->copy(boss=value)
@@ -110,6 +113,7 @@ private fun Progress.recordEncounter(opponent:Opponent,value:Boss)=when(opponent
     Opponent.SOVEREIGN->copy(sovereign=value)
     Opponent.BARD->copy(bard=value)
     Opponent.PHANTOM->copy(phantom=value)
+    Opponent.HYDRA->copy(hydra=value)
 }
 
 fun Progress.strike(response:String,opponent:Opponent=Opponent.GUARDIAN):Progress {

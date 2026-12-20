@@ -5,12 +5,12 @@ import com.algoforge.app.AdvancedTopic.*
 internal data class AdvancedInput(val text: String, val pattern: String = "", val k: Int = 2)
 
 internal enum class AdvancedTopic(
-    val id: String,
-    val tile: String,
+    override val id: String,
+    override val tile: String,
     val sample: AdvancedInput,
     val trap: AdvancedInput,
     val parameter: String? = null
-) {
+) : PracticeTopic {
     BORDERS("strings.borders", "Prefix table", AdvancedInput("ababaca"), AdvancedInput("aaaa")),
     KMP("strings.kmp", "KMP search", AdvancedInput("abababa","aba"), AdvancedInput("abababac","ababac")),
     PERIOD("strings.period", "Repeat unit", AdvancedInput("abcabc"), AdvancedInput("ababa")),

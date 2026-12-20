@@ -1,5 +1,26 @@
 # Verification
 
+## Linked Lists
+
+Run the full build with JDK 17 and Android SDK 37. The Python checker reads only generated development examples under `app/build/link-examples`.
+
+```powershell
+.\gradlew.bat --offline testDebugUnitTest assembleDebug lintDebug --rerun-tasks
+python tools/check_linked_lists.py
+```
+
+`LinkedTrackTest` restores a v1.3 backup with a partial Strings exam, exercises the recall deck and checks independent model verification, Hydra retries, rematches, XP and merges. `LinkTraceTest` checks reference identity, graph snapshots, diagram wrapping, input validation, exercise coverage, every legal insertion gap and removal rank on small lists, stable merges, self-loops and shared tails. The Python checker runs the examples, replays the instructions shown on each frame, checks all displayed links and pointers, and compares the functions against independently constructed node sequences.
+
+On an onboarded Pixel 5 development emulator, set `FORGE_EMULATOR=emulator-5554` or the emulator’s actual serial. These checks use test progress and refuse WSA. Run them from the project root.
+
+- `python tools/linked_lists.py` checks all ten default results, a wrong prediction and correction, reverse stepping, a self-loop, copying Python and starting a second practice round.
+- `python tools/linked_lists.py --editor` checks play, pause, editing negative and repeated values, replay and switching off a cycle.
+- `python tools/linked_lists.py --reference` searches for Floyd’s model, completes its check, restarts and visits Profile and its Linked Lists shortcut.
+- `python tools/linked_lists.py --battle` assumes no prior Hydra attempt. It checks targeted practice, retry, resume after restart, both typed answers, victory and rematch XP.
+- `python tools/linked_lists.py --lesson` assumes an unstarted Nodes lesson. It checks a miss, retry, restart, completion, XP and the next recommendation.
+
+For an upgrade, record XP, due reviews and mastery before installing in place. Check the old tracks again afterwards. Verify that the new cards appear after the first Linked Lists lesson, a model check survives restart and the trophy appears in Profile.
+
 ## Strings Mastery
 
 Run from the repository root with JDK 17, Android SDK 37 and Python 3.

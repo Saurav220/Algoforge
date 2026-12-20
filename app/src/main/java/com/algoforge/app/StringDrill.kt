@@ -12,11 +12,16 @@ import androidx.compose.ui.unit.dp
 import com.algoforge.app.AdvancedTopic.*
 import kotlin.random.Random
 
-internal data class Prompt(
-    val topic: AdvancedTopic,
+internal interface PracticeTopic {
+    val id: String
+    val tile: String
+}
+
+internal data class Prompt<T : PracticeTopic>(
+    val topic: T,
     val prompt: String,
     val reason: String,
-    val choices: List<AdvancedTopic>
+    val choices: List<T>
 )
 
 private val prompts = listOf(
@@ -53,22 +58,27 @@ private val prompts = listOf(
 )
 
 // Each consecutive pair of rounds draws from a single shuffled deck.
-internal fun patternSprint(round: Int): List<Prompt> {
+internal fun patternSprint(round: Int) = practiceDeck(prompts,round)
+
+internal fun <T : PracticeTopic> practiceDeck(prompts: List<Prompt<T>>, round: Int): List<Prompt<T>> {
     val shuffled = prompts.shuffled(Random(round/2))
     val rng = Random(round)
     return shuffled.drop((round%2)*5).take(5).map { it.copy(choices=it.choices.shuffled(rng)) }
 }
 
 @Composable
-internal fun StringDrill(exit: () -> Unit, practise: (String) -> Unit) {
+internal fun <T : PracticeTopic> PatternDrill(
+    track: String, backLabel: String, questions: (Int) -> List<Prompt<T>>,
+    exit: () -> Unit, practise: (String) -> Unit
+) {
     var round by rememberSaveable { mutableIntStateOf(Random.nextInt(500000)*2) }
-    val deck = remember(round) { patternSprint(round) }
+    val deck = remember(round) { questions(round) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var answers by rememberSaveable { mutableStateOf("") }
     val missed = deck.take(answers.length).filterIndexed { i,q -> q.choices[answers[i].digitToInt()]!=q.topic }
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
         IconButton(onClick=exit) { Icon(Icons.Default.Close,"Close drill") }
-        Label("ADVANCED STRINGS   /   PRACTICE")
+        Label("$track   /   PRACTICE")
     }
     Heading("Spot the pattern",24)
     ForgeProgressBar(answers.length.toFloat()/deck.size,color=colors.secondary)
@@ -87,7 +97,7 @@ internal fun StringDrill(exit: () -> Unit, practise: (String) -> Unit) {
             index=0
             answers=""
         }
-        SecondaryAction("Back to Advanced",action=exit)
+        SecondaryAction(backLabel,action=exit)
         return
     }
     val q = deck[index]
