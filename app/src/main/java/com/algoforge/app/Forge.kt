@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.*
     val lessons=model.lessons
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var page by rememberSaveable { mutableStateOf("") }
+    var traversal by rememberSaveable { mutableStateOf(false) }
     var openLab by rememberSaveable { mutableStateOf(false) }
     val tabs=listOf("Home","Learn","Arena","Library","Profile")
     val icons=listOf(Icons.Default.Home,Icons.Default.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
@@ -57,24 +58,47 @@ import androidx.compose.ui.unit.*
                 }
             }
         }) { insets ->
-            key(tab,page,p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
+            key(tab,page,traversal,if(page=="boss")p.boss.stage else 0,p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
                 Column(Modifier.fillMaxSize().padding(insets).imePadding().verticalScroll(rememberScrollState())
                     .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     when {
                         p.name.isBlank()->Welcome(p,save)
+                        page=="boss"->Guardian(p,save,{page="";tab=2},{id->
+                            tab=2
+                            start(lessons.first{it.id==id},true)
+                        })
                         page=="lesson"->LessonView(lesson,p,save,{page=""},{page="done"},openLab,{openLab=!openLab})
                         page=="done"->{
                             Bot(90)
                             Label("ARRAYS   /   "+lesson.title.uppercase())
                             Heading("Lesson complete")
                             Body("You finished all ${lesson.tasks.size} challenges. Your recall cards are ready in the library.")
-                            Panel { Heading("${p.xp} XP",32); Body("Total earned • 45 XP per unique lesson") }
+                            Panel { Heading("${p.xp} XP",32); Body("Total earned • 45 XP per unique lesson ${if(p.boss.cleared)"• 250 XP for the Guardian" else ""}") }
                             Action("Back home"){ page="";tab=0 }
                             if(next!=lesson) TextButton(onClick={start(next)}) { Text("Next • ${next.title}") }
                         }
                         tab==0->Home(p,lessons,next,{start(next)},{tab=it})
                         tab==1->{
                             Label("LEARNING PATH   /   PYTHON")
+                            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                FilterChip(!traversal,{traversal=false},{Text("Fundamentals")})
+                                FilterChip(traversal,{traversal=true},{Text("Traversal")})
+                            }
+                            if(traversal) {
+                                Heading("Traversal & aggregation",25)
+                                Body("Choose a loop to trace. Edit the values, predict the next state and step through the Python code.")
+                                Panel {
+                                    Label("LOOP LABS")
+                                    listOf("Forward","Reverse","Index","Enumerate","Sum","Min / max","Count","Search","Second","Debug").withIndex().toList().chunked(2).forEach { pair ->
+                                        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                            pair.forEach { (n,text) ->
+                                                OutlinedButton(onClick={start(lessons.first{it.id==modes[n]},true)},modifier=Modifier.weight(1f),contentPadding=PaddingValues(6.dp)){Text(text)}
+                                            }
+                                        }
+                                    }
+                                }
+                                BossEntry(p){page="boss"}
+                            } else {
                             Heading("Array Fundamentals")
                             Body("Choose any lesson. Tap Continue to save each step. Open a lab in lessons 6–10 to experiment.")
                             Panel {
@@ -88,8 +112,10 @@ import androidx.compose.ui.unit.*
                                     }
                                 }
                             }
+                            }
                             lessons.forEachIndexed { i,l ->
-                                if(i==10) Heading("Practice previews",22)
+                                if((l.id in modes)!=traversal) return@forEachIndexed
+                                if(l.id=="arrays.pairs") Heading("Practice preview",22)
                                 if(i in listOf(0,5)) Label(if(i==0)"01–05    /    INDEXING" else "06–10    /    OPERATIONS")
                                 Panel(Modifier.clickable{start(l)}) {
                                     Label("${(i+1).toString().padStart(2,'0')}    "+when {
@@ -101,7 +127,7 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab==2->Arena(p,save)
+                        tab==2->Arena(p,save){page="boss"}
                         tab==3->Library(p,lessons,save)
                         else->Profile(p,lessons,save)
                     }
@@ -148,7 +174,7 @@ import androidx.compose.ui.unit.*
     }
     Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
         Panel(Modifier.weight(1f).clickable{go(3)}) { Label("RECALL");Heading("$due due",20) }
-        Panel(Modifier.weight(1f).clickable{go(2)}) { Label("ARENA",colors.primary);Heading("Pointer Pilot",18) }
+        Panel(Modifier.weight(1f).clickable{go(2)}) { Label("ARENA",colors.primary);Heading("Guardian",18) }
     }
     Row(verticalAlignment=Alignment.CenterVertically) {
         Heading("Arrays",20);Spacer(Modifier.weight(1f))
@@ -171,7 +197,7 @@ import androidx.compose.ui.unit.*
         IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
         Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if(l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
+        if(l.id in modes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
             TextButton(onClick=toggleLab){Text(if(lab)"Close lab" else "Open lab")}
     }
     LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)

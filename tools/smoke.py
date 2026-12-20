@@ -40,6 +40,7 @@ if __name__ == "__main__":
     find("Reveal answer")
     find("Good")
     find("Arena")
+    find("Pointer Pilot")
     find("New round")
     find("Profile")
     find("Mistake notebook",False)

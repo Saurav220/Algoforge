@@ -97,7 +97,7 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
         }
         AlertDialog(onDismissRequest={incoming=null},title={Text("Review backup")},text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}")
+                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nGuardian   ${if(other.boss.cleared)"Defeated" else "${other.boss.stage}/5"}")
                 Body("Current profile • ${p.xp} XP")
                 Body("Merge keeps your settings, combines lessons and uses the latest card ratings. Replace loads the selected profile. Both save one recovery copy on this device.")
                 Action("Merge • ${p.merge(other).xp} XP"){applyImport(true)}

@@ -15,8 +15,8 @@ class UpgradeTest {
                     progress=progress.submit(l,true)
                 }
             }
-            assertEquals(540,progress.xp)
-            assertEquals(51,cards(progress,lessons).size)
+            assertEquals(945,progress.xp)
+            assertEquals(87,cards(progress,lessons).size)
             assertEquals(progress,restore(export(progress),lessons))
         }
     }
@@ -34,7 +34,7 @@ class UpgradeTest {
         assertEquals(2,state.missed[deck.last().first])
     }
     @Test fun foundationIsComplete() {
-        assertEquals(12,lessons.size)
+        assertEquals(21,lessons.size)
         assertTrue(lessons.all { it.tasks.size>=4 })
     }
     @Test fun legacyAnswersKeepTheirKeys() {

@@ -32,6 +32,7 @@ fun export(p:Progress)=Json.encodeToString(Archive("AlgoForge",1,p,digest(p)))
 fun restore(raw:String, lessons:List<Lesson>):Progress {
     val archive=Json.decodeFromString<Archive>(raw)
     val p=archive.progress
+    require(p.boss.run in 0..100000000 && p.boss.stage in 0..5 && p.boss.misses in 0..100000000)
     require(archive.app=="AlgoForge" && archive.version==1 && digest(p)==archive.checksum)
     val catalog=lessons.associateBy { it.id }
     val cards=lessons.flatMap { it.tasks }.map { it.id }.toSet()
@@ -66,7 +67,8 @@ fun Progress.merge(other:Progress):Progress {
         val source=if(positions[id]==n) this else other
         source.cursors[id]?.let { id to it }
     }.toMap()
-    return copy(completed=completed+other.completed,dates=dates+other.dates,best=maxOf(best,other.best),
+    return copy(boss=maxOf(boss,other.boss,compareBy(Boss::run,Boss::stage,Boss::misses)),
+        completed=completed+other.completed,dates=dates+other.dates,best=maxOf(best,other.best),
         positions=furthest,cursors=keys,missed=maxima(missed,other.missed),help=maxima(help,other.help),
         reviews=(reviews.keys+other.reviews.keys).associateWith { key ->
             listOfNotNull(reviews[key],other.reviews[key]).maxBy { it.lastReviewedAt }

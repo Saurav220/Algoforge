@@ -1,5 +1,16 @@
 # AlgoForge progress
 
+## 0.4.0 • Traversal and aggregation
+- 21 lessons and 87 questions. Running totals retains its original IDs and joins nine additional traversal lessons. Ten labs show loop state with step, rewind, play and editable examples.
+- Array Guardian offers recognition, tracing, debugging, keyword completion and a distinct runner-up problem. Stage progress persists. The first victory grants a badge and 250 XP. Arena still includes Pointer Pilot.
+- The signed debug build is in dist/AlgoForge-0.4.0-debug.apk. Install over v0.3 with the same signing key. Export a backup before changing devices.
+
+## Verified on 0.4.0
+All 20 JVM tests passed, including a v0.3 JSON fixture. Android 15 emulator upgrade retained 45 XP and four cards due. The boss smoke test covered a wrong answer, retry, process restart, typed answers, a 295 XP victory total and rematch. The traversal smoke test checked stepping, rewind, playback, first-match search and duplicate highs. Custom input [-8, -3, -3, -5] returned high −3 and second −5. APK v2 signature verified. Physical devices and exhaustive UI checks of every lesson remain untested.
+
+## Next
+Expand in-place array manipulation and two pointers. Track independent mixed practice and delayed mastery separately from XP. Free-form Python execution remains blocked by the isolated startup issue recorded in docs/TESTING.md.
+
 ## 0.3.0 • Array Fundamentals
 - 10 fundamentals lessons plus Running totals and Two pointers. The 51 checked questions unlock matching recall cards.
 - Learn shortcuts open five labs. Insert and Delete support index selection, animated steps, pause, replay and back. Slice has range controls, Copy compares shared and separate outer lists, and Cost displays operation counts.
@@ -9,9 +20,6 @@
 
 ## Verified
 13 JVM tests passed. The Android 15 AlgoForge35 emulator retained 45 XP, four due reviews and the second question of Count from the end after the v0.2 upgrade. Verified step playback, assistance, export through Downloads, merge and recovery. The final lab smoke test entered all five labs, played deletion and confirmed mutating a copy leaves the source unchanged. APK v2 signature verified. Physical hardware, screen readers and other API levels remain untested.
-
-## Next
-Develop traversal lessons and independent mixed recognition, then mastery evidence, a mini-boss and daily planning. Free-form Python execution remains blocked by isolated startup in the separate Chaquopy probe. The current lessons use checked questions. See docs/TESTING.md and docs/DECISIONS.md.
 
 ## 0.2.0 • Previous milestone
 Four starter lessons, 18 questions, profile and four themes, local progress, mistake notebook, FSRS recall and Pointer Pilot. Five unit tests and the original emulator smoke test passed.

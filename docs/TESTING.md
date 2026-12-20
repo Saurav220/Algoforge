@@ -11,6 +11,9 @@ It covers onboarding, a wrong answer, retry, process restart after Continue, com
 ## Version 0.3 checks
 After onboarding, start on Home and run python tools/labs.py on the test emulator. For upgrade testing, finish Meet the array on v0.2, rate one card Good, finish one step in Count from the end and install v0.3 over it. Verify 45 XP, four cards due and challenge two of lesson four. For backup testing, export to Downloads, import the same document and merge. Verify the recovery copy is available and opens a second preview.
 
+## Version 0.4 checks
+Use a disposable emulator upgraded from v0.3 with one completed lesson, four due cards, 45 XP and no boss history. Start on Home. Run python tools/guardian.py to exercise the first encounter, intentional miss, forced restart, two typed answers, victory and rematch. Run python tools/traversal.py from Home to test Sum, Search and Second. Other profile states can use the ordinary app directly. JVM tests include the previous emulator backup, repeated and negative extrema, 50 generated challenge sets and two victories across serialisation.
+
 ## Offline Python feasibility
 The optional :probe project is a separate test application with a fixed sum and no external source input. Run `./gradlew -Pprobe :probe:assembleDebug` to build it. The ordinary app build excludes the module.
 

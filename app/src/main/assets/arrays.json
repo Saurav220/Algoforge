@@ -729,6 +729,274 @@
     ]
   },
   {
+    "id": "arrays.forward",
+    "title": "Visit every value",
+    "intro": "A traversal visits one slot at a time. Track the value assigned to x before doing any arithmetic.",
+    "tasks": [
+      {
+        "id": "arrays.forward.first",
+        "prompt": "What prints first?",
+        "code": "for x in [4, 7, 2]:\n    print(x)",
+        "choices": [
+          "0",
+          "4",
+          "2"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Where does the scan begin?",
+        "hint": "Read the first value from the left.",
+        "why": "The loop prints 4, 7 and 2 in order."
+      },
+      {
+        "id": "arrays.forward.second",
+        "prompt": "What is x on the second visit?",
+        "code": "for x in [9, 3, 6]:\n    print(x)",
+        "choices": [
+          "1",
+          "6",
+          "3"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Is x an index?",
+        "hint": "Read the second item.",
+        "why": "The second position has index 1 and value 3."
+      },
+      {
+        "id": "arrays.forward.repeat",
+        "prompt": "How many times does print run?",
+        "code": "for x in [2, 2, 2, 5]:\n    print(x)",
+        "choices": [
+          "4",
+          "2",
+          "3"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Do repeats share a position?",
+        "hint": "Count slots including repeats.",
+        "why": "All four positions receive one visit each."
+      },
+      {
+        "id": "arrays.forward.empty",
+        "prompt": "What prints after the loop?",
+        "code": "visits = 0\nfor x in []:\n    visits += 1\nprint(visits)",
+        "choices": [
+          "1",
+          "0",
+          "IndexError"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "How many values are present?",
+        "hint": "The body can run zero times.",
+        "why": "The counter keeps its initial value on empty input."
+      }
+    ]
+  },
+  {
+    "id": "arrays.backward",
+    "title": "Walk backwards",
+    "intro": "A negative step visits smaller indices. Begin at the last valid index and stop just beyond the first one.",
+    "tasks": [
+      {
+        "id": "arrays.backward.start",
+        "prompt": "Which index starts a reverse scan?",
+        "code": "a = [8, 1, 6, 3]\ni = len(a) - 1",
+        "choices": [
+          "4",
+          "0",
+          "3"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "What is the length?",
+        "hint": "Subtract one for zero-based indexing.",
+        "why": "Four slots have indices 0 through 3."
+      },
+      {
+        "id": "arrays.backward.stop",
+        "prompt": "Which stop includes index zero?",
+        "code": "for i in range(3, ___, -1):\n    print(i)",
+        "choices": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "answer": "-1",
+        "values": [],
+        "guide": "Does range include the stop?",
+        "hint": "Step one past zero.",
+        "why": "The excluded stop −1 gives 3, 2, 1, 0."
+      },
+      {
+        "id": "arrays.backward.read",
+        "prompt": "Which sequence prints?",
+        "code": "for x in reversed([2, 9, 4]):\n    print(x)",
+        "choices": [
+          "2, 1, 0",
+          "4, 9, 2",
+          "2, 9, 4"
+        ],
+        "answer": "4, 9, 2",
+        "values": [],
+        "guide": "Are you reading indices or values?",
+        "hint": "Read the values from the right.",
+        "why": "reversed visits items backwards without changing the list."
+      },
+      {
+        "id": "arrays.backward.skip",
+        "prompt": "Which index is missed?",
+        "code": "for i in range(4, 0, -1):\n    print(i)",
+        "choices": [
+          "1",
+          "4",
+          "0"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Which endpoint is excluded?",
+        "hint": "Start at 4 and stop before 0.",
+        "why": "The loop visits 4, 3, 2 and 1."
+      }
+    ]
+  },
+  {
+    "id": "arrays.indices",
+    "title": "Follow the index",
+    "intro": "Use a position when changing a slot or comparing neighbours. Before reading i + 1, check that it exists.",
+    "tasks": [
+      {
+        "id": "arrays.indices.position",
+        "prompt": "What prints on the final visit?",
+        "code": "a = [8, 3, 9]\nfor i in range(len(a)):\n    print(i)",
+        "choices": [
+          "2",
+          "9",
+          "3"
+        ],
+        "answer": "2",
+        "values": [],
+        "guide": "What does range generate?",
+        "hint": "The length is excluded.",
+        "why": "The loop visits indices 0, 1 and 2."
+      },
+      {
+        "id": "arrays.indices.update",
+        "prompt": "What does a become?",
+        "code": "a = [3, 2]\nfor i in range(len(a)):\n    a[i] *= 2",
+        "choices": [
+          "[3, 2]",
+          "[6, 4]",
+          "[5, 4]"
+        ],
+        "answer": "[6, 4]",
+        "values": [],
+        "guide": "Which slot changes each time?",
+        "hint": "Double each item once.",
+        "why": "Assignment writes both doubled values back into the list."
+      },
+      {
+        "id": "arrays.indices.pair",
+        "prompt": "Which stop visits every adjacent pair safely?",
+        "code": "a = [4, 7, 1]\nfor i in range(___):\n    print(a[i], a[i+1])",
+        "choices": [
+          "len(a)",
+          "len(a) + 1",
+          "len(a) - 1"
+        ],
+        "answer": "len(a) - 1",
+        "values": [],
+        "guide": "Where can the last pair start?",
+        "hint": "The largest safe i is 1.",
+        "why": "range(2) visits 0 and 1. Starting at 2 would read index 3."
+      },
+      {
+        "id": "arrays.indices.stride",
+        "prompt": "Which values print?",
+        "code": "a = [8, 4, 2, 9, 3]\nfor i in range(1, 5, 2):\n    print(a[i])",
+        "choices": [
+          "4, 9",
+          "1, 3",
+          "8, 2, 3"
+        ],
+        "answer": "4, 9",
+        "values": [],
+        "guide": "Where does the loop begin?",
+        "hint": "Use indices 1 and 3.",
+        "why": "A step of 2 skips alternate slots."
+      }
+    ]
+  },
+  {
+    "id": "arrays.enumerate",
+    "title": "Pair positions with values",
+    "intro": "enumerate supplies a counter and a value together. By default the counter is the zero-based index.",
+    "tasks": [
+      {
+        "id": "arrays.enumerate.first",
+        "prompt": "Which pair comes first?",
+        "code": "for i, x in enumerate([6, 2]):\n    print(i, x)",
+        "choices": [
+          "(1, 6)",
+          "(0, 6)",
+          "(6, 0)"
+        ],
+        "answer": "(0, 6)",
+        "values": [],
+        "guide": "What is the default counter?",
+        "hint": "The index comes before the value.",
+        "why": "The first pair is 0 and 6."
+      },
+      {
+        "id": "arrays.enumerate.start",
+        "prompt": "What prints last?",
+        "code": "a = [4, 9, 3]\nfor k, x in enumerate(a, 1):\n    print(k, x)",
+        "choices": [
+          "2 3",
+          "3 9",
+          "3 3"
+        ],
+        "answer": "3 3",
+        "values": [],
+        "guide": "Does a custom start skip items?",
+        "hint": "Label the items 1, 2 and 3.",
+        "why": "A starting counter of 1 changes labels while visiting every item."
+      },
+      {
+        "id": "arrays.enumerate.matches",
+        "prompt": "Which indices print?",
+        "code": "a = [5, 2, 5]\nfor i, x in enumerate(a):\n    if x == 5: print(i)",
+        "choices": [
+          "0, 2",
+          "5, 5",
+          "1, 3"
+        ],
+        "answer": "0, 2",
+        "values": [],
+        "guide": "Which positions hold 5?",
+        "hint": "Check the first and last slots.",
+        "why": "Both matching indices are reported."
+      },
+      {
+        "id": "arrays.enumerate.pick",
+        "prompt": "How can you get position and value together?",
+        "code": "for i, x in ___:\n    print(i, x)",
+        "choices": [
+          "range(len(a))",
+          "enumerate(a)",
+          "len(a)"
+        ],
+        "answer": "enumerate(a)",
+        "values": [],
+        "guide": "How many variables need values?",
+        "hint": "Choose the expression yielding pairs.",
+        "why": "enumerate yields each index with its corresponding item."
+      }
+    ]
+  },
+  {
     "id": "arrays.traversal",
     "title": "Running totals",
     "intro": "Keep one running total as you visit each number. After every step, it holds the sum of everything you have seen so far.",
@@ -804,6 +1072,341 @@
         "why": "Each reset discards the previous sum. Only the last value survives.",
         "id": "arrays.traversal:3",
         "guide": "Which line runs again at each visit?"
+      }
+    ]
+  },
+  {
+    "id": "arrays.extrema",
+    "title": "Track minimum and maximum",
+    "intro": "For a non-empty list, initialise both records from a real reading. After each visit they bound everything seen so far.",
+    "tasks": [
+      {
+        "id": "arrays.extrema.negative",
+        "prompt": "Which initial value works for every non-empty list of numbers?",
+        "code": "a = [-8, -3, -5]\nhigh = ___\nfor x in a:\n    high = max(high, x)",
+        "choices": [
+          "0",
+          "len(a)",
+          "a[0]"
+        ],
+        "answer": "a[0]",
+        "values": [],
+        "guide": "Could all readings be negative?",
+        "hint": "Start with an actual reading.",
+        "why": "A zero would beat every negative reading without appearing in the list."
+      },
+      {
+        "id": "arrays.extrema.low",
+        "prompt": "What is low after the third visit?",
+        "code": "low = 8\nfor x in [8, 3, 5, 1]:\n    low = min(low, x)",
+        "choices": [
+          "3",
+          "1",
+          "5"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Which prefix has been visited?",
+        "hint": "Ignore the fourth value for now.",
+        "why": "The minimum of 8, 3 and 5 is 3."
+      },
+      {
+        "id": "arrays.extrema.spread",
+        "prompt": "What is the spread?",
+        "code": "a = [-4, 6, 2]\nprint(max(a) - min(a))",
+        "choices": [
+          "2",
+          "10",
+          "6"
+        ],
+        "answer": "10",
+        "values": [],
+        "guide": "Which endpoints define spread?",
+        "hint": "Subtract the negative minimum.",
+        "why": "6 − (−4) = 10."
+      },
+      {
+        "id": "arrays.extrema.empty",
+        "prompt": "How do you handle an empty list before reading a[0]?",
+        "code": "def peak(a):\n    ___\n    high = a[0]",
+        "choices": [
+          "high = 0",
+          "a.sort()",
+          "if not a: return None"
+        ],
+        "answer": "if not a: return None",
+        "values": [],
+        "guide": "Does index 0 always exist?",
+        "hint": "Exit before indexing empty input.",
+        "why": "An explicit empty-input policy prevents IndexError."
+      }
+    ]
+  },
+  {
+    "id": "arrays.count",
+    "title": "Count matching values",
+    "intro": "Start at zero. Increment only when a reading passes your test. Decide whether you need every match or just one.",
+    "tasks": [
+      {
+        "id": "arrays.count.equal",
+        "prompt": "What is hits at the end?",
+        "code": "hits = 0\nfor x in [3, 1, 3, 3]:\n    if x == 3: hits += 1",
+        "choices": [
+          "3",
+          "4",
+          "1"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Which item fails the condition?",
+        "hint": "Skip only the 1.",
+        "why": "Every occurrence of 3 adds one."
+      },
+      {
+        "id": "arrays.count.even",
+        "prompt": "Which condition counts even values including zero?",
+        "code": "if ___:\n    hits += 1",
+        "choices": [
+          "x > 0",
+          "x % 2 == 0",
+          "x % 2 == 1"
+        ],
+        "answer": "x % 2 == 0",
+        "values": [],
+        "guide": "What remainder does an even number leave?",
+        "hint": "Divide by 2.",
+        "why": "An even number is divisible by 2 with remainder zero."
+      },
+      {
+        "id": "arrays.count.threshold",
+        "prompt": "How many readings are strictly above 5?",
+        "code": "a = [5, 8, 5, 7]",
+        "choices": [
+          "4",
+          "3",
+          "2"
+        ],
+        "answer": "2",
+        "values": [],
+        "guide": "Does equality count?",
+        "hint": "Ignore both 5s.",
+        "why": "Only 8 and 7 exceed the threshold."
+      },
+      {
+        "id": "arrays.count.break",
+        "prompt": "Why is only one match counted?",
+        "code": "hits = 0\nfor x in [2, 2, 2]:\n    if x == 2:\n        hits += 1\n        break",
+        "choices": [
+          "break ends the scan",
+          "The count starts at 0",
+          "The values repeat"
+        ],
+        "answer": "break ends the scan",
+        "values": [],
+        "guide": "What happens after the increment?",
+        "hint": "Which statement leaves the loop?",
+        "why": "Remove break when every match matters."
+      }
+    ]
+  },
+  {
+    "id": "arrays.search",
+    "title": "Linear search",
+    "intro": "Look for a target from the left. Stop at the first match and keep a separate result for cases where the target is absent.",
+    "tasks": [
+      {
+        "id": "arrays.search.first",
+        "prompt": "Which index is returned?",
+        "code": "def find(a):\n    for i, x in enumerate(a):\n        if x == 6: return i\nfind([6, 4, 6])",
+        "choices": [
+          "2",
+          "0",
+          "6"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Which match is visited first?",
+        "hint": "Returning exits the function immediately.",
+        "why": "The first item matches. Its index is 0."
+      },
+      {
+        "id": "arrays.search.absent",
+        "prompt": "What does found hold?",
+        "code": "found = -1\nfor i, x in enumerate([3, 7]):\n    if x == 9: found = i",
+        "choices": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": "-1",
+        "values": [],
+        "guide": "Does the assignment run?",
+        "hint": "The target is absent.",
+        "why": "The sentinel −1 survives. Check it before indexing since a[-1] reads the final item."
+      },
+      {
+        "id": "arrays.search.worst",
+        "prompt": "How many comparisons prove 6 is missing from this unsorted list using linear search?",
+        "code": "a = [1, 8, 3, 5, 2]",
+        "choices": [
+          "5",
+          "3",
+          "1"
+        ],
+        "answer": "5",
+        "values": [],
+        "guide": "Is there a sorted-order guarantee?",
+        "hint": "Any unchecked position might contain 6.",
+        "why": "An unsuccessful search examines all n items."
+      },
+      {
+        "id": "arrays.search.last",
+        "prompt": "What changes when break is omitted?",
+        "code": "a = [8, 2, 8]\nfor i, x in enumerate(a):\n    if x == 8: found = i",
+        "choices": [
+          "First match wins",
+          "Last match wins",
+          "No match is saved"
+        ],
+        "answer": "Last match wins",
+        "values": [],
+        "guide": "Can found change more than once?",
+        "hint": "Trace the assignments at 0 and 2.",
+        "why": "The last assignment overwrites the earlier index."
+      }
+    ]
+  },
+  {
+    "id": "arrays.second",
+    "title": "Second largest distinct",
+    "intro": "Keep two different leaders. When a new maximum arrives, the old maximum moves to second place. Ignore ties for first.",
+    "tasks": [
+      {
+        "id": "arrays.second.tie",
+        "prompt": "What is the second largest distinct value?",
+        "code": "a = [7, 7, 2, 5]",
+        "choices": [
+          "7",
+          "2",
+          "5"
+        ],
+        "answer": "5",
+        "values": [],
+        "guide": "How many different scores exist?",
+        "hint": "Drop duplicate ranks.",
+        "why": "The distinct descending scores are 7, 5 and 2."
+      },
+      {
+        "id": "arrays.second.promote",
+        "prompt": "A new record arrives. What becomes second?",
+        "code": "high, second = 6, 4\nx = 9",
+        "choices": [
+          "6",
+          "4",
+          "9"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Which number was leading?",
+        "hint": "Save the old high before replacing it.",
+        "why": "The new pair is 9 and 6."
+      },
+      {
+        "id": "arrays.second.between",
+        "prompt": "Which update keeps the two highest distinct values?",
+        "code": "high, second = 9, 3\nx = 7",
+        "choices": [
+          "high = x",
+          "second = x",
+          "No change"
+        ],
+        "answer": "second = x",
+        "values": [],
+        "guide": "Where does 7 fit?",
+        "hint": "Compare it with both records.",
+        "why": "7 beats 3 while staying below 9."
+      },
+      {
+        "id": "arrays.second.none",
+        "prompt": "Return None if no distinct runner-up exists. What should this return?",
+        "code": "a = [-3, -3, -3]",
+        "choices": [
+          "-3",
+          "0",
+          "None"
+        ],
+        "answer": "None",
+        "values": [],
+        "guide": "How many different values exist?",
+        "hint": "A second rank requires a second distinct value.",
+        "why": "All readings tie, so there is no runner-up."
+      }
+    ]
+  },
+  {
+    "id": "arrays.debug",
+    "title": "Debug the scan",
+    "intro": "Find the first iteration where the state stops matching its meaning. Check boundaries, initial values and where each update happens.",
+    "tasks": [
+      {
+        "id": "arrays.debug.reset",
+        "prompt": "The result should be 9. Which fix works?",
+        "code": "for x in [2, 3, 4]:\n    total = 0\n    total += x",
+        "choices": [
+          "Initialise before the loop",
+          "Use total = x",
+          "Break after adding"
+        ],
+        "answer": "Initialise before the loop",
+        "values": [],
+        "guide": "Which line destroys previous work?",
+        "hint": "The total should start at zero only once.",
+        "why": "Moving initialisation outside preserves earlier additions."
+      },
+      {
+        "id": "arrays.debug.bound",
+        "prompt": "Which replacement loop header visits every index safely?",
+        "code": "a = [2, 3]\nfor i in range(len(a)+1):\n    print(a[i])",
+        "choices": [
+          "for i in range(1):",
+          "for i in range(len(a)):",
+          "for i in range(3):"
+        ],
+        "answer": "for i in range(len(a)):",
+        "values": [],
+        "guide": "Which index triggers the exception?",
+        "hint": "The stop is already excluded.",
+        "why": "range(2) produces exactly 0 and 1."
+      },
+      {
+        "id": "arrays.debug.mutation",
+        "prompt": "Why is a unchanged?",
+        "code": "a = [1, 2]\nfor x in a:\n    x += 1",
+        "choices": [
+          "The loop skips 1",
+          "Lists cannot change",
+          "Only x is rebound"
+        ],
+        "answer": "Only x is rebound",
+        "values": [],
+        "guide": "Where is the new integer assigned?",
+        "hint": "Look for a write to a slot.",
+        "why": "Use a[i] += 1 to replace the list entry."
+      },
+      {
+        "id": "arrays.debug.early",
+        "prompt": "Which repair lets the scan find 8?",
+        "code": "def find(a):\n    for x in a:\n        if x == 8: return True\n        return False\nfind([1, 8])",
+        "choices": [
+          "Return False after the loop",
+          "Return False first",
+          "Skip the final item"
+        ],
+        "answer": "Return False after the loop",
+        "values": [],
+        "guide": "Does the second visit happen?",
+        "hint": "Failure is certain only after checking all items.",
+        "why": "A non-match at index 0 says nothing about index 1. Dedent return False."
       }
     ]
   },

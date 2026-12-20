@@ -71,7 +71,18 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     }
 }
 
-@Composable fun Arena(p:Progress,save:(Progress)->Unit) {
+@Composable fun Arena(p:Progress,save:(Progress)->Unit,battle:()->Unit) {
+    var pilot by rememberSaveable { mutableStateOf(false) }
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        FilterChip(!pilot,{pilot=false},{Text("Mini-boss")})
+        FilterChip(pilot,{pilot=true},{Text("Pointer Pilot")})
+    }
+    if(!pilot) {
+        BossEntry(p,battle)
+        Heading("Prepare for battle",20)
+        Body("Recognise the scan, trace a total, repair a bug, complete a loop and handle duplicate scores. Train in Learn → Traversal. Miss a stage and you can practise its lesson before returning.")
+        return
+    }
     var round by remember { mutableStateOf(PairRound.generate()) }
     var message by remember { mutableStateOf("") }
     var won by remember {mutableStateOf(false)}
@@ -114,6 +125,12 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     Label("PROFILE   /   PYTHON")
     Heading(p.name)
     Body("${p.xp} XP   •   Study days: ${p.dates.size}   •   Pairs: ${p.best}")
+    if(p.boss.cleared) Panel {
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            GuardianBadge(true)
+            Column { Label("FIRST VICTORY  •  250 XP");Heading("Array Guardian",18) }
+        }
+    }
     Heading("Theme",20)
     listOf("Midnight","Paper","OLED","System").chunked(2).forEach { pair ->
         Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {

@@ -14,10 +14,11 @@ data class Progress(
     val missed: Map<String,Int> = emptyMap(),
     val reviews: Map<String,ReviewRecord> = emptyMap(),
     val best: Int = 0,
-    val dates: Set<String> = emptySet()
+    val dates: Set<String> = emptySet(),
+    val boss: Boss = Boss()
 ) {
     val step get() = positions[current] ?: 0
-    val xp get() = completed.size * 45
+    val xp get() = completed.size * 45 + (if(boss.cleared) 250 else 0)
 
     fun answer(id:String, correct:Boolean, count:Int):Progress {
         val index = positions[id] ?: 0

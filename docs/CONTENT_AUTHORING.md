@@ -16,4 +16,4 @@ Keep existing lesson IDs and task order stable. The 18 original IDs retain their
 - Traversal (10) covers directions, indices, enumerate, running totals, extrema, counting, search, second largest and boundaries.
 - Two pointers (10) covers motivation, opposite ends, reversal, pairs, correctness, duplicates, read and write pointers, moving zeroes, recognition and an unfamiliar challenge.
 
-Version 0.3 includes ten fundamentals lessons plus Running totals and Two pointers as previews. Foundations and the remainder of traversal and two pointers are still planned.
+Version 0.4 includes ten fundamentals lessons, ten traversal lessons and one two-pointer preview. Running totals retains arrays.traversal and all four original keys. The nine additional lessons use explicit question IDs. Use the order in Traversal.kt for lab shortcuts. Array Guardian challenges are separate from the 87 recall cards.
