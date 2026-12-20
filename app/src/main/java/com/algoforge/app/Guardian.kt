@@ -29,6 +29,16 @@ import androidx.compose.ui.platform.LocalFocusManager
             p.close()
             drawPath(p,color)
         }
+        if(opponent==Opponent.BREAKER) {
+            val gold=if(won)glow else Color(0xfff5c542)
+            plate(gold,50,2,96,50,50,98,4,50)
+            plate(ink,50,14,84,50,50,86,16,50)
+            plate(gold,46,20,54,20,54,80,46,80)
+            plate(gold,24,50,40,34,40,42,32,50,40,58,40,66)
+            plate(gold,76,50,60,34,60,42,68,50,60,58,60,66)
+            plate(glow,50,41,59,50,50,59,41,50)
+            return@Canvas
+        }
         if(opponent==Opponent.ARBITER) {
             val rose=if(won)glow else Color(0xffff7597)
             plate(rose,30,4,70,4,96,30,96,70,70,96,30,96,4,70,4,30)

@@ -1,5 +1,17 @@
 # AlgoForge progress
 
+## 0.8.0 • Prefix/suffix products, Kadane, sorting and binary search
+- Learn → Search adds ten lessons and ten interactive labs. The catalogue now has 60 lessons and 243 questions. All 50 earlier lessons and 203 question IDs remain intact.
+- Two-pass prefix/suffix products, division-by-zero handling (with one/multiple zeroes), Kadane extend-or-restart playback, the all-negative initialization bug toggle, sort-first cost bars, stable key-sort index tracking, 7-cell binary search with dimmed discarded halves and check-count bars, half-open `bisect_left`/`bisect_right` bounds, binary search on the answer (package shipping capacity) and an eight-prompt mixed contrast drill.
+- Bound Breaker adds a fifth mini-boss with a gold diamond bisection crest, five independent stages, practice links, rematches and a one-time 250 XP reward. All five encounters persist and merge independently in backups.
+- Signed debug APK in dist/AlgoForge-0.8.0-debug.apk. Install over v0.7 with the same key. Export progress before uninstalling.
+
+## Verified on 0.8.0
+TDD red phase ran first with `SearchTest` failing to compile before production code. After implementation, 49 JVM tests passed on the first run (0 failures, 0 errors), including a v0.7 backup fixture without `breaker`, 50 deterministic Breaker runs, brute-force cross-checks for Kadane and binary search on the answer, zero/multi-zero product-except-self checks, stable sort tie-order checks, binary search and bound invariants and independent five-boss merge checks. The Android 15 AlgoForge35 emulator retained 1045 XP, four due cards and all four prior boss victories on upgrade from v0.7. `tools/breaker.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1295 XP. `tools/search.py` passed end-to-end from Home (Search chip scroll, Zeroes/Division, Kadane best 6, All negative `-2` vs buggy `0`, Sort key stability, Binary search 6 vs 2 checks, Bounds count `4 − 1 = 3`, On answer minimum capacity 5, Pick pass mixed drill, Profile Bound Breaker badge and Home retaining 1295 XP, four due cards and 1 of 60 lessons complete). All six screenshots (`breaker.png`, `search.png`, `kadane.png`, `binary-search.png`, `binary-answer.png`, `profile-v8.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
+
+## Next
+Continue with Dutch national flag, intervals, difference arrays, matrices and cyclic placement. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
+
 ## 0.7.0 • Hashing, sliding windows and prefix maps
 - Learn → Maps adds ten lessons and ten interactive labs. The catalogue now has 50 lessons and 203 questions. All 40 earlier lessons and 163 question IDs remain intact.
 - Hash-set duplicate checks versus linear scans, frequency maps, unsorted Two Sum complement lookup (with brute-force check-count bars), modulo bucketing, variable non-negative sliding windows, distinct-value frequency windows, the negative-value window trap counterexample, prefix-sum + map `{0: 1}` seeding toggle, exact subarray sum counting and a nine-prompt mixed contrast drill.
@@ -9,9 +21,6 @@
 
 ## Verified on 0.7.0
 TDD red phase ran first with `MapTest` failing to compile before production code. After implementation, 40 JVM tests passed (0 failures, 0 errors), including a v0.6 backup fixture without `arbiter`, 50 deterministic Arbiter runs, brute-force cross-checks for sliding windows, distinct-value windows and prefix-sum counting, negative-number window trap comparisons and independent four-boss merge checks. The Android 15 AlgoForge35 emulator retained 795 XP, four due cards and all three prior boss victories on upgrade from v0.6. `tools/arbiter.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1045 XP. After hoisting `chipScroll` in `Forge.kt`, rebuilding and reinstalling the APK with signature verified, `tools/maps.py` passed from Home (Maps chip scroll, Two sum 4 vs 3 checks, Grow window best 3, Window trap 0 vs 1 match, Zero seed 2 vs 1 matches, Sum = k 3 matches, Pick tool mixed drill, Profile with four badges and Home retaining 1045 XP, four due cards and 1 of 50 lessons complete). All six screenshots (`arbiter.png`, `maps.png`, `twosum.png`, `window-trap.png`, `prefix-hash.png`, `profile-v7.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
-
-## Next
-Continue with prefix/suffix products, Kadane's algorithm, sorting and binary search. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
 
 ## 0.6.0 • Subarrays, subsequences and subsets
 - Learn → Ranges adds ten lessons and ten interactive labs. The catalogue now has 40 lessons and 163 questions. All original questions and IDs remain intact.

@@ -1,6 +1,6 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.7 has 50 lessons with 203 questions across Basics, Traversal, Pointers, Ranges and Maps. Arena includes Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.8 has 60 lessons with 243 questions across Basics, Traversal, Pointers, Ranges, Maps and Search. Arena includes Bound Breaker, Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
@@ -32,7 +32,13 @@ Open Arena → Challenge Warden. Classify a prompt, pick a Python slice range, c
 Open Learn → Maps. Use Seen set and Frequencies to trace `set` and `dict` lookups, and Two sum to compare unsorted hash-map lookup against nested loops. Grouping buckets numbers by `x mod m`. Grow window and Distinct step through expanding/shrinking windows on non-negative inputs and distinct-value frequency maps. Window trap demonstrates why monotonic shrinking misses matches when negatives appear, Zero seed toggles `counts = {0: 1}` versus `{}`, Sum = k counts repeated prefix matches, and Pick tool drills nine mixed prompts. Numeric labs accept one to five integers (`0..9` for Grow window, `−9..9` otherwise).
 
 ## Fourth mini-boss
-Open Arena → Challenge Arbiter. Classify a pattern, identify the complement needed before storing `x`, pick the `{0: 1}` initial map, find the longest distinct subarray length and count subarrays summing to `k` with negatives allowed. A miss offers practice in the related lab. Use Arena → Resume Arbiter to continue. All four bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Arbiter. Classify a pattern, identify the complement needed before storing `x`, pick the `{0: 1}` initial map, find the longest distinct subarray length and count subarrays summing to `k` with negatives allowed. A miss offers practice in the related lab. Use Arena → Resume Arbiter to continue.
+
+## Prefix/suffix products, Kadane, sorting and binary search
+Open Learn → Search. Step through Left × right prefix/suffix passes and compare Zeroes against `ZeroDivisionError`. Kadane highlights the active and best subarrays, and All negative contrasts `a[0]` initialization against the `0` bug. Sort cost compares `n log n` against `n²`, and Sort key displays original `#index` tags to reveal stable sorting. Binary search supports up to seven sorted values with dimmed discarded halves and check bars, Bounds traces `bisect_left` and `bisect_right` to count copies, On answer finds the minimum shipping capacity over `[max(w), sum(w)]`, and Pick pass drills eight mixed prompts.
+
+## Fifth mini-boss
+Open Arena → Challenge Breaker. Classify an approach, compute `out[1]` with a zero in the array, fix all-negative Kadane initialization, solve Kadane's sum and find `bisect_left`. A miss offers practice in the related lab. Use Arena → Resume Breaker to continue. All five bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

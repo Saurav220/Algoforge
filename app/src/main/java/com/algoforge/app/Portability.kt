@@ -32,6 +32,7 @@ fun export(p:Progress)=Json.encodeToString(Archive("AlgoForge",1,p,digest(p)))
 fun restore(raw:String, lessons:List<Lesson>):Progress {
     val archive=Json.decodeFromString<Archive>(raw)
     val p=archive.progress
+    require(p.breaker.run in 0..100000000 && p.breaker.stage in 0..5 && p.breaker.misses in 0..100000000)
     require(p.arbiter.run in 0..100000000 && p.arbiter.stage in 0..5 && p.arbiter.misses in 0..100000000)
     require(p.warden.run in 0..100000000 && p.warden.stage in 0..5 && p.warden.misses in 0..100000000)
     require(p.sentinel.run in 0..100000000 && p.sentinel.stage in 0..5 && p.sentinel.misses in 0..100000000)
@@ -70,7 +71,8 @@ fun Progress.merge(other:Progress):Progress {
         val source=if(positions[id]==n) this else other
         source.cursors[id]?.let { id to it }
     }.toMap()
-    return copy(arbiter=maxOf(arbiter,other.arbiter,compareBy(Boss::run,Boss::stage,Boss::misses)),
+    return copy(breaker=maxOf(breaker,other.breaker,compareBy(Boss::run,Boss::stage,Boss::misses)),
+        arbiter=maxOf(arbiter,other.arbiter,compareBy(Boss::run,Boss::stage,Boss::misses)),
         warden=maxOf(warden,other.warden,compareBy(Boss::run,Boss::stage,Boss::misses)),
         sentinel=maxOf(sentinel,other.sentinel,compareBy(Boss::run,Boss::stage,Boss::misses)),
         boss=maxOf(boss,other.boss,compareBy(Boss::run,Boss::stage,Boss::misses)),

@@ -3449,5 +3449,675 @@
         "why": "Opposite pointers achieve O(n) time with O(1) extra space when the input is already sorted."
       }
     ]
+  },
+  {
+    "id": "arrays.prefixSuffix",
+    "title": "Combine left and right passes",
+    "intro": "Build what lies strictly to the left in one forward pass and what lies strictly to the right in one backward pass. Multiply them together without division.",
+    "tasks": [
+      {
+        "id": "arrays.prefixSuffix.left",
+        "prompt": "What is the product of all values strictly before index 2?",
+        "code": "a = [2, 3, 4, 5]",
+        "choices": [
+          "6",
+          "24",
+          "12"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Which indices come before index 2?",
+        "hint": "Multiply a[0] and a[1].",
+        "why": "2 × 3 = 6. Index 2 itself is excluded from left[2]."
+      },
+      {
+        "id": "arrays.prefixSuffix.right",
+        "prompt": "What is the product of all values strictly after index 1?",
+        "code": "a = [2, 3, 4, 5]",
+        "choices": [
+          "20",
+          "60",
+          "12"
+        ],
+        "answer": "20",
+        "values": [],
+        "guide": "Which indices come after index 1?",
+        "hint": "Multiply a[2] and a[3].",
+        "why": "4 × 5 = 20. Right products sweep from the end back toward index 0."
+      },
+      {
+        "id": "arrays.prefixSuffix.combine",
+        "prompt": "What is out[1] for product except self?",
+        "code": "a = [2, 3, 4, 5]\nout[i] = left[i] * right[i]",
+        "choices": [
+          "30",
+          "40",
+          "60"
+        ],
+        "answer": "40",
+        "values": [],
+        "guide": "Combine the left and right products at index 1.",
+        "hint": "left[1] = 2 and right[1] = 20.",
+        "why": "2 × 20 = 40, which equals 2 × 4 × 5."
+      },
+      {
+        "id": "arrays.prefixSuffix.identity",
+        "prompt": "What starting value should prefix and suffix products use?",
+        "code": "prefix = ___\nfor i in range(n):\n    out[i] = prefix\n    prefix *= a[i]",
+        "choices": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": "1",
+        "values": [],
+        "guide": "Which number leaves multiplication unchanged?",
+        "hint": "Starting at 0 would turn every product into 0.",
+        "why": "1 is the multiplicative identity, just as 0 is the identity for sums."
+      }
+    ]
+  },
+  {
+    "id": "arrays.zeroProduct",
+    "title": "Handle zeroes without division",
+    "intro": "Dividing the total product by a[i] crashes on zero. Prefix and suffix products handle zero, one zero and multiple zeroes uniformly.",
+    "tasks": [
+      {
+        "id": "arrays.zeroProduct.crash",
+        "prompt": "Why does total // a[i] fail on this input?",
+        "code": "a = [2, 0, 4, 5]\nout = [total // x for x in a]",
+        "choices": [
+          "Dividing by a[1] = 0 raises ZeroDivisionError",
+          "Integer division drops negative signs",
+          "Python cannot multiply more than three items"
+        ],
+        "answer": "Dividing by a[1] = 0 raises ZeroDivisionError",
+        "values": [],
+        "guide": "What happens when x equals zero?",
+        "hint": "Even computing total hides the nonzero product at index 1.",
+        "why": "Zero cannot be a divisor, and prefix × suffix avoids division completely."
+      },
+      {
+        "id": "arrays.zeroProduct.oneZero",
+        "prompt": "What is the product-except-self output here?",
+        "code": "a = [2, 0, 4, 5]",
+        "choices": [
+          "[0, 0, 0, 0]",
+          "[0, 40, 0, 0]",
+          "[40, 0, 40, 40]"
+        ],
+        "answer": "[0, 40, 0, 0]",
+        "values": [],
+        "guide": "Which index excludes the zero?",
+        "hint": "Only index 1 multiplies 2, 4 and 5.",
+        "why": "Every other index still includes a[1] = 0, so only out[1] = 40 is nonzero."
+      },
+      {
+        "id": "arrays.zeroProduct.twoZeroes",
+        "prompt": "What is the product-except-self output with two zeroes?",
+        "code": "a = [0, 3, 0, 5]",
+        "choices": [
+          "[0, 0, 0, 0]",
+          "[15, 0, 15, 0]",
+          "[0, 15, 0, 15]"
+        ],
+        "answer": "[0, 0, 0, 0]",
+        "values": [],
+        "guide": "After excluding one index, how many zeroes remain?",
+        "hint": "At least one zero is always left behind.",
+        "why": "With two or more zeroes, every position multiplies by at least one zero."
+      },
+      {
+        "id": "arrays.zeroProduct.space",
+        "prompt": "When storing left products directly in out and reusing one suffix variable, what is the extra space (excluding out)?",
+        "code": "suffix = 1\nfor i in range(n - 1, -1, -1):\n    out[i] *= suffix\n    suffix *= a[i]",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": "O(1)",
+        "values": [],
+        "guide": "How many extra variables exist besides the output list?",
+        "hint": "Only prefix and suffix scalars are tracked.",
+        "why": "Reusing out cuts auxiliary space from O(n) down to O(1)."
+      }
+    ]
+  },
+  {
+    "id": "arrays.kadane",
+    "title": "Extend or restart a subarray",
+    "intro": "At each element, either extend the best subarray ending at the previous index or restart fresh at the current element.",
+    "tasks": [
+      {
+        "id": "arrays.kadane.choice",
+        "prompt": "When curr = -2 and the next value is x = 4, what should Kadane do?",
+        "code": "curr = max(x, curr + x)",
+        "choices": [
+          "Extend to get 2",
+          "Restart at 4",
+          "Skip index i"
+        ],
+        "answer": "Restart at 4",
+        "values": [],
+        "guide": "Compare 4 against -2 + 4.",
+        "hint": "A negative prefix drags down the sum.",
+        "why": "4 > 2, so dropping the negative prefix and restarting at 4 is strictly better."
+      },
+      {
+        "id": "arrays.kadane.dip",
+        "prompt": "When curr = 4 and x = -1, what is the new value of curr?",
+        "code": "curr = max(-1, 4 + (-1))",
+        "choices": [
+          "3",
+          "-1",
+          "4"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Can a small dip still be worth keeping?",
+        "hint": "Evaluate max(-1, 3).",
+        "why": "Keeping 4 before -1 yields 3, which might connect to a large positive number next."
+      },
+      {
+        "id": "arrays.kadane.trace",
+        "prompt": "What is the largest non-empty subarray sum?",
+        "code": "a = [-2, 4, -1, 3, -5]",
+        "choices": [
+          "4",
+          "6",
+          "7"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Trace curr across every index.",
+        "hint": "Look at [4, -1, 3].",
+        "why": "4 + (−1) + 3 = 6 beats every other contiguous range."
+      },
+      {
+        "id": "arrays.kadane.complexity",
+        "prompt": "What are the time and extra space of Kadane's algorithm?",
+        "code": "for x in a[1:]:\n    curr = max(x, curr + x)\n    best = max(best, curr)",
+        "choices": [
+          "O(n) time, O(1) space",
+          "O(n²) time, O(1) space",
+          "O(n) time, O(n) space"
+        ],
+        "answer": "O(n) time, O(1) space",
+        "values": [],
+        "guide": "How many passes and variables does it use?",
+        "hint": "Only curr and best are stored across one scan.",
+        "why": "One linear pass with two scalar variables gives O(n) time and O(1) space."
+      }
+    ]
+  },
+  {
+    "id": "arrays.kadaneNeg",
+    "title": "All-negative arrays and initialization",
+    "intro": "If the answer must be non-empty, never initialize curr or best to 0. Start both at a[0] so negative inputs are handled honestly.",
+    "tasks": [
+      {
+        "id": "arrays.kadaneNeg.init",
+        "prompt": "Which initialization handles non-empty arrays with all negative numbers?",
+        "code": "curr = best = ___\nfor x in a[1:]:\n    curr = max(x, curr + x)\n    best = max(best, curr)",
+        "choices": [
+          "0",
+          "a[0]",
+          "len(a)"
+        ],
+        "answer": "a[0]",
+        "values": [],
+        "guide": "What must best start at so it always reflects a real subarray?",
+        "hint": "Use the first element itself.",
+        "why": "Starting both at a[0] guarantees best is an actual non-empty subarray sum."
+      },
+      {
+        "id": "arrays.kadaneNeg.bug",
+        "prompt": "What wrong value does curr = best = 0 return on this list?",
+        "code": "a = [-5, -2, -8, -3]\ncurr = best = 0",
+        "choices": [
+          "-2",
+          "0",
+          "-18"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Does any element beat 0?",
+        "hint": "max(0, negative) keeps returning 0.",
+        "why": "Starting at 0 effectively permits an empty subarray, hiding the true best sum."
+      },
+      {
+        "id": "arrays.kadaneNeg.answer",
+        "prompt": "What is the true largest non-empty subarray sum here?",
+        "code": "a = [-5, -2, -8, -3]",
+        "choices": [
+          "-2",
+          "-3",
+          "0"
+        ],
+        "answer": "-2",
+        "values": [],
+        "guide": "Which negative number is closest to zero?",
+        "hint": "Adding another negative only makes a sum smaller.",
+        "why": "The single element [-2] is the largest non-empty subarray sum."
+      },
+      {
+        "id": "arrays.kadaneNeg.single",
+        "prompt": "When every element in a list is negative, what length does the optimal non-empty subarray have?",
+        "code": "all(x < 0 for x in a)",
+        "choices": [
+          "1",
+          "len(a)",
+          "2"
+        ],
+        "answer": "1",
+        "values": [],
+        "guide": "Can extending with another negative value ever help?",
+        "hint": "Every extra term strictly lowers the sum.",
+        "why": "Picking the single least-negative element always maximizes the sum."
+      }
+    ]
+  },
+  {
+    "id": "arrays.sortCost",
+    "title": "Sort first to unlock structure",
+    "intro": "Sorting costs O(n log n) time, then puts equal values, duplicates and closest neighbours right next to each other.",
+    "tasks": [
+      {
+        "id": "arrays.sortCost.time",
+        "prompt": "What is the worst-case time complexity of Python's sorted(a)?",
+        "code": "b = sorted(a)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)"
+        ],
+        "answer": "O(n log n)",
+        "values": [],
+        "guide": "What algorithm powers Python sorting?",
+        "hint": "Timsort matches merge sort in the worst case.",
+        "why": "Comparison sorting takes O(n log n) in the worst case and O(n) on already-sorted runs."
+      },
+      {
+        "id": "arrays.sortCost.returnVal",
+        "prompt": "What is assigned to b after running this line?",
+        "code": "a = [3, 1, 2]\nb = a.sort()",
+        "choices": [
+          "[1, 2, 3]",
+          "None",
+          "3"
+        ],
+        "answer": "None",
+        "values": [],
+        "guide": "Does list.sort() mutate in place or return a new list?",
+        "hint": "Use sorted(a) when you want a new list back.",
+        "why": "a.sort() sorts a in place and returns None."
+      },
+      {
+        "id": "arrays.sortCost.closest",
+        "prompt": "After sorting [9, 1, 5, 4], where must the closest pair of values be located?",
+        "code": "sorted([9, 1, 5, 4]) == [1, 4, 5, 9]",
+        "choices": [
+          "At opposite ends",
+          "At adjacent indices",
+          "Always at indices 0 and 1"
+        ],
+        "answer": "At adjacent indices",
+        "values": [],
+        "guide": "Can two values with another number between them be closer than neighbours?",
+        "hint": "For x <= y <= z, z - x >= y - x.",
+        "why": "Sorting turns closest-pair search from O(n²) into a single adjacent scan."
+      },
+      {
+        "id": "arrays.sortCost.tradeoff",
+        "prompt": "If you only need the maximum value, why avoid sorting first?",
+        "code": "max(a) vs sorted(a)[-1]",
+        "choices": [
+          "A single scan takes O(n) instead of O(n log n)",
+          "Sorting fails on duplicate numbers",
+          "max(a) works only on sorted arrays"
+        ],
+        "answer": "A single scan takes O(n) instead of O(n log n)",
+        "values": [],
+        "guide": "Compare the work required for one extreme versus full order.",
+        "hint": "Don't pay O(n log n) when O(n) suffices.",
+        "why": "Full ordering is overkill when one linear pass finds the maximum."
+      }
+    ]
+  },
+  {
+    "id": "arrays.sortKey",
+    "title": "Custom keys and stability",
+    "intro": "Pass a key function to sort by any computed attribute. Python's stable sort keeps equal-key items in their original order.",
+    "tasks": [
+      {
+        "id": "arrays.sortKey.stable",
+        "prompt": "What does a stable sort guarantee when two elements have the same sort key?",
+        "code": "sorted(items, key=score)",
+        "choices": [
+          "They keep their original relative order",
+          "Duplicates are removed automatically",
+          "Their order is reversed"
+        ],
+        "answer": "They keep their original relative order",
+        "values": [],
+        "guide": "What happens to a tie in a stable sort?",
+        "hint": "Earlier input items stay earlier in the output.",
+        "why": "Stability preserves the original order of tied keys, which enables multi-pass sorting."
+      },
+      {
+        "id": "arrays.sortKey.absTrace",
+        "prompt": "What does this stable key sort return?",
+        "code": "sorted([-4, 2, -2, 1, -1], key=abs)",
+        "choices": [
+          "[1, -1, 2, -2, -4]",
+          "[-1, 1, -2, 2, -4]",
+          "[-4, -2, -1, 1, 2]"
+        ],
+        "answer": "[1, -1, 2, -2, -4]",
+        "values": [],
+        "guide": "Which came first in the input: 1 or -1? 2 or -2?",
+        "hint": "Stability preserves input order when abs(x) ties.",
+        "why": "1 appeared before -1 and 2 appeared before -2, so both keep that relative order."
+      },
+      {
+        "id": "arrays.sortKey.tiebreak",
+        "prompt": "Which key sorts by absolute value first, breaking ties with the smaller signed number?",
+        "code": "sorted([-4, 2, -2, 1, -1], key=___)",
+        "choices": [
+          "lambda x: (abs(x), x)",
+          "lambda x: (x, abs(x))",
+          "lambda x: -abs(x)"
+        ],
+        "answer": "lambda x: (abs(x), x)",
+        "values": [],
+        "guide": "Python compares tuples from left to right.",
+        "hint": "Put the primary criterion first and the tiebreaker second.",
+        "why": "abs(x) orders magnitudes, and x puts -1 before 1 and -2 before 2."
+      },
+      {
+        "id": "arrays.sortKey.keyOnce",
+        "prompt": "How many times does Python call key(x) per element in sorted(a, key=f)?",
+        "code": "sorted(a, key=f)",
+        "choices": [
+          "Once per element",
+          "Once per comparison",
+          "n times per element"
+        ],
+        "answer": "Once per element",
+        "values": [],
+        "guide": "Does Python recompute the key every time two items are compared?",
+        "hint": "It caches the decorated key upfront.",
+        "why": "The decorate-sort-undecorate pattern evaluates key(x) only once per item."
+      }
+    ]
+  },
+  {
+    "id": "arrays.binarySearch",
+    "title": "Halve the search space",
+    "intro": "On a sorted list, comparing against the middle eliminates half the remaining candidates on every step.",
+    "tasks": [
+      {
+        "id": "arrays.binarySearch.mid",
+        "prompt": "With lo = 0 and hi = 6, which value is checked first?",
+        "code": "a = [1, 3, 5, 7, 9, 11, 13]\nmid = lo + (hi - lo) // 2",
+        "choices": [
+          "5",
+          "7",
+          "9"
+        ],
+        "answer": "7",
+        "values": [],
+        "guide": "Compute mid = (0 + 6) // 2.",
+        "hint": "Check a[3].",
+        "why": "mid = 3 points to 7, splitting the list into three items on each side."
+      },
+      {
+        "id": "arrays.binarySearch.update",
+        "prompt": "If a[mid] < target on inclusive bounds [lo, hi], how do you update the range?",
+        "code": "if a[mid] < target:\n    ___",
+        "choices": [
+          "lo = mid + 1",
+          "hi = mid - 1",
+          "lo = mid"
+        ],
+        "answer": "lo = mid + 1",
+        "values": [],
+        "guide": "Can mid or anything left of mid equal target?",
+        "hint": "The array is sorted, so every index <= mid is too small.",
+        "why": "Excluding mid guarantees the interval strictly shrinks on every iteration."
+      },
+      {
+        "id": "arrays.binarySearch.guard",
+        "prompt": "Which loop guard checks a remaining 1-element range [lo, hi] when lo == hi?",
+        "code": "lo, hi = 0, len(a) - 1\nwhile ___:",
+        "choices": [
+          "lo < hi",
+          "lo <= hi",
+          "lo != hi"
+        ],
+        "answer": "lo <= hi",
+        "values": [],
+        "guide": "What happens if target sits at the final single index?",
+        "hint": "With inclusive hi, lo == hi is still a valid candidate.",
+        "why": "lo <= hi ensures the last surviving index is actually tested."
+      },
+      {
+        "id": "arrays.binarySearch.checks",
+        "prompt": "At most how many midpoint checks can binary search take on 1024 sorted items?",
+        "code": "n = 1024  # 2 ** 10",
+        "choices": [
+          "11",
+          "512",
+          "64"
+        ],
+        "answer": "11",
+        "values": [],
+        "guide": "How many times can you halve 1024 before 0 items remain?",
+        "hint": "Count log₂(1024) plus one final single-item check.",
+        "why": "Ten halvings leave one candidate; an eleventh check finishes the search."
+      }
+    ]
+  },
+  {
+    "id": "arrays.binaryBounds",
+    "title": "Find the first or last boundary",
+    "intro": "Half-open bounds [lo, hi) converge to the exact insertion point: bisect_left finds the first index >= target, bisect_right the first index > target.",
+    "tasks": [
+      {
+        "id": "arrays.binaryBounds.hiInit",
+        "prompt": "Why does bisect_left start with hi = len(a) instead of len(a) - 1?",
+        "code": "lo, hi = 0, len(a)\nwhile lo < hi:",
+        "choices": [
+          "The target may belong after the last index",
+          "Python lists are 1-indexed",
+          "To skip index 0"
+        ],
+        "answer": "The target may belong after the last index",
+        "values": [],
+        "guide": "What should bisect_left([1, 3, 5], 9) return?",
+        "hint": "The valid insertion positions are 0 through len(a).",
+        "why": "Keeping hi = len(a) allows returning len(a) when every item is smaller than target."
+      },
+      {
+        "id": "arrays.binaryBounds.left",
+        "prompt": "What does bisect_left return here?",
+        "code": "a = [1, 3, 3, 3, 5, 7]\ntarget = 3",
+        "choices": [
+          "1",
+          "2",
+          "4"
+        ],
+        "answer": "1",
+        "values": [],
+        "guide": "Find the earliest index with a[i] >= 3.",
+        "hint": "Standard binary search might land on index 2 first.",
+        "why": "bisect_left keeps shrinking hi = mid on ties until reaching index 1."
+      },
+      {
+        "id": "arrays.binaryBounds.count",
+        "prompt": "Using bisect_left and bisect_right, how many copies of target appear in a sorted list?",
+        "code": "l = bisect_left(a, target)\nr = bisect_right(a, target)",
+        "choices": [
+          "r - l",
+          "r - l + 1",
+          "r + l"
+        ],
+        "answer": "r - l",
+        "values": [],
+        "guide": "Is index r included or excluded?",
+        "hint": "The slice a[l:r] contains every copy of target.",
+        "why": "For a = [1, 3, 3, 3, 5, 7] and target = 3, r = 4 and l = 1, giving 4 − 1 = 3."
+      },
+      {
+        "id": "arrays.binaryBounds.missing",
+        "prompt": "What does bisect_left return when target is missing?",
+        "code": "a = [1, 3, 3, 3, 5, 7]\ntarget = 4",
+        "choices": [
+          "-1",
+          "4",
+          "3"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Where would 4 be inserted to keep a sorted?",
+        "hint": "Find the first value >= 4.",
+        "why": "a[4] = 5 is the first element >= 4, so the insertion index is 4."
+      }
+    ]
+  },
+  {
+    "id": "arrays.binaryAnswer",
+    "title": "Binary search on the answer",
+    "intro": "When you can test whether a candidate answer x works, and feasibility switches once from False to True, binary search finds the minimum valid x.",
+    "tasks": [
+      {
+        "id": "arrays.binaryAnswer.monotonic",
+        "prompt": "What pattern must ok(x) follow to find the smallest feasible x with binary search?",
+        "code": "ok(x) for x in [lo .. hi]",
+        "choices": [
+          "False ... False, True ... True",
+          "True, False, True, False",
+          "Random booleans"
+        ],
+        "answer": "False ... False, True ... True",
+        "values": [],
+        "guide": "If capacity x is enough, must x + 1 also be enough?",
+        "hint": "Monotonicity guarantees one clean boundary.",
+        "why": "Once feasibility turns True and stays True, binary search finds the first True in O(log range) checks."
+      },
+      {
+        "id": "arrays.binaryAnswer.range",
+        "prompt": "What are the tightest valid [lo, hi] capacity bounds for shipping these packages in order?",
+        "code": "weights = [3, 2, 2, 4, 1]",
+        "choices": [
+          "[4, 12]",
+          "[1, 12]",
+          "[0, 4]"
+        ],
+        "answer": "[4, 12]",
+        "values": [],
+        "guide": "The ship must carry the heaviest package, and never needs more than all packages combined.",
+        "hint": "Compute max(weights) and sum(weights).",
+        "why": "max(weights) = 4 is the smallest legal capacity; sum(weights) = 12 ships everything in 1 day."
+      },
+      {
+        "id": "arrays.binaryAnswer.shrink",
+        "prompt": "When ok(mid) is True and you want the minimum valid capacity, how do you update [lo, hi]?",
+        "code": "if ok(mid):\n    ___\nelse:\n    lo = mid + 1",
+        "choices": [
+          "hi = mid",
+          "lo = mid + 1",
+          "hi = mid - 1"
+        ],
+        "answer": "hi = mid",
+        "values": [],
+        "guide": "Could mid itself be the smallest working capacity?",
+        "hint": "Keep mid inside the search space while trying smaller values.",
+        "why": "Setting hi = mid keeps the feasible candidate until lo == hi."
+      },
+      {
+        "id": "arrays.binaryAnswer.trace",
+        "prompt": "What is the minimum capacity to ship these weights within 3 days?",
+        "code": "weights = [3, 2, 2, 4, 1]\ndays = 3",
+        "choices": [
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": "5",
+        "values": [],
+        "guide": "Test capacity 4 and capacity 5 greedily.",
+        "hint": "With capacity 5: [3, 2], [2], [4, 1].",
+        "why": "Capacity 4 takes 4 days ([3], [2, 2], [4], [1]). Capacity 5 succeeds in 3 days."
+      }
+    ]
+  },
+  {
+    "id": "arrays.chooseOrder",
+    "title": "Pick the right search or pass",
+    "intro": "Recognize whether a problem needs two opposing passes, running subarray state, ordering first, or halving a monotonic range.",
+    "tasks": [
+      {
+        "id": "arrays.chooseOrder.prod",
+        "prompt": "Compute the product of every element except a[i] when zeroes may appear and division is forbidden.",
+        "code": "no division allowed",
+        "choices": [
+          "Prefix / suffix",
+          "Kadane",
+          "Binary search"
+        ],
+        "answer": "Prefix / suffix",
+        "values": [],
+        "guide": "How do you collect everything except index i?",
+        "hint": "Multiply strictly left products by strictly right products.",
+        "why": "Two linear passes avoid division and handle zero, one zero and multiple zeroes cleanly."
+      },
+      {
+        "id": "arrays.chooseOrder.subarray",
+        "prompt": "Find the maximum non-empty contiguous subarray sum with positives and negatives in O(1) extra space.",
+        "code": "a = [-3, 5, -2, 4, -6]",
+        "choices": [
+          "Sort first",
+          "Kadane",
+          "Binary search"
+        ],
+        "answer": "Kadane",
+        "values": [],
+        "guide": "Can you reorder a contiguous subarray?",
+        "hint": "Decide extend vs restart at each step.",
+        "why": "Kadane tracks only curr and best in one O(n) pass with O(1) space."
+      },
+      {
+        "id": "arrays.chooseOrder.capacity",
+        "prompt": "Find the minimum daily limit x so a greedy simulation finishes within d days.",
+        "code": "if ok(x): ok(x + 1) is True",
+        "choices": [
+          "Binary search",
+          "Prefix / suffix",
+          "Kadane"
+        ],
+        "answer": "Binary search",
+        "values": [],
+        "guide": "What property does the feasibility check ok(x) satisfy?",
+        "hint": "It transitions once from False to True.",
+        "why": "Monotonic feasibility lets you binary search directly over the answer range."
+      },
+      {
+        "id": "arrays.chooseOrder.ties",
+        "prompt": "Order records by priority while keeping original input order for ties.",
+        "code": "sorted(records, key=lambda r: r.priority)",
+        "choices": [
+          "Kadane",
+          "Sort first",
+          "Prefix / suffix"
+        ],
+        "answer": "Sort first",
+        "values": [],
+        "guide": "Which operation preserves equal-key order natively in Python?",
+        "hint": "Timsort is stable by guarantee.",
+        "why": "A stable key sort orders by priority and preserves original order on ties."
+      }
+    ]
   }
 ]
