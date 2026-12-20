@@ -20,12 +20,23 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     .sortedBy { p.reviews[it.first]?.dueAt?:0 }
 
 @Composable fun Library(p:Progress,lessons:List<Lesson>,save:(Progress)->Unit) {
+    var modelsTab by rememberSaveable { mutableStateOf(false) }
     val deck=cards(p,lessons)
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(deck.firstOrNull()?.first) {
         while(true) {now=System.currentTimeMillis();kotlinx.coroutines.delay(15000)}
     }
     val due=deck.filter { (p.reviews[it.first]?.dueAt?:0)<=now }
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        FilterChip(!modelsTab,{modelsTab=false},{Text("Review")})
+        FilterChip(modelsTab,{modelsTab=true},{Text("Mental models")})
+    }
+    if(modelsTab) {
+        Label("REFERENCE   /   14 PATTERNS")
+        Heading("Mental models")
+        MentalModelsView(p,save)
+        return
+    }
     Label("SPACED REVIEW   /   FSRS")
     Heading("Library")
     if(due.isEmpty()) {
@@ -71,13 +82,18 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     }
 }
 
-@Composable fun Arena(p:Progress,save:(Progress)->Unit,battle:(Opponent)->Unit) {
-    var pilot by rememberSaveable { mutableStateOf(false) }
-    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-        FilterChip(!pilot,{pilot=false},{Text("Mini-boss")})
-        FilterChip(pilot,{pilot=true},{Text("Pointer Pilot")})
+@Composable fun Arena(p:Progress,save:(Progress)->Unit,battle:(Opponent)->Unit,onStartExam:()->Unit={},onStartDelayed:()->Unit={}) {
+    var section by rememberSaveable { mutableIntStateOf(0) }
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        FilterChip(section==0,{section=0},{Text("Mini-boss")})
+        FilterChip(section==1,{section=1},{Text("Mastery Exam")})
+        FilterChip(section==2,{section=2},{Text("Pointer Pilot")})
     }
-    if(!pilot) {
+    if(section==1) {
+        MasteryHub(p,onStartExam,onStartDelayed)
+        return
+    }
+    if(section==0) {
         Opponent.entries.reversed().forEach { opponent -> BossEntry(p,opponent){battle(opponent)} }
         Heading("Prepare for battle",20)
         Body("Train for the Sovereign in Patterns, the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
@@ -108,7 +124,7 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
                 } else if(move=="Found pair") {
                     won=true
                     message="Pair found!   Moves: $steps   Mistakes: $errors"
-                    save(p.copy(best=p.best+1))
+                    save(p.recordSimulation(errors==0))
                 } else {
                     message=if(round.total<round.target)"You ruled out the smallest value." else "You ruled out the largest value."
                     round=round.next()
@@ -125,6 +141,22 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     Label("PROFILE   /   PYTHON")
     Heading(p.name)
     Body("${p.xp} XP   •   Study days: ${p.dates.size}   •   Pairs: ${p.best}")
+    val m=p.mastery
+    val due=cards(p,lessons).count { (p.reviews[it.first]?.dueAt?:0)<=System.currentTimeMillis() }
+    val lapses=p.reviews.values.sumOf { it.lapses }
+    val examRate=if(m.examTotal>0) "${m.examHits}/${m.examTotal} (${(m.examHits*100)/m.examTotal}%)" else "Not attempted"
+    val delayedText=when {
+        m.delayedPassed -> "Cleared ✓"
+        m.delayedReady(System.currentTimeMillis()) -> "Ready now"
+        m.firstExamPassedAt==0L -> "Locked until 80%+ exam pass"
+        else -> "Unlocks in ${formatCountdown(m.delayedRemainingMs(System.currentTimeMillis()))}"
+    }
+    Panel {
+        Label("MASTERY   /   ${m.stars} OF 5 STARS",colors.primary)
+        Heading("Independent Evidence",19)
+        Body("Independent exam rate   •   $examRate\nDelayed recall (FSRS)   •   ${p.reviews.size} rated, $due due, $lapses lapses\nLesson mistakes   •   ${p.missed.values.sum()} total (${p.missed.size} prompts)\nClean simulations   •   ${m.simulations} / 3\nMental models verified   •   ${m.explained.size} / ${mentalModels.size}\nDelayed transfer   •   $delayedText")
+        Body("Stars are tracked separately and never inferred from lesson XP.")
+    }
     if(p.boss.cleared) Panel {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             GuardianBadge(true)

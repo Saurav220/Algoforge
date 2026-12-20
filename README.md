@@ -1,6 +1,6 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.9 completes the 70-lesson Arrays path with 283 questions across Basics, Traversal, Pointers, Ranges, Maps, Search and Patterns. Arena includes Matrix Sovereign, Bound Breaker, Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.0 delivers the complete 70-lesson Arrays curriculum (283 questions across seven chapters), 70 interactive labs, six mini-bosses, 14 searchable Mental Models, an unlabelled Mixed Mastery Exam, a 7-day Delayed Transfer check and independent 5-star mastery tracking.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
@@ -45,6 +45,9 @@ Open Learn → Patterns. Step through Dutch flag 3-way partitioning, Cyclic sort
 
 ## Sixth mini-boss
 Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All six bosses have independent badges, saved stages and a one-time 250 XP award each.
+
+## Mastery Exam, Delayed Transfer and Mental Models
+Open **Arena → Mastery Exam** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 14 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

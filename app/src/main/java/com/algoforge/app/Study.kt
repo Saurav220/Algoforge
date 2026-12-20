@@ -20,7 +20,8 @@ data class Progress(
     val warden: Boss = Boss(),
     val arbiter: Boss = Boss(),
     val breaker: Boss = Boss(),
-    val sovereign: Boss = Boss()
+    val sovereign: Boss = Boss(),
+    val mastery: Mastery = Mastery()
 ) {
     val step get() = positions[current] ?: 0
     val xp get() = completed.size * 45 + 250 * listOf(boss,sentinel,warden,arbiter,breaker,sovereign).count { it.cleared }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,7 +25,7 @@ import androidx.compose.ui.unit.*
     val chipScroll=rememberScrollState()
     var openLab by rememberSaveable { mutableStateOf(false) }
     val tabs=listOf("Home","Learn","Arena","Library","Profile")
-    val icons=listOf(Icons.Default.Home,Icons.Default.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
+    val icons=listOf(Icons.Default.Home,Icons.AutoMirrored.Filled.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
     val theme=when(p?.theme) {
         "Paper"->light
         "OLED"->dark.copy(background=Color.Black)
@@ -65,6 +66,7 @@ import androidx.compose.ui.unit.*
                     .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     when {
                         p.name.isBlank()->Welcome(p,save)
+                        page=="exam" || page=="delayed"->ExamSession(p,page=="delayed",save){page="";tab=2}
                         opponent!=null->Guardian(p,opponent,save,{page="";tab=2},{id->
                             tab=2
                             start(lessons.first{it.id==id},true)
@@ -213,7 +215,7 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab==2->Arena(p,save){page=it.page}
+                        tab==2->Arena(p,save,{page=it.page},{page="exam"},{page="delayed"})
                         tab==3->Library(p,lessons,save)
                         else->Profile(p,lessons,save)
                     }
@@ -268,6 +270,7 @@ import androidx.compose.ui.unit.*
     }
     LinearProgressIndicator(progress={p.completed.size.toFloat()/lessons.size},modifier=Modifier.fillMaxWidth().height(7.dp).clip(rounded),trackColor=colors.surfaceVariant)
     Body("${p.completed.size} of ${lessons.size} lessons complete")
+    TextButton(onClick={go(2)}) { Text("Mastery   ${p.mastery.stars} / 5 stars") }
 }
 
 @Composable fun LessonView(l:Lesson,p:Progress,save:(Progress)->Unit,exit:()->Unit,finish:()->Unit,lab:Boolean,toggleLab:()->Unit) {

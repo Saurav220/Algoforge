@@ -33,6 +33,12 @@ fun restore(raw:String, lessons:List<Lesson>):Progress {
     val archive=Json.decodeFromString<Archive>(raw)
     val p=archive.progress
     require(p.sovereign.run in 0..100000000 && p.sovereign.stage in 0..5 && p.sovereign.misses in 0..100000000)
+    require(p.mastery.explained.all { it in mentalModelIds })
+    require(p.mastery.simulations in 0..100000000 && p.mastery.examBest in 0..10 && p.mastery.examRuns in 0..100000000)
+    require(p.mastery.examTotal in 0..100000000 && p.mastery.examHits in 0..p.mastery.examTotal)
+    require(p.mastery.independentSolves in 0..100000000 && p.mastery.firstExamPassedAt>=0L)
+    require(!p.mastery.delayedPassed || p.mastery.firstExamPassedAt>0L)
+    require(p.mastery.firstExamPassedAt==0L || p.mastery.examBest>=8)
     require(p.breaker.run in 0..100000000 && p.breaker.stage in 0..5 && p.breaker.misses in 0..100000000)
     require(p.arbiter.run in 0..100000000 && p.arbiter.stage in 0..5 && p.arbiter.misses in 0..100000000)
     require(p.warden.run in 0..100000000 && p.warden.stage in 0..5 && p.warden.misses in 0..100000000)
@@ -72,7 +78,21 @@ fun Progress.merge(other:Progress):Progress {
         val source=if(positions[id]==n) this else other
         source.cursors[id]?.let { id to it }
     }.toMap()
-    return copy(sovereign=maxOf(sovereign,other.sovereign,compareBy(Boss::run,Boss::stage,Boss::misses)),
+    val mergedExam=maxOf(mastery,other.mastery,compareBy(Mastery::examTotal,Mastery::examHits))
+    val firstPassed=listOf(mastery.firstExamPassedAt,other.mastery.firstExamPassedAt).filter { it>0L }.minOrNull() ?: 0L
+    val mergedMastery=Mastery(
+        explained=mastery.explained+other.mastery.explained,
+        simulations=maxOf(mastery.simulations,other.mastery.simulations),
+        examBest=maxOf(mastery.examBest,other.mastery.examBest),
+        examRuns=maxOf(mastery.examRuns,other.mastery.examRuns),
+        examHits=mergedExam.examHits,
+        examTotal=mergedExam.examTotal,
+        independentSolves=maxOf(mastery.independentSolves,other.mastery.independentSolves),
+        firstExamPassedAt=firstPassed,
+        delayedPassed=mastery.delayedPassed || other.mastery.delayedPassed
+    )
+    return copy(mastery=mergedMastery,
+        sovereign=maxOf(sovereign,other.sovereign,compareBy(Boss::run,Boss::stage,Boss::misses)),
         breaker=maxOf(breaker,other.breaker,compareBy(Boss::run,Boss::stage,Boss::misses)),
         arbiter=maxOf(arbiter,other.arbiter,compareBy(Boss::run,Boss::stage,Boss::misses)),
         warden=maxOf(warden,other.warden,compareBy(Boss::run,Boss::stage,Boss::misses)),

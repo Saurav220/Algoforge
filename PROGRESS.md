@@ -1,5 +1,19 @@
 # AlgoForge progress
 
+## 1.0.0 • Arrays Mixed Mastery Exam, Mental Models and Delayed Mastery
+- **Unlabelled Mixed Mastery Exam** (Arena → Mastery Exam): 10 unlabelled questions across all seven Arrays chapters (8 MC + 2 typed) with chapter tags, pattern labels and Byte hints hidden until completion. Scoring ≥ 8/10 (80%) earns the Mixed Exam star and starts the 7-day Delayed Transfer clock.
+- **7-Day Delayed Transfer Check**: 5 unfamiliar unassisted variation problems (3 MC + 2 typed, ≥ 4/5 to pass), locked behind an exact countdown until 7 full days after the first ≥ 80% Mixed Exam pass.
+- **Searchable Mental Models** (Library → Mental models): 14 permanent pattern cards covering all 7 chapters with Cue, Assumption, Counterexample, Complexity, Python template and an interactive verification check (≥ 5 verified earns the Explain star).
+- **Five Mastery Stars & Separate Metrics**: Explain, Simulate (3 zero-mistake Pointer Pilot rounds), Mixed Exam (≥ 8/10), Implement (≥ 2 unassisted typed exam solves) and Delayed Transfer (≥ 4/5 after 7 days) — tracked separately from lesson XP and displayed alongside Independent exam rate, FSRS recall stats and lesson mistakes in Profile.
+- **Zero-warning Kotlin compile**: Replaced deprecated `Icons.Default.List` with `Icons.AutoMirrored.Filled.List` in `Forge.kt`. `Progress.mastery` defaults cleanly so v0.3–v0.9 backup checksums remain valid.
+- Signed debug APK in dist/AlgoForge-1.0.0-debug.apk. Install over v0.9 with the same key. Export progress before uninstalling.
+
+## Verified on 1.0.0
+TDD red phase ran first with `MasteryTest` failing to compile before production code. After implementation, **67 JVM tests passed on the first run** (0 failures, 0 errors) and `compileDebugKotlin` emitted zero warnings. Tests include proof that 4,650 lesson/boss XP still grants 0 mastery stars, independent earning of all 5 stars, 7-day delayed gating and 80% threshold, zero-mistake vs total Pointer Pilot tracking, symmetric mastery merge and corruption rejection, 50 deterministic seeds for both exams and a v0.9 JSON backup fixture without `mastery`. The Android 15 AlgoForge35 emulator retained 1545 XP, four due cards, all six boss victories and `0 / 5` mastery stars on upgrade from v0.9. Emulator verification exercised Mental models search (`kadane`) + check verification, the full unlabelled 10-question exam (`8` MC + `2` typed `6`, `3` → `10 / 10 (100%)`, `EXAM PASSED`), delayed transfer countdown (`Unlocks in 7d 0h`), `MASTERY STARS / 2 OF 5`, Profile independent evidence panel (`10/10 (100%)`, `1 / 14` mental models) and Home retaining 1545 XP (unchanged by mastery stars) with `Mastery 2 / 5 stars`. All six screenshots (`mental-models.png`, `mastery-hub.png`, `mastery-exam.png`, `exam-result.png`, `mastery-stars.png`, `profile-v10.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
+
+## Next
+The full Arrays curriculum and mastery system (v1.0.0) are complete. Next tracks can expand into Strings, Linked Lists, Stacks & Queues, Trees, or revisit sandboxed free-form Python execution (see docs/TESTING.md).
+
 ## 0.9.0 • Dutch national flag, cyclic placement, intervals, diff arrays and matrices
 - Learn → Patterns adds ten lessons and ten interactive labs, completing the 70-lesson Arrays path (283 questions total). All 60 earlier lessons and 243 question IDs remain intact.
 - Three-way Dutch national flag partitioning, cyclic placement with duplicate-safe home checks, missing/duplicate detection, visual interval merging timelines, end-time vs start-time greedy interval selection, difference-array range updates with prefix recovery, interactive 3×3 grid neighbour/scan exploration, spiral walk and 90° clockwise rotation (transpose + row reverse), XOR cancellation / Boyer-Moore majority vote and an eight-prompt master pattern drill.
@@ -8,9 +22,6 @@
 
 ## Verified on 0.9.0
 TDD red phase ran first with `PatternTest` failing to compile before production code. After implementation, 58 JVM tests passed on the first run (0 failures, 0 errors), including a v0.8 backup fixture without `sovereign`, 50 deterministic Sovereign runs, randomized Dutch flag and difference-array cross-checks, duplicate-safe cyclic placement, interval merge and greedy counterexample checks, rectangular spiral and 4×90° rotation checks, XOR/Boyer-Moore checks and independent six-boss merge checks. The Android 15 AlgoForge35 emulator retained 1295 XP, four due cards and all five prior boss victories on upgrade from v0.8. `tools/sovereign.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1545 XP. `tools/patterns.py` passed end-to-end from Home (Patterns chip scroll, Dutch flag sorted `[0, 0, 1, 1, 2, 2]`, Missing # `5` / duplicate `3`, Merge `[[1, 6], [8, 12]]`, Greedy end `3` vs start bug `1`, Diff array `[-1, 1, 4, 5, 3]`, Spiral order and Rotate 90° CW, XOR `4` and Majority vote `2`, Pick pattern mixed drill, Profile Matrix Sovereign badge and Home retaining 1545 XP, four due cards and 1 of 70 lessons complete). All seven screenshots (`sovereign.png`, `patterns.png`, `dutch-flag.png`, `intervals.png`, `diff-array.png`, `matrix.png`, `profile-v9.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
-
-## Next
-The 70-lesson Arrays curriculum is complete. Future milestones can add a mixed mastery/delayed recall exam mode, expand to Strings/Linked Lists/Stacks/Trees, or revisit sandboxed free-form Python execution (see docs/TESTING.md).
 
 ## 0.8.0 • Prefix/suffix products, Kadane, sorting and binary search
 - Learn → Search adds ten lessons and ten interactive labs. The catalogue now has 60 lessons and 243 questions. All 50 earlier lessons and 203 question IDs remain intact.
