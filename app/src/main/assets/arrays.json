@@ -1411,6 +1411,274 @@
     ]
   },
   {
+    "id": "arrays.swap",
+    "title": "Swap without losing data",
+    "intro": "Imagine exchanging two labelled boxes. Save both old values before writing either new one. Python evaluates the right side of a multiple assignment first.",
+    "tasks": [
+      {
+        "id": "arrays.swap.ends",
+        "prompt": "What does a become?",
+        "code": "a = [4, 8, 1]\na[0], a[2] = a[2], a[0]",
+        "choices": [
+          "[1, 8, 1]",
+          "[1, 8, 4]",
+          "[4, 1, 8]"
+        ],
+        "answer": "[1, 8, 4]",
+        "values": [],
+        "guide": "Which two slots change?",
+        "hint": "Read both original endpoints first.",
+        "why": "1 moves to index 0 and 4 moves to index 2. The middle stays put."
+      },
+      {
+        "id": "arrays.swap.lost",
+        "prompt": "Which value was lost?",
+        "code": "a = [3, 9]\na[0] = a[1]\na[1] = a[0]",
+        "choices": [
+          "9",
+          "Neither",
+          "3"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "What does the first assignment overwrite?",
+        "hint": "Trace the list after just one line.",
+        "why": "The first assignment leaves [9, 9]. The second reads the new 9."
+      },
+      {
+        "id": "arrays.swap.same",
+        "prompt": "What if the two indices are equal?",
+        "code": "a = [5]\na[0], a[0] = a[0], a[0]",
+        "choices": [
+          "No change",
+          "IndexError",
+          "List becomes empty"
+        ],
+        "answer": "No change",
+        "values": [],
+        "guide": "Is index 0 valid?",
+        "hint": "Both reads return the same object.",
+        "why": "Swapping a valid slot with itself leaves its value unchanged."
+      },
+      {
+        "id": "arrays.swap.space",
+        "prompt": "How does the extra space for this swap grow with n?",
+        "code": "a[i], a[j] = a[j], a[i]",
+        "choices": [
+          "O(n)",
+          "O(1)",
+          "O(n²)"
+        ],
+        "answer": "O(1)",
+        "values": [],
+        "guide": "How many references are involved?",
+        "hint": "The number of positions is fixed.",
+        "why": "A swap needs a constant amount of temporary storage regardless of list length."
+      }
+    ]
+  },
+  {
+    "id": "arrays.flip",
+    "title": "Reverse from both ends",
+    "intro": "Start with the outermost pair. After each swap both ends are final, so move the pointers inward. The unprocessed interval shrinks by two.",
+    "tasks": [
+      {
+        "id": "arrays.flip.next",
+        "prompt": "Which indices swap second?",
+        "code": "a = [1, 2, 3, 4, 5]\nl, r = 0, 4",
+        "choices": [
+          "0 and 3",
+          "2 and 2",
+          "1 and 3"
+        ],
+        "answer": "1 and 3",
+        "values": [],
+        "guide": "Where do the pointers go after swapping 0 and 4?",
+        "hint": "Increase l and decrease r.",
+        "why": "The next pair is 1 and 3. The middle value stays in place."
+      },
+      {
+        "id": "arrays.flip.stop",
+        "prompt": "Which guard avoids crossing or swapping a middle item with itself?",
+        "code": "while ___:\n    a[l], a[r] = a[r], a[l]\n    l += 1\n    r -= 1",
+        "choices": [
+          "l < r",
+          "l != r",
+          "l <= r"
+        ],
+        "answer": "l < r",
+        "values": [],
+        "guide": "Try both four and five elements.",
+        "hint": "The left position must still be strictly smaller.",
+        "why": "For even lengths the pointers cross without meeting. For odd lengths the middle needs no swap."
+      },
+      {
+        "id": "arrays.flip.count",
+        "prompt": "How many swaps reverse seven values?",
+        "code": "n = 7",
+        "choices": [
+          "4",
+          "3",
+          "7"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "How many slots become final per move?",
+        "hint": "Ignore the unpaired centre.",
+        "why": "There are n // 2 pairs, so three swaps suffice."
+      },
+      {
+        "id": "arrays.flip.alias",
+        "prompt": "What does b see after the reversal?",
+        "code": "a = [2, 4, 6]\nb = a\na.reverse()",
+        "choices": [
+          "[2, 4, 6]",
+          "None",
+          "[6, 4, 2]"
+        ],
+        "answer": "[6, 4, 2]",
+        "values": [],
+        "guide": "Do a and b point at different lists?",
+        "hint": "reverse mutates the existing list.",
+        "why": "Both names see the reversed list. The method itself returns None."
+      }
+    ]
+  },
+  {
+    "id": "arrays.rotate",
+    "title": "Rotate by three reversals",
+    "intro": "To rotate right by k, first reduce k modulo the length. Reverse the whole array, then the first k items, then the rest. The two blocks trade places and regain their original order.",
+    "tasks": [
+      {
+        "id": "arrays.rotate.wrap",
+        "prompt": "How many positions right give the same rotation?",
+        "code": "a = [1, 2, 3, 4, 5]\nk = 12",
+        "choices": [
+          "2",
+          "3",
+          "7 positions left"
+        ],
+        "answer": "2",
+        "values": [],
+        "guide": "What does one full turn do?",
+        "hint": "Find 12 modulo 5.",
+        "why": "Two full turns consume ten steps. Two rightward steps remain."
+      },
+      {
+        "id": "arrays.rotate.blocks",
+        "prompt": "What is the final list after a right rotation by 2?",
+        "code": "a = [1, 2, 3, 4, 5]",
+        "choices": [
+          "[5, 4, 3, 2, 1]",
+          "[4, 5, 1, 2, 3]",
+          "[3, 4, 5, 1, 2]"
+        ],
+        "answer": "[4, 5, 1, 2, 3]",
+        "values": [],
+        "guide": "Which block wraps to the front?",
+        "hint": "Move the last two items together.",
+        "why": "The suffix [4, 5] comes first, followed by [1, 2, 3]."
+      },
+      {
+        "id": "arrays.rotate.middle",
+        "prompt": "After reversing everything, which block should you reverse next for k = 2?",
+        "code": "a = [5, 4, 3, 2, 1]",
+        "choices": [
+          "Indices 0 through 2",
+          "Only index 1",
+          "Indices 0 through 1"
+        ],
+        "answer": "Indices 0 through 1",
+        "values": [],
+        "guide": "How long is the wrapped block?",
+        "hint": "It contains exactly k items.",
+        "why": "Reversing positions 0 and 1 restores [4, 5]. Then reverse the remaining three."
+      },
+      {
+        "id": "arrays.rotate.empty",
+        "prompt": "What guard avoids division by zero?",
+        "code": "def rotate(a, k):\n    ___\n    k %= len(a)",
+        "choices": [
+          "if not a: return",
+          "if k == 0: return",
+          "if len(a) == 1: return"
+        ],
+        "answer": "if not a: return",
+        "values": [],
+        "guide": "When is the divisor zero?",
+        "hint": "Check the length before taking a remainder.",
+        "why": "An empty list has nothing to rotate. Return before taking modulo."
+      }
+    ]
+  },
+  {
+    "id": "arrays.brute",
+    "title": "Count the pairs",
+    "intro": "Check every pair of distinct indices once. This baseline works on unsorted inputs. Compare the actual checks against a two-pointer scan on sorted data.",
+    "tasks": [
+      {
+        "id": "arrays.brute.start",
+        "prompt": "Where should j start to avoid self-pairs and mirrored duplicates?",
+        "code": "for i in range(n):\n    for j in range(___ , n):\n        check(i, j)",
+        "choices": [
+          "0",
+          "i + 1",
+          "i"
+        ],
+        "answer": "i + 1",
+        "values": [],
+        "guide": "Should j ever equal i?",
+        "hint": "Only visit positions after i.",
+        "why": "Each unordered pair has exactly one ordering with i smaller than j."
+      },
+      {
+        "id": "arrays.brute.checks",
+        "prompt": "If no pair matches, how many pairs are checked?",
+        "code": "a = [1, 2, 3, 4, 5]\ntarget = 20",
+        "choices": [
+          "20",
+          "25",
+          "10"
+        ],
+        "answer": "10",
+        "values": [],
+        "guide": "How many partners remain for each position?",
+        "hint": "Add 4 + 3 + 2 + 1.",
+        "why": "There are n(n − 1)/2 distinct index pairs."
+      },
+      {
+        "id": "arrays.brute.limit",
+        "prompt": "For five sorted items, how many sums can opposite pointers check at most?",
+        "code": "l, r = 0, 4\nwhile l < r: ...",
+        "choices": [
+          "4",
+          "5",
+          "10"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "How far apart are the endpoints?",
+        "hint": "Each miss closes the distance by one.",
+        "why": "The initial gap is four. After four misses no distinct pair remains."
+      },
+      {
+        "id": "arrays.brute.early",
+        "prompt": "Which method checks fewer pairs here if the first match ends the scan?",
+        "code": "a = [1, 2, 4, 8]\ntarget = 3",
+        "choices": [
+          "Opposite pointers",
+          "Nested loops starting at (0, 1)",
+          "Both check one pair"
+        ],
+        "answer": "Nested loops starting at (0, 1)",
+        "values": [],
+        "guide": "Which pair does each method test first?",
+        "hint": "Compare 1 + 2 with 1 + 8.",
+        "why": "Enumeration wins on this input. Worst-case growth describes a different question."
+      }
+    ]
+  },
+  {
     "id": "arrays.pairs",
     "title": "Two pointers",
     "intro": "Find two different positions that add to 8 in a sorted list. Each move can rule out an entire group of pairs.",
@@ -1504,6 +1772,341 @@
         "why": "In ascending order the endpoints bound every remaining value. That guarantee disappears when the list is shuffled.",
         "id": "arrays.pairs:4",
         "guide": "Which endpoint must hold the smallest value?"
+      }
+    ]
+  },
+  {
+    "id": "arrays.compact",
+    "title": "Separate read and write",
+    "intro": "Read visits each item once. Write marks the next free position in the kept prefix. Write never passes read before a copy, so unread values survive.",
+    "tasks": [
+      {
+        "id": "arrays.compact.prefix",
+        "prompt": "Keep positive values. What is the valid prefix after scanning all items?",
+        "code": "a = [-1, 4, 0, 7]",
+        "choices": [
+          "[4, 0, 7]",
+          "[7, 4]",
+          "[4, 7]"
+        ],
+        "answer": "[4, 7]",
+        "values": [],
+        "guide": "Which values satisfy x > 0?",
+        "hint": "Keep matches in their original order.",
+        "why": "4 and 7 are written into slots 0 and 1. Ignore the remaining slots."
+      },
+      {
+        "id": "arrays.compact.skip",
+        "prompt": "What happens to w when the current value fails the test?",
+        "code": "if a[r] > 0:\n    a[w] = a[r]\n    w += 1",
+        "choices": [
+          "It stays put",
+          "It increases",
+          "It resets to 0"
+        ],
+        "answer": "It stays put",
+        "values": [],
+        "guide": "Which lines belong to the if block?",
+        "hint": "No item was kept.",
+        "why": "w counts retained values. Only a successful copy increases it."
+      },
+      {
+        "id": "arrays.compact.safe",
+        "prompt": "Which relation protects unread data just before a write?",
+        "code": "a[w] = a[r]",
+        "choices": [
+          "w > r",
+          "w <= r",
+          "w == len(a)"
+        ],
+        "answer": "w <= r",
+        "values": [],
+        "guide": "Where does the unread region start?",
+        "hint": "Future items have indices greater than r.",
+        "why": "Writing at or behind r cannot overwrite a future item."
+      },
+      {
+        "id": "arrays.compact.length",
+        "prompt": "How many positions are valid after keeping positives?",
+        "code": "a = [0, -2, -1]",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Did any item pass the filter?",
+        "hint": "w starts at zero.",
+        "why": "The physical list still has three slots but the logical result is empty."
+      }
+    ]
+  },
+  {
+    "id": "arrays.zeros",
+    "title": "Move zeroes to the end",
+    "intro": "Scan left to right. Swap each nonzero item into the earliest free slot. Earlier nonzero values stay in order and the gap fills with zeroes.",
+    "tasks": [
+      {
+        "id": "arrays.zeros.order",
+        "prompt": "What should the final array be?",
+        "code": "a = [0, 3, 0, 1, 2]",
+        "choices": [
+          "[3, 1, 2, 0, 0]",
+          "[1, 2, 3, 0, 0]",
+          "[2, 3, 1, 0, 0]"
+        ],
+        "answer": "[3, 1, 2, 0, 0]",
+        "values": [],
+        "guide": "Should the nonzero values be sorted?",
+        "hint": "Read 3, 1 and 2 in encounter order.",
+        "why": "Stable movement preserves the order of nonzero values."
+      },
+      {
+        "id": "arrays.zeros.first",
+        "prompt": "The first value is zero. Where does 6 go?",
+        "code": "a = [0, 6, 0, 5]\nw = 0",
+        "choices": [
+          "Index 1",
+          "Index 0",
+          "Index 3"
+        ],
+        "answer": "Index 0",
+        "values": [],
+        "guide": "Where is the first available slot?",
+        "hint": "Use w as the destination.",
+        "why": "Swap indices 1 and 0. The new next write position is 1."
+      },
+      {
+        "id": "arrays.zeros.negative",
+        "prompt": "Which condition keeps negative values too?",
+        "code": "a = [-2, 0, 4]\nif ___: ...",
+        "choices": [
+          "x > 0",
+          "x >= 0",
+          "x != 0"
+        ],
+        "answer": "x != 0",
+        "values": [],
+        "guide": "Is −2 supposed to move to the end?",
+        "hint": "Reject exactly one value.",
+        "why": "Both signs are valid. Only zero is skipped."
+      },
+      {
+        "id": "arrays.zeros.trap",
+        "prompt": "Why is this assignment alone insufficient to move all zeroes?",
+        "code": "a = [0, 2]\na[0] = a[1]",
+        "choices": [
+          "It leaves a duplicate 2",
+          "It raises IndexError",
+          "It reverses the list"
+        ],
+        "answer": "It leaves a duplicate 2",
+        "values": [],
+        "guide": "What remains at index 1?",
+        "hint": "Trace both slots.",
+        "why": "The result is [2, 2]. Swap or explicitly fill the remaining suffix with zeroes."
+      }
+    ]
+  },
+  {
+    "id": "arrays.dedup",
+    "title": "Compress sorted duplicates",
+    "intro": "Equal values are adjacent in sorted data. Compare each reading with the last kept value and write only the first item of each run.",
+    "tasks": [
+      {
+        "id": "arrays.dedup.size",
+        "prompt": "How long is the unique prefix?",
+        "code": "a = [1, 1, 2, 2, 4]",
+        "choices": [
+          "5",
+          "3",
+          "2"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "How many runs are present?",
+        "hint": "Keep one item per run.",
+        "why": "The prefix is [1, 2, 4]. The rest can be ignored."
+      },
+      {
+        "id": "arrays.dedup.first",
+        "prompt": "Which guard safely accepts the first item and then checks the last kept value?",
+        "code": "w = 0\nfor x in a:\n    if ___: ...",
+        "choices": [
+          "x != a[w]",
+          "x == a[w-1]",
+          "w == 0 or x != a[w-1]"
+        ],
+        "answer": "w == 0 or x != a[w-1]",
+        "values": [],
+        "guide": "What if no item has been kept yet?",
+        "hint": "Short-circuit before comparing at w − 1.",
+        "why": "The empty prefix accepts its first value. Later values must differ from the previous kept one."
+      },
+      {
+        "id": "arrays.dedup.unsorted",
+        "prompt": "What goes wrong with adjacent-only duplicate detection here?",
+        "code": "a = [2, 5, 2]",
+        "choices": [
+          "Both 2s survive",
+          "Both 2s disappear",
+          "Only 5 survives"
+        ],
+        "answer": "Both 2s survive",
+        "values": [],
+        "guide": "Are the equal values neighbours?",
+        "hint": "Compare each value with its predecessor.",
+        "why": "The 5 separates the two 2s. Sort first if order may change, or track seen values."
+      },
+      {
+        "id": "arrays.dedup.empty",
+        "prompt": "What is the valid unique length?",
+        "code": "a = []",
+        "choices": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "How many runs exist?",
+        "hint": "Start with w equal to zero.",
+        "why": "No visits means no writes and no retained items."
+      }
+    ]
+  },
+  {
+    "id": "arrays.remove",
+    "title": "Remove a chosen value",
+    "intro": "Keep every value except the target. Return the number of retained items. Repeated deletions from the middle can shift the same suffix many times.",
+    "tasks": [
+      {
+        "id": "arrays.remove.keep",
+        "prompt": "Which values form the stable prefix?",
+        "code": "a = [3, 1, 3, 2]\ntarget = 3",
+        "choices": [
+          "[3, 3]",
+          "[2, 1]",
+          "[1, 2]"
+        ],
+        "answer": "[1, 2]",
+        "values": [],
+        "guide": "Which values differ from 3?",
+        "hint": "Read survivors from left to right.",
+        "why": "1 and 2 survive in that order."
+      },
+      {
+        "id": "arrays.remove.condition",
+        "prompt": "Fill the condition to remove all copies of target.",
+        "code": "for x in a:\n    if ___:\n        a[w] = x\n        w += 1",
+        "choices": [
+          "x != target",
+          "x == target",
+          "x > target"
+        ],
+        "answer": "x != target",
+        "values": [],
+        "guide": "Does this branch keep or discard?",
+        "hint": "The assignment copies a survivor.",
+        "why": "Keep both smaller and larger values while excluding exactly the target."
+      },
+      {
+        "id": "arrays.remove.all",
+        "prompt": "If every value equals the target, what is returned?",
+        "code": "a = [4, 4, 4]\ntarget = 4",
+        "choices": [
+          "3",
+          "0",
+          "None"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Does w ever advance?",
+        "hint": "The logical length counts survivors.",
+        "why": "No item is retained. Return zero even though the underlying list still has slots."
+      },
+      {
+        "id": "arrays.remove.time",
+        "prompt": "What is the worst-case time for a single read/write scan?",
+        "code": "n = len(a)",
+        "choices": [
+          "O(n²)",
+          "O(1)",
+          "O(n)"
+        ],
+        "answer": "O(n)",
+        "values": [],
+        "guide": "How often is each item inspected?",
+        "hint": "A write is constant time.",
+        "why": "One inspection and at most one write per item give linear time."
+      }
+    ]
+  },
+  {
+    "id": "arrays.choose",
+    "title": "Choose the right pointers",
+    "intro": "Start with the constraint. Sorted pair sums allow elimination from opposite ends. Stable filtering needs a reader and writer moving in the same direction.",
+    "tasks": [
+      {
+        "id": "arrays.choose.recognise",
+        "prompt": "Find a pair summing to 9 with constant extra space. Which method exploits the order?",
+        "code": "a = [-2, 1, 4, 5, 8]",
+        "choices": [
+          "Opposite pointers",
+          "Running minimum",
+          "Read/write filtering"
+        ],
+        "answer": "Opposite pointers",
+        "values": [],
+        "guide": "What happens when the left index increases?",
+        "hint": "In sorted order the sum cannot decrease.",
+        "why": "Move the low endpoint inward for a small sum and the high endpoint for a large one."
+      },
+      {
+        "id": "arrays.choose.indices",
+        "prompt": "Find a pair in unsorted data and preserve original indices. Which approach gives expected linear time?",
+        "code": "a = [8, 1, 6, 3]\ntarget = 9",
+        "choices": [
+          "Sort values and return new indices",
+          "Store earlier indices in a map",
+          "Discard the larger endpoint"
+        ],
+        "answer": "Store earlier indices in a map",
+        "values": [],
+        "guide": "Do the endpoints bound all values?",
+        "hint": "Look up the complement among prior items.",
+        "why": "Store original indices by value. Sorting values alone loses their positions."
+      },
+      {
+        "id": "arrays.choose.filter",
+        "prompt": "Which method removes negative readings while preserving order in constant extra space?",
+        "code": "a = [3, -1, 4, -2, 5]",
+        "choices": [
+          "Sort first",
+          "Swap each negative with the last item",
+          "Read and write pointers"
+        ],
+        "answer": "Read and write pointers",
+        "values": [],
+        "guide": "What order must the survivors keep?",
+        "hint": "Write each survivor to the next free slot.",
+        "why": "A forward scan preserves relative order without allocating another list."
+      },
+      {
+        "id": "arrays.choose.pair",
+        "prompt": "Can two equal values be a valid pair?",
+        "code": "a = [4, 4]\ntarget = 8",
+        "choices": [
+          "Yes, at distinct indices",
+          "No, values must differ",
+          "Only if there are three items"
+        ],
+        "answer": "Yes, at distinct indices",
+        "values": [],
+        "guide": "Is the restriction on indices or values?",
+        "hint": "The two slots are 0 and 1.",
+        "why": "Equal values at two distinct positions form a valid pair."
       }
     ]
   }

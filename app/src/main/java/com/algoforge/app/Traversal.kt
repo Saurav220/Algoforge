@@ -70,12 +70,22 @@ fun battle(run:Int):List<Challenge> {
     )
 }
 
-fun Progress.strike(response:String):Progress {
-    if(boss.stage==5) return this
-    val q=battle(boss.run)[boss.stage]
-    if(response.trim()!=q.answer) return copy(boss=boss.copy(misses=boss.misses+1))
-    val next=boss.copy(stage=boss.stage+1)
-    return copy(boss=next,dates=if(next.stage==5) dates+today() else dates)
+fun Progress.encounter(second:Boolean)=if(second) sentinel else boss
+fun challenges(second:Boolean,run:Int)=if(second) sentinelBattle(run) else battle(run)
+
+private fun Progress.recordEncounter(second:Boolean,value:Boss)=
+    if(second) copy(sentinel=value) else copy(boss=value)
+
+fun Progress.strike(response:String,second:Boolean=false):Progress {
+    val state=encounter(second)
+    if(state.stage==5) return this
+    val q=challenges(second,state.run)[state.stage]
+    if(response.trim()!=q.answer) return recordEncounter(second,state.copy(misses=state.misses+1))
+    val next=state.copy(stage=state.stage+1)
+    return recordEncounter(second,next).copy(dates=if(next.stage==5) dates+today() else dates)
 }
 
-fun Progress.rematch()=if(boss.stage==5) copy(boss=Boss(run=boss.run+1)) else this
+fun Progress.rematch(second:Boolean=false):Progress {
+    val state=encounter(second)
+    return if(state.stage==5) recordEncounter(second,Boss(run=state.run+1)) else this
+}

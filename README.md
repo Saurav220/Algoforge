@@ -1,9 +1,9 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.4 has 21 lessons with 87 questions. Learn contains ten fundamentals lessons, ten traversal and aggregation lessons, and a Two Pointers preview. Arena contains Array Guardian and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.5 has 30 lessons with 123 questions across Basics, Traversal and Pointers. Arena includes Array Guardian, Shift Sentinel and Pointer Pilot.
 
 ## Try it
-Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
+Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
 
 ## Array labs
 Open Learn and choose Insert, Delete, Slice, Copy or Cost. Change the index before playback, or use Step and Back to inspect individual shifts. Each lab uses a small example independent of the question below. Close the lab to focus on the exercise. For guided practice choose “I don’t know where to start” and ask for one clue at a time. Revisit assisted prompts in Profile.
@@ -11,8 +11,16 @@ Open Learn and choose Insert, Delete, Slice, Copy or Cost. Change the index befo
 ## Traversal and aggregation
 Open Learn → Traversal. Select Sum for the running-total animation, then use Edit input to try a different list. Each of the ten labs accepts one to five integers from −9 to 99. Count and Search also accept a target. The player traces the displayed example. The lesson questions below it have their own inputs. Close lab to focus on the questions.
 
+## In-place changes and two pointers
+Open Learn → Pointers. Start with Swap and Reversal. Try Rotate with a shift larger than the array length. In Pair sum, switch between Brute force and Two pointers. Both use the same sorted input and stop on the first match. The bars show total checks for each complete run. The default example takes six checks with nested loops and three with opposite pointers. Try target 3 to see enumeration win on an early match.
+
+For compaction, R reads the next candidate and W marks the write destination. Kept shows the valid prefix. In Move zeroes, every slot in the final list matters. In Deduplicate and Remove, the leftover suffix is unspecified. The examples accept one to five integers from −9 to 99. Sorted labs require nondecreasing order. Right shift accepts 0 through 999. Use Step, Back or Play. Each lab is separate from its quiz.
+
 ## First mini-boss
 Open Arena → Challenge Guardian. Clear five stages without a timer. Wrong answers offer a retry or a related lesson. Return via Arena → Resume battle. The last two stages require typing a Python keyword and a number. Clearing all five awards a badge and 250 XP once. Rematches change the inputs and keep the award. The app uses checked answers and built-in traces. There is no free-form Python execution.
+
+## Second mini-boss
+Open Arena → Challenge Sentinel. Identify stable movement, discard a pair endpoint, repair the reversal guard, predict a rotated value and count a compacted prefix. A miss offers practice in the related lab. Use Arena → Resume Sentinel to continue. Both bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

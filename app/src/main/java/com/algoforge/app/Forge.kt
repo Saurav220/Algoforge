@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.*
     val lessons=model.lessons
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var page by rememberSaveable { mutableStateOf("") }
-    var traversal by rememberSaveable { mutableStateOf(false) }
+    var chapter by rememberSaveable { mutableIntStateOf(0) }
     var openLab by rememberSaveable { mutableStateOf(false) }
     val tabs=listOf("Home","Learn","Arena","Library","Profile")
     val icons=listOf(Icons.Default.Home,Icons.Default.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
@@ -58,12 +58,12 @@ import androidx.compose.ui.unit.*
                 }
             }
         }) { insets ->
-            key(tab,page,traversal,if(page=="boss")p.boss.stage else 0,p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
+            key(tab,page,chapter,when(page){"boss"->p.boss.stage;"sentinel"->p.sentinel.stage;else->0},p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
                 Column(Modifier.fillMaxSize().padding(insets).imePadding().verticalScroll(rememberScrollState())
                     .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     when {
                         p.name.isBlank()->Welcome(p,save)
-                        page=="boss"->Guardian(p,save,{page="";tab=2},{id->
+                        page=="boss" || page=="sentinel"->Guardian(p,page=="sentinel",save,{page="";tab=2},{id->
                             tab=2
                             start(lessons.first{it.id==id},true)
                         })
@@ -73,18 +73,33 @@ import androidx.compose.ui.unit.*
                             Label("ARRAYS   /   "+lesson.title.uppercase())
                             Heading("Lesson complete")
                             Body("You finished all ${lesson.tasks.size} challenges. Your recall cards are ready in the library.")
-                            Panel { Heading("${p.xp} XP",32); Body("Total earned • 45 XP per unique lesson ${if(p.boss.cleared)"• 250 XP for the Guardian" else ""}") }
+                            Panel { Heading("${p.xp} XP",32); Body("45 XP per lesson and 250 XP per boss, awarded once each.") }
                             Action("Back home"){ page="";tab=0 }
                             if(next!=lesson) TextButton(onClick={start(next)}) { Text("Next • ${next.title}") }
                         }
                         tab==0->Home(p,lessons,next,{start(next)},{tab=it})
                         tab==1->{
                             Label("LEARNING PATH   /   PYTHON")
-                            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                                FilterChip(!traversal,{traversal=false},{Text("Fundamentals")})
-                                FilterChip(traversal,{traversal=true},{Text("Traversal")})
+                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                                listOf("Basics","Traversal","Pointers").forEachIndexed { index,title ->
+                                    FilterChip(chapter==index,{chapter=index},{Text(title,fontSize=13.sp)})
+                                }
                             }
-                            if(traversal) {
+                            if(chapter==2) {
+                                Heading("In-place & two pointers",24)
+                                Body("Watch each swap or write. Compare pair searches on the same sorted input.")
+                                Panel {
+                                    Label("POINTER LABS")
+                                    listOf("Swap","Reversal","Rotate","Brute force","Pair sum","Read / write","Move zeroes","Deduplicate","Remove","Compare").withIndex().toList().chunked(2).forEach { pair ->
+                                        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                            pair.forEach { (n,text) ->
+                                                OutlinedButton(onClick={start(lessons.first{it.id==pointerModes[n]},true)},modifier=Modifier.weight(1f),contentPadding=PaddingValues(6.dp)){Text(text)}
+                                            }
+                                        }
+                                    }
+                                }
+                                BossEntry(p,true){page="sentinel"}
+                            } else if(chapter==1) {
                                 Heading("Traversal & aggregation",25)
                                 Body("Choose a loop to trace. Edit the values, predict the next state and step through the Python code.")
                                 Panel {
@@ -114,8 +129,9 @@ import androidx.compose.ui.unit.*
                             }
                             }
                             lessons.forEachIndexed { i,l ->
-                                if((l.id in modes)!=traversal) return@forEachIndexed
-                                if(l.id=="arrays.pairs") Heading("Practice preview",22)
+                                val section=when(l.id){in pointerModes->2;in modes->1;else->0}
+                                if(section!=chapter) return@forEachIndexed
+                                if(i==20) Label("21–30    /    IN-PLACE & POINTERS")
                                 if(i in listOf(0,5)) Label(if(i==0)"01–05    /    INDEXING" else "06–10    /    OPERATIONS")
                                 Panel(Modifier.clickable{start(l)}) {
                                     Label("${(i+1).toString().padStart(2,'0')}    "+when {
@@ -127,7 +143,7 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab==2->Arena(p,save){page="boss"}
+                        tab==2->Arena(p,save){page=if(it)"sentinel" else "boss"}
                         tab==3->Library(p,lessons,save)
                         else->Profile(p,lessons,save)
                     }
@@ -174,7 +190,7 @@ import androidx.compose.ui.unit.*
     }
     Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
         Panel(Modifier.weight(1f).clickable{go(3)}) { Label("RECALL");Heading("$due due",20) }
-        Panel(Modifier.weight(1f).clickable{go(2)}) { Label("ARENA",colors.primary);Heading("Guardian",18) }
+        Panel(Modifier.weight(1f).clickable{go(2)}) { Label("ARENA",colors.primary);Heading("Boss battles",18) }
     }
     Row(verticalAlignment=Alignment.CenterVertically) {
         Heading("Arrays",20);Spacer(Modifier.weight(1f))
@@ -197,7 +213,7 @@ import androidx.compose.ui.unit.*
         IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
         Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if(l.id in modes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
+        if(l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
             TextButton(onClick=toggleLab){Text(if(lab)"Close lab" else "Open lab")}
     }
     LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)

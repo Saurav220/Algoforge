@@ -11,5 +11,10 @@ Traversal.kt builds immutable visits over a bounded input. The moving index, sum
 
 Progress.boss defaults to an untouched run. Default values are omitted when serialising, preserving the checksum of v0.3 backups. The ordered merge favours the highest run, then the furthest cleared stage. Every correct submission advances one stage. Incorrect attempts increment the miss count. On the fifth success or any subsequent run, the single 250 XP reward is included in the computed total. A rematch advances the run and resets the stage and miss counters. The first set of scores is fixed for reproducibility. Later runs use seeded inputs, with a repeated maximum and at least two distinct values.
 
+## Pointer playback and Shift Sentinel
+Pointers.kt records snapshots for each comparison, swap or compaction decision. PointerLab.kt animates the identity of each swapped cell, including equal values. The teaching player stores history to support stepping backwards. Space complexity notes describe the algorithm itself. For comparable results, both pair search methods take the same sorted input. Their check counts include the successful comparison and exclude the final no-match annotation.
+
+The second encounter uses the same stage rules as the Guardian and a separate defaulted sentinel field. Old JSON checksums remain readable because default state is omitted. Merge selects the furthest run and stage separately for each boss. Independent victories contribute 250 XP each. Rematches use seeded inputs.
+
 ## Visual system
 Midnight background #0D1117, graphite panels, orange primary actions, cyan active cells and green completion. Paper, OLED and system options are available. Plus Jakarta Sans for prose and JetBrains Mono for code. Byte is an original Android vector. Buttons, index labels, pointer letters and sum feedback work together to explain the active positions.

@@ -14,6 +14,9 @@ After onboarding, start on Home and run python tools/labs.py on the test emulato
 ## Version 0.4 checks
 Use a disposable emulator upgraded from v0.3 with one completed lesson, four due cards, 45 XP and no boss history. Start on Home. Run python tools/guardian.py to exercise the first encounter, intentional miss, forced restart, two typed answers, victory and rematch. Run python tools/traversal.py from Home to test Sum, Search and Second. Other profile states can use the ordinary app directly. JVM tests include the previous emulator backup, repeated and negative extrema, 50 generated challenge sets and two victories across serialisation.
 
+## Version 0.5 checks
+On an emulator with a single completed lesson, four due cards and a Guardian victory, upgrade in place and run python tools/sentinel.py from Home before starting Sentinel. The script exercises a wrong answer, restart, typed answers, victory, rematch and combined 545 XP. Run python tools/pointers.py from Home on a Pixel 5 emulator for comparison, rotation and compaction. JVM tests include empty inputs, duplicate values, negative targets, modulo rotations and both boss awards across merge and backup.
+
 ## Offline Python feasibility
 The optional :probe project is a separate test application with a fixed sum and no external source input. Run `./gradlew -Pprobe :probe:assembleDebug` to build it. The ordinary app build excludes the module.
 

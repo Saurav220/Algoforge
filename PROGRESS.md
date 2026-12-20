@@ -1,5 +1,17 @@
 # AlgoForge progress
 
+## 0.5.0 • In-place manipulation and two pointers
+- Learn → Pointers contains ten lessons and ten interactive labs. The updated catalogue has 30 lessons and 123 questions. All original questions and IDs remain intact.
+- Animated swap, reversal and rotation, side-by-side check counts on shared sorted inputs, read/write compaction, moving zeroes, sorted deduplication, removing values and pattern selection.
+- Shift Sentinel adds five independent stages, practice links, rematches, a second badge and a one-time 250 XP reward. Both encounter records are preserved in backups.
+- Signed debug APK in dist/AlgoForge-0.5.0-debug.apk. Install over v0.4 with the same key. Export progress before uninstalling.
+
+## Verified on 0.5.0
+24 JVM tests passed. The Android 15 emulator retained 295 XP, four due cards and the Guardian victory on upgrade. The Sentinel test covered a mistake, retry, forced restart, typed responses, first win and rematch at 545 XP. The final pointer test verified 6 versus 3 checks, a match at indices 1 and 3, rotation, stable zero movement and the unique prefix. The APK signature verified. No physical device testing or exhaustive screen coverage.
+
+## Next
+Continue with subarrays and subsequences. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
+
 ## 0.4.0 • Traversal and aggregation
 - 21 lessons and 87 questions. Running totals retains its original IDs and joins nine additional traversal lessons. Ten labs show loop state with step, rewind, play and editable examples.
 - Array Guardian offers recognition, tracing, debugging, keyword completion and a distinct runner-up problem. Stage progress persists. The first victory grants a badge and 250 XP. Arena still includes Pointer Pilot.
@@ -7,9 +19,6 @@
 
 ## Verified on 0.4.0
 All 20 JVM tests passed, including a v0.3 JSON fixture. Android 15 emulator upgrade retained 45 XP and four cards due. The boss smoke test covered a wrong answer, retry, process restart, typed answers, a 295 XP victory total and rematch. The traversal smoke test checked stepping, rewind, playback, first-match search and duplicate highs. Custom input [-8, -3, -3, -5] returned high −3 and second −5. APK v2 signature verified. Physical devices and exhaustive UI checks of every lesson remain untested.
-
-## Next
-Expand in-place array manipulation and two pointers. Track independent mixed practice and delayed mastery separately from XP. Free-form Python execution remains blocked by the isolated startup issue recorded in docs/TESTING.md.
 
 ## 0.3.0 • Array Fundamentals
 - 10 fundamentals lessons plus Running totals and Two pointers. The 51 checked questions unlock matching recall cards.
