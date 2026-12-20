@@ -1,5 +1,8 @@
 # Verification
 
+## Strings
+Run tools/strings.py from Home on the Pixel 5 development emulator after onboarding. It checks the Strings tab, final window, backward and forward stepping and opening Echo Bard. Screenshots go in build/. For the first run, miss a stage, retry, restart after two correct answers and resume from Arena. Verify that a first victory adds 250 XP and a rematch retains it.
+
 ## Local checks
 Use JDK 17 with the Gradle wrapper and Android SDK 37. Run `./gradlew testDebugUnitTest assembleDebug`. The unit tests exercise missed answers, restart serialization and XP deduplication, review lapses, catalogue integrity and generated pointer rounds.
 

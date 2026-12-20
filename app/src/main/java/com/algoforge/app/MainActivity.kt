@@ -41,7 +41,9 @@ class ForgeModel(app:Application):AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 lessons=withContext(Dispatchers.IO) {
-                    app.assets.open("arrays.json").bufferedReader().use { Json.decodeFromString<List<Lesson>>(it.readText()) }
+                    listOf("arrays.json", "strings.json").flatMap { file ->
+                        app.assets.open(file).bufferedReader().use { Json.decodeFromString<List<Lesson>>(it.readText()) }
+                    }
                 }
                 progress=db.history().load()?.let { Json.decodeFromString<Progress>(it).migrate(lessons) } ?: Progress()
                 for(state in writes) {

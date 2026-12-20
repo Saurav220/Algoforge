@@ -1,0 +1,672 @@
+[
+  {
+    "id": "strings.slice",
+    "title": "Index and slice",
+    "intro": "Python counts from zero. Read a half-open slice by keeping the start and stopping before the end.",
+    "tasks": [
+      {
+        "id": "strings.slice.last",
+        "guide": "Python counts from zero. Read a half-open slice by keeping the start and stopping before the end.",
+        "prompt": "Which character prints?",
+        "code": "s = 'forge'\nprint(s[-2])",
+        "values": [],
+        "choices": [
+          "r",
+          "e",
+          "g"
+        ],
+        "answer": "g",
+        "hint": "Count backwards from −1.",
+        "why": "The last character is e, so the second from the end is g."
+      },
+      {
+        "id": "strings.slice.stop",
+        "guide": "Python counts from zero. Read a half-open slice by keeping the start and stopping before the end.",
+        "prompt": "What does the slice return?",
+        "code": "print('planet'[1:4])",
+        "values": [],
+        "choices": [
+          "pla",
+          "lan",
+          "lane"
+        ],
+        "answer": "lan",
+        "hint": "Write the indices 1, 2, 3.",
+        "why": "Index 4 is excluded."
+      },
+      {
+        "id": "strings.slice.stride",
+        "guide": "Python counts from zero. Read a half-open slice by keeping the start and stopping before the end.",
+        "prompt": "Which letters survive?",
+        "code": "print('abcdef'[::2])",
+        "values": [],
+        "choices": [
+          "ace",
+          "bdf",
+          "abc"
+        ],
+        "answer": "ace",
+        "hint": "Start at zero and jump two.",
+        "why": "The selected indices are 0, 2 and 4."
+      },
+      {
+        "id": "strings.slice.bounds",
+        "guide": "Python counts from zero. Read a half-open slice by keeping the start and stopping before the end.",
+        "prompt": "What happens?",
+        "code": "s = 'go'\nprint(s[2:9])",
+        "values": [],
+        "choices": [
+          "IndexError",
+          "o",
+          "Empty string"
+        ],
+        "answer": "Empty string",
+        "hint": "Compare slicing with direct indexing.",
+        "why": "Slices clip at the boundary. Direct access at index 2 would fail."
+      }
+    ]
+  },
+  {
+    "id": "strings.build",
+    "title": "Build without mutation",
+    "intro": "A Python string cannot change in place. Collect pieces in a list and join once to avoid copying a growing prefix.",
+    "tasks": [
+      {
+        "id": "strings.build.assign",
+        "guide": "A Python string cannot change in place. Collect pieces in a list and join once to avoid copying a growing prefix.",
+        "prompt": "What happens?",
+        "code": "s = 'cat'\ns[0] = 'b'",
+        "values": [],
+        "choices": [
+          "cat prints",
+          "TypeError",
+          "bat"
+        ],
+        "answer": "TypeError",
+        "hint": "Can a str accept item assignment?",
+        "why": "Strings are immutable. Build a new value instead."
+      },
+      {
+        "id": "strings.build.replace",
+        "guide": "A Python string cannot change in place. Collect pieces in a list and join once to avoid copying a growing prefix.",
+        "prompt": "What prints?",
+        "code": "s = 'cat'\ns.replace('c', 'b')\nprint(s)",
+        "values": [],
+        "choices": [
+          "cat",
+          "bat",
+          "None"
+        ],
+        "answer": "cat",
+        "hint": "Where was the return value saved?",
+        "why": "replace returns a new string. The original binding stays unchanged."
+      },
+      {
+        "id": "strings.build.join",
+        "guide": "A Python string cannot change in place. Collect pieces in a list and join once to avoid copying a growing prefix.",
+        "prompt": "What prints?",
+        "code": "parts = ['a', 'b', 'c']\nprint('-'.join(parts))",
+        "values": [],
+        "choices": [
+          "-a-b-c",
+          "abc-",
+          "a-b-c"
+        ],
+        "answer": "a-b-c",
+        "hint": "Count the gaps.",
+        "why": "The separator appears only between adjacent parts."
+      },
+      {
+        "id": "strings.build.cost",
+        "guide": "A Python string cannot change in place. Collect pieces in a list and join once to avoid copying a growing prefix.",
+        "prompt": "For n ASCII letters, how much time does this take?",
+        "code": "out = []\nfor c in s:\n    out.append(c.upper())\nresult = ''.join(out)",
+        "values": [],
+        "choices": [
+          "O(n²)",
+          "O(n)",
+          "O(1)"
+        ],
+        "answer": "O(n)",
+        "hint": "Count the total output length.",
+        "why": "Each letter is processed once and join copies n characters once."
+      }
+    ]
+  },
+  {
+    "id": "strings.clean",
+    "title": "Normalize text",
+    "intro": "Decide what counts as equal. Keep letters and digits and fold case only when the problem allows it.",
+    "tasks": [
+      {
+        "id": "strings.clean.lower",
+        "guide": "Decide what counts as equal. Keep letters and digits and fold case only when the problem allows it.",
+        "prompt": "What prints?",
+        "code": "print('Ab3!'.lower())",
+        "values": [],
+        "choices": [
+          "ab3!",
+          "ab",
+          "ab3"
+        ],
+        "answer": "ab3!",
+        "hint": "Does lower remove punctuation?",
+        "why": "Only letters change case here."
+      },
+      {
+        "id": "strings.clean.keep",
+        "guide": "Decide what counts as equal. Keep letters and digits and fold case only when the problem allows it.",
+        "prompt": "Which value prints?",
+        "code": "print('7'.isalnum())",
+        "values": [],
+        "choices": [
+          "False",
+          "7",
+          "True"
+        ],
+        "answer": "True",
+        "hint": "Digits count too.",
+        "why": "isalnum accepts letters and digits."
+      },
+      {
+        "id": "strings.clean.filter",
+        "guide": "Decide what counts as equal. Keep letters and digits and fold case only when the problem allows it.",
+        "prompt": "What remains?",
+        "code": "s = 'A-b_9'\nprint(''.join(c.lower() for c in s if c.isalnum()))",
+        "values": [],
+        "choices": [
+          "A-b9",
+          "ab9",
+          "ab_9"
+        ],
+        "answer": "ab9",
+        "hint": "Check each symbol separately.",
+        "why": "Hyphen and underscore both fail the filter."
+      },
+      {
+        "id": "strings.clean.rule",
+        "guide": "Decide what counts as equal. Keep letters and digits and fold case only when the problem allows it.",
+        "prompt": "Which test preserves case-sensitive identifiers?",
+        "code": "s = 'A1'\nt = 'a1'",
+        "values": [],
+        "choices": [
+          "s == t",
+          "s.lower() == t.lower()",
+          "s.casefold() == t.casefold()"
+        ],
+        "answer": "s == t",
+        "hint": "Uppercase matters here.",
+        "why": "Folding case would merge two distinct identifiers."
+      }
+    ]
+  },
+  {
+    "id": "strings.counts",
+    "title": "First unique character",
+    "intro": "Count every character before deciding which is unique. Scan the original order again to find the earliest answer.",
+    "tasks": [
+      {
+        "id": "strings.counts.get",
+        "guide": "Count every character before deciding which is unique. Scan the original order again to find the earliest answer.",
+        "prompt": "What is stored for x?",
+        "code": "freq = {}\nfreq['x'] = freq.get('x', 0) + 1",
+        "values": [],
+        "choices": [
+          "0",
+          "KeyError",
+          "1"
+        ],
+        "answer": "1",
+        "hint": "Read the default first.",
+        "why": "A missing key starts at zero, then gains one."
+      },
+      {
+        "id": "strings.counts.count",
+        "guide": "Count every character before deciding which is unique. Scan the original order again to find the earliest answer.",
+        "prompt": "What prints?",
+        "code": "from collections import Counter\nprint(Counter('banana')['a'])",
+        "values": [],
+        "choices": [
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": "3",
+        "hint": "Mark every a.",
+        "why": "Positions 1, 3 and 5 each contribute one."
+      },
+      {
+        "id": "strings.counts.first",
+        "guide": "Count every character before deciding which is unique. Scan the original order again to find the earliest answer.",
+        "prompt": "What is the first unique character?",
+        "code": "s = 'swiss'",
+        "values": [],
+        "choices": [
+          "w",
+          "s",
+          "i"
+        ],
+        "answer": "w",
+        "hint": "Count before choosing.",
+        "why": "s repeats. Both w and i occur once, but w comes first."
+      },
+      {
+        "id": "strings.counts.none",
+        "guide": "Count every character before deciding which is unique. Scan the original order again to find the earliest answer.",
+        "prompt": "Return the first unique index or −1. What is returned?",
+        "code": "s = 'abba'",
+        "values": [],
+        "choices": [
+          "0",
+          "2",
+          "-1"
+        ],
+        "answer": "-1",
+        "hint": "Check both frequencies.",
+        "why": "Both characters occur twice. There is no unique index."
+      }
+    ]
+  },
+  {
+    "id": "strings.mirror",
+    "title": "Palindrome pointers",
+    "intro": "Compare the outer characters, then shrink inward. A single mismatched pair disproves symmetry.",
+    "tasks": [
+      {
+        "id": "strings.mirror.start",
+        "guide": "Compare the outer characters, then shrink inward. A single mismatched pair disproves symmetry.",
+        "prompt": "Initialize the last valid index.",
+        "code": "s = 'level'\nleft = 0\nright = ___",
+        "values": [],
+        "choices": [
+          "1",
+          "len(s) - 1",
+          "len(s)"
+        ],
+        "answer": "len(s) - 1",
+        "hint": "The first index is zero.",
+        "why": "Five letters occupy indices 0 through 4."
+      },
+      {
+        "id": "strings.mirror.pairs",
+        "guide": "Compare the outer characters, then shrink inward. A single mismatched pair disproves symmetry.",
+        "prompt": "How many mirrored pairs need comparison?",
+        "code": "s = 'radar'",
+        "values": [],
+        "choices": [
+          "2",
+          "3",
+          "5"
+        ],
+        "answer": "2",
+        "hint": "Skip the centre.",
+        "why": "Compare r with r and a with a. The centre matches itself."
+      },
+      {
+        "id": "strings.mirror.mismatch",
+        "guide": "Compare the outer characters, then shrink inward. A single mismatched pair disproves symmetry.",
+        "prompt": "Which comparison fails first?",
+        "code": "s = 'abca'",
+        "values": [],
+        "choices": [
+          "a vs a",
+          "a vs c",
+          "b vs c"
+        ],
+        "answer": "b vs c",
+        "hint": "Start at both ends.",
+        "why": "The outer pair agrees, then positions 1 and 2 differ."
+      },
+      {
+        "id": "strings.mirror.space",
+        "guide": "Compare the outer characters, then shrink inward. A single mismatched pair disproves symmetry.",
+        "prompt": "How much extra space is needed?",
+        "code": "while l < r:\n    if s[l] != s[r]:\n        return False\n    l += 1\n    r -= 1\nreturn True",
+        "values": [],
+        "choices": [
+          "O(n²)",
+          "O(1)",
+          "O(n)"
+        ],
+        "answer": "O(1)",
+        "hint": "Look for a copied string.",
+        "why": "Only the two indices move. Reversing by slicing would allocate another string."
+      }
+    ]
+  },
+  {
+    "id": "strings.anagram",
+    "title": "Anagram balance",
+    "intro": "Anagrams use exactly the same characters with the same multiplicities. Add counts for one word and subtract for the other.",
+    "tasks": [
+      {
+        "id": "strings.anagram.pair",
+        "guide": "Anagrams use exactly the same characters with the same multiplicities. Add counts for one word and subtract for the other.",
+        "prompt": "Are these exact anagrams?",
+        "code": "s, t = 'listen', 'silent'",
+        "values": [],
+        "choices": [
+          "Yes",
+          "No",
+          "Only after deleting a letter"
+        ],
+        "answer": "Yes",
+        "hint": "Ignore order and count letters.",
+        "why": "Both have one each of e, i, l, n, s and t."
+      },
+      {
+        "id": "strings.anagram.trap",
+        "guide": "Anagrams use exactly the same characters with the same multiplicities. Add counts for one word and subtract for the other.",
+        "prompt": "What prints?",
+        "code": "s, t = 'aab', 'abb'\nprint(set(s) == set(t))",
+        "values": [],
+        "choices": [
+          "False",
+          "TypeError",
+          "True"
+        ],
+        "answer": "True",
+        "hint": "A set drops repetitions.",
+        "why": "Both sets contain a and b. This test misses unequal counts."
+      },
+      {
+        "id": "strings.anagram.balance",
+        "guide": "Anagrams use exactly the same characters with the same multiplicities. Add counts for one word and subtract for the other.",
+        "prompt": "After adding s and subtracting t, what is the balance of a?",
+        "code": "s, t = 'aabc', 'abcc'",
+        "values": [],
+        "choices": [
+          "0",
+          "1",
+          "-1"
+        ],
+        "answer": "1",
+        "hint": "Subtract one count from two.",
+        "why": "One extra a remains from s."
+      },
+      {
+        "id": "strings.anagram.signature",
+        "guide": "Anagrams use exactly the same characters with the same multiplicities. Add counts for one word and subtract for the other.",
+        "prompt": "Which key groups exact anagrams in a Python dict?",
+        "code": "words = ['eat', 'tea', 'tan']",
+        "values": [],
+        "choices": [
+          "tuple(sorted(word))",
+          "sorted(word)",
+          "len(word)"
+        ],
+        "answer": "tuple(sorted(word))",
+        "hint": "The key must be hashable and preserve counts.",
+        "why": "A sorted tuple keeps duplicates. A list cannot be a dictionary key and length loses letter identity."
+      }
+    ]
+  },
+  {
+    "id": "strings.subseq",
+    "title": "Match in order",
+    "intro": "Track the next required character while scanning the source. A subsequence can skip positions but cannot move backwards.",
+    "tasks": [
+      {
+        "id": "strings.subseq.gaps",
+        "guide": "Track the next required character while scanning the source. A subsequence can skip positions but cannot move backwards.",
+        "prompt": "What describes t inside s?",
+        "code": "s = 'abcde'\nt = 'ace'",
+        "values": [],
+        "choices": [
+          "Substring too",
+          "Neither",
+          "Subsequence only"
+        ],
+        "answer": "Subsequence only",
+        "hint": "Can you skip b and d?",
+        "why": "The selected indices increase but have gaps."
+      },
+      {
+        "id": "strings.subseq.advance",
+        "guide": "Track the next required character while scanning the source. A subsequence can skip positions but cannot move backwards.",
+        "prompt": "At x, which value should j take next?",
+        "code": "s = 'axbyc'\nt = 'abc'\nj = 1",
+        "values": [],
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "1",
+        "hint": "The target still needs b.",
+        "why": "Skip x and keep the next required position unchanged."
+      },
+      {
+        "id": "strings.subseq.repeat",
+        "guide": "Track the next required character while scanning the source. A subsequence can skip positions but cannot move backwards.",
+        "prompt": "Can t be matched?",
+        "code": "s = 'cat'\nt = 'cc'",
+        "values": [],
+        "choices": [
+          "No",
+          "Yes",
+          "Only by skipping a"
+        ],
+        "answer": "No",
+        "hint": "Each position is used once.",
+        "why": "A second c requires another source position."
+      },
+      {
+        "id": "strings.subseq.empty",
+        "guide": "Track the next required character while scanning the source. A subsequence can skip positions but cannot move backwards.",
+        "prompt": "How many source characters must you take to match t?",
+        "code": "s = 'abc'\nt = ''",
+        "values": [],
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "answer": "0",
+        "hint": "Nothing is required.",
+        "why": "The empty string is a subsequence of every string."
+      }
+    ]
+  },
+  {
+    "id": "strings.unique",
+    "title": "Longest distinct window",
+    "intro": "Keep a window with no repeated letters. Jump past a duplicate only if its previous occurrence is still inside.",
+    "tasks": [
+      {
+        "id": "strings.unique.length",
+        "guide": "Keep a window with no repeated letters. Jump past a duplicate only if its previous occurrence is still inside.",
+        "prompt": "Longest substring without repetition has what length?",
+        "code": "s = 'abcabcbb'",
+        "values": [],
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "Try extending abc.",
+        "why": "Every four-letter window repeats a character. abc reaches three."
+      },
+      {
+        "id": "strings.unique.jump",
+        "guide": "Keep a window with no repeated letters. Jump past a duplicate only if its previous occurrence is still inside.",
+        "prompt": "At the final a, what should left become?",
+        "code": "s = 'abba'\nleft = 2\nlast = {'a': 0, 'b': 2}",
+        "values": [],
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Never move left backwards.",
+        "why": "The earlier a is already outside the window."
+      },
+      {
+        "id": "strings.unique.width",
+        "guide": "Keep a window with no repeated letters. Jump past a duplicate only if its previous occurrence is still inside.",
+        "prompt": "What is the inclusive width?",
+        "code": "left, right = 2, 5",
+        "values": [],
+        "choices": [
+          "3",
+          "5",
+          "4"
+        ],
+        "answer": "4",
+        "hint": "Count both endpoints.",
+        "why": "Width is right − left + 1."
+      },
+      {
+        "id": "strings.unique.bound",
+        "guide": "Keep a window with no repeated letters. Jump past a duplicate only if its previous occurrence is still inside.",
+        "prompt": "Expected running time using a dictionary?",
+        "code": "for r, c in enumerate(s):\n    left = max(left, last.get(c, -1) + 1)\n    last[c] = r",
+        "values": [],
+        "choices": [
+          "O(log n)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": "O(n)",
+        "hint": "Count dictionary operations per letter.",
+        "why": "Each character triggers a constant number of expected constant-time operations."
+      }
+    ]
+  },
+  {
+    "id": "strings.matches",
+    "title": "Find anagram windows",
+    "intro": "Slide a fixed-width window. Remove the outgoing character and add the incoming one. Count overlapping matches too.",
+    "tasks": [
+      {
+        "id": "strings.matches.width",
+        "guide": "Slide a fixed-width window. Remove the outgoing character and add the incoming one. Count overlapping matches too.",
+        "prompt": "What width should the window have?",
+        "code": "s = 'cbaebabacd'\nt = 'abc'",
+        "values": [],
+        "choices": [
+          "3",
+          "10",
+          "2"
+        ],
+        "answer": "3",
+        "hint": "Anagrams have equal lengths.",
+        "why": "Every match must contain all three characters."
+      },
+      {
+        "id": "strings.matches.hits",
+        "guide": "Slide a fixed-width window. Remove the outgoing character and add the incoming one. Count overlapping matches too.",
+        "prompt": "How many windows are anagrams of t?",
+        "code": "s = 'abab'\nt = 'ab'",
+        "values": [],
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Include overlaps.",
+        "why": "ab, ba and ab start at indices 0, 1 and 2."
+      },
+      {
+        "id": "strings.matches.evict",
+        "guide": "Slide a fixed-width window. Remove the outgoing character and add the incoming one. Count overlapping matches too.",
+        "prompt": "When d enters, which character leaves?",
+        "code": "s = 'abcde'\nr = 3\nk = 3",
+        "values": [],
+        "choices": [
+          "c",
+          "a",
+          "b"
+        ],
+        "answer": "a",
+        "hint": "The outgoing index is r − k.",
+        "why": "The old window abc becomes bcd."
+      },
+      {
+        "id": "strings.matches.zero",
+        "guide": "Slide a fixed-width window. Remove the outgoing character and add the incoming one. Count overlapping matches too.",
+        "prompt": "What prints for ordinary dictionaries?",
+        "code": "freq = {'a': 1, 'b': 0}\ngoal = {'a': 1}\nprint(freq == goal)",
+        "values": [],
+        "choices": [
+          "False",
+          "True",
+          "KeyError"
+        ],
+        "answer": "False",
+        "hint": "Compare the stored keys.",
+        "why": "Ordinary dictionaries retain zero entries. Delete exhausted keys before comparing."
+      }
+    ]
+  },
+  {
+    "id": "strings.runs",
+    "title": "Run-length encoding",
+    "intro": "Group consecutive equal characters. Flush the previous run on a change and emit the final run after the loop.",
+    "tasks": [
+      {
+        "id": "strings.runs.group",
+        "guide": "Group consecutive equal characters. Flush the previous run on a change and emit the final run after the loop.",
+        "prompt": "Encode every run as letter then length.",
+        "code": "s = 'aaabbc'",
+        "values": [],
+        "choices": [
+          "a3b2c",
+          "abc321",
+          "a3b2c1"
+        ],
+        "answer": "a3b2c1",
+        "hint": "Include singletons.",
+        "why": "There are three a characters, two b characters and one c."
+      },
+      {
+        "id": "strings.runs.split",
+        "guide": "Group consecutive equal characters. Flush the previous run on a change and emit the final run after the loop.",
+        "prompt": "How many runs are there?",
+        "code": "s = 'aabaa'",
+        "values": [],
+        "choices": [
+          "4",
+          "3",
+          "2"
+        ],
+        "answer": "3",
+        "hint": "A break starts a new group.",
+        "why": "The two blocks of a are separate runs."
+      },
+      {
+        "id": "strings.runs.flush",
+        "guide": "Group consecutive equal characters. Flush the previous run on a change and emit the final run after the loop.",
+        "prompt": "The loop ended. What still needs appending?",
+        "code": "s = 'aaabb'\nout = ['a3']",
+        "values": [],
+        "choices": [
+          "b2",
+          "a3",
+          "b1"
+        ],
+        "answer": "b2",
+        "hint": "No next letter triggers the final change.",
+        "why": "Emit the pending run once after the loop."
+      },
+      {
+        "id": "strings.runs.growth",
+        "guide": "Group consecutive equal characters. Flush the previous run on a change and emit the final run after the loop.",
+        "prompt": "How long is the encoded text including every count?",
+        "code": "s = 'abcd'",
+        "values": [],
+        "choices": [
+          "4",
+          "2",
+          "8"
+        ],
+        "answer": "8",
+        "hint": "Each singleton needs a count.",
+        "why": "a1b1c1d1 is longer than the input. Encoding does not always compress."
+      }
+    ]
+  }
+]

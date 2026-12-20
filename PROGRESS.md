@@ -1,5 +1,12 @@
 # AlgoForge progress
 
+## 1.1.0 • Strings
+- Added a separate Strings path with ten lessons and 40 recall questions. Topics include slicing, building immutable strings, normalization, counting, palindrome checks, anagrams, subsequences, distinct windows, anagram windows and run-length encoding.
+- Added ten editable labs, ten searchable mental models and Echo Bard. Home prefers the active track. The Arrays exam and delayed transfer prompts are unchanged.
+- Verified 72 JVM tests with zero failures or skips. Tests cover randomized traces against brute force, edge cases, card unlocking, topic continuity, boss retries and rematches, restore and merge.
+- On Android 15, upgrading the v1.0.0 emulator preserved 1,545 XP, four due cards and two mastery stars. Checked Strings navigation, the abba trace, a wrong answer and retry, resuming stage three after reinstall, both typed stages and the first victory at 1,795 XP. Verified APK v2 signature for dist/AlgoForge-1.1.0-debug.apk (version code 12). The Strings emulator smoke test passed. WSA upgraded from 1.0.0 in place and launched 1.1.0 successfully.
+- Limits include printable ASCII lab inputs, guided Python examples without arbitrary execution, and no physical-device or exhaustive UI testing.
+
 ## 1.0.1 • Midnight Forge UI Redesign (Stitch-guided)
 - **Full Material 3 color system & offline variable fonts** (`Design.kt`): Populated complete `dark` (Midnight Forge `#0B0F17`), `oled` (`#000000`), and `light` (`Paper` `#F5F4EF`) color schemes to eliminate default M3 purple across chips, buttons, outlines, and tracks. Wired `FontVariation.Settings(FontVariation.weight(...))` for bundled variable `Plus Jakarta Sans` and `JetBrains Mono` (API 26+, safe fallback on API 24–25) plus full `forgeTypography`.
 - **Upgraded shared components** (`Design.kt`): Bordered `Panel` cards with subtle semantic accent rims, theme-adaptive recessed `Code(..., header = "PYTHON")` terminal blocks (readable in both dark and Paper light modes), recessed `Cells` array wells, `StatusPill`, `ChoiceButton` with `A`/`B`/`C`/`D` keycaps, `ForgeChip`, `MetricRow`, `SecondaryAction`, and dotless `ForgeProgressBar` (replacing M3 `LinearProgressIndicator` stop-indicator artifacts in lessons, exams, and `Labs.kt`/`MapLab.kt`/`PointerLab.kt`/`RangeLab.kt`/`SearchLab.kt`).

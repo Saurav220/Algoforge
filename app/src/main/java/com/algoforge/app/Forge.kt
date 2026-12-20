@@ -53,9 +53,7 @@ import androidx.compose.ui.unit.*
         val save = model::update
         val opponent = Opponent.entries.find { it.page == page }
         val lesson = lessons.find { it.id == p.current } ?: lessons.first()
-        val next = lessons.firstOrNull { (p.positions[it.id] ?: 0) > 0 && it.id == p.current }
-            ?: lessons.firstOrNull { (p.positions[it.id] ?: 0) > 0 }
-            ?: lessons.firstOrNull { it.id !in p.completed } ?: lesson
+        val next = p.recommend(lessons)
         fun start(l: Lesson, lab: Boolean = false) { save(p.copy(current = l.id)); openLab = lab; page = "lesson" }
         BackHandler(enabled = page != "" || tab != 0) { if (page != "") page = "" else tab = 0 }
         Scaffold(
@@ -124,7 +122,7 @@ import androidx.compose.ui.unit.*
                                         contentAlignment = Alignment.Center
                                     ) { Bot(56) }
                                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Label("ARRAYS   /   " + lesson.title.uppercase(), colors.tertiary)
+                                        Label(topic(lesson) + "   /   " + lesson.title.uppercase(), colors.tertiary)
                                         Heading("Lesson complete", 24)
                                     }
                                 }
@@ -145,7 +143,11 @@ import androidx.compose.ui.unit.*
                         tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it })
                         tab == 1 -> {
                             Label("LEARNING PATH   /   PYTHON")
-                            Row(
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ForgeChip(chapter != 7, { if (chapter == 7) chapter = 0 }, "Arrays")
+                                ForgeChip(chapter == 7, { chapter = 7 }, "Strings")
+                            }
+                            if (chapter != 7) Row(
                                 Modifier.fillMaxWidth().horizontalScroll(chipScroll),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -153,7 +155,16 @@ import androidx.compose.ui.unit.*
                                     ForgeChip(chapter == index, { chapter = index }, title)
                                 }
                             }
-                            if (chapter == 6) {
+                            if (chapter == 7) {
+                                Heading("Strings", 24)
+                                Body("Read Python slices, compare words and slide a window over text.")
+                                Label("${p.completed.count { it in stringModes }} / ${stringModes.size} LESSONS COMPLETE")
+                                LabGridPanel("STRING LABS", listOf("Slice", "Build", "Clean", "Counts", "Palindrome",
+                                    "Anagram", "Subsequence", "Distinct", "Matches", "Encode")) { n ->
+                                    start(lessons.first { it.id == stringModes[n] }, true)
+                                }
+                                BossEntry(p, Opponent.BARD) { page = "bard" }
+                            } else if (chapter == 6) {
                                 Heading("Dutch flag, intervals, diff & matrices", 24)
                                 Body("Partition in one pass, merge timelines, apply range deltas and walk 2D grids.")
                                 LabGridPanel(
@@ -211,7 +222,7 @@ import androidx.compose.ui.unit.*
                             }
                             lessons.forEachIndexed { i, l ->
                                 val section = when (l.id) {
-                                    in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
+                                    in stringModes -> 7; in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
                                     in rangeModes -> 3; in pointerModes -> 2; in modes -> 1; else -> 0
                                 }
                                 if (section != chapter) return@forEachIndexed
@@ -242,7 +253,7 @@ import androidx.compose.ui.unit.*
                                             border = BorderStroke(1.dp, colors.outlineVariant)
                                         ) {
                                             Text(
-                                                (i + 1).toString().padStart(2, '0'),
+                                                lessonNumber(l, lessons).toString().padStart(2, '0'),
                                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                                 fontFamily = mono,
                                                 fontWeight = FontWeight.Bold,
@@ -398,7 +409,7 @@ import androidx.compose.ui.unit.*
     }
     Heading("Hi, ${p.name}", 28)
     Panel(accent = colors.primary) {
-        Label("ARRAYS   /   LESSON ${(lessons.indexOf(next) + 1).toString().padStart(2, '0')}", colors.primary)
+        Label("${topic(next)}   /   LESSON ${lessonNumber(next, lessons).toString().padStart(2, '0')}", colors.primary)
         Heading(next.title, 22)
         if (next.tasks.first().values.isEmpty()) Code(next.tasks.first().code, header = "PYTHON")
         else Cells(
@@ -424,7 +435,7 @@ import androidx.compose.ui.unit.*
     }
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Heading("Arrays", 19)
+            Heading("Arrays & Strings", 18)
             Spacer(Modifier.weight(1f))
             Text(
                 "See lessons  →",
@@ -479,9 +490,9 @@ import androidx.compose.ui.unit.*
     }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         IconButton(onClick = exit) { Icon(Icons.Default.Close, "Close lesson", tint = colors.onSurface) }
-        Label("ARRAYS   /   ${p.step + 1} OF ${l.tasks.size}")
+        Label("${topic(l)}   /   ${p.step + 1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if (l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
+        if (l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
             TextButton(onClick = toggleLab) {
                 Text(if (lab) "Close lab" else "Open lab", color = colors.primary, fontWeight = FontWeight.SemiBold)
             }

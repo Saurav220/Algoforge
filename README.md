@@ -1,6 +1,12 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.0 delivers the complete 70-lesson Arrays curriculum (283 questions across seven chapters), 70 interactive labs, six mini-bosses, 14 searchable Mental Models, an unlabelled Mixed Mastery Exam, a 7-day Delayed Transfer check and independent 5-star mastery tracking.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.1 covers Arrays and Strings with 80 lessons, 323 recall questions, 80 interactive labs, seven mini-bosses and 24 searchable mental models. The Arrays track includes a mixed exam and a transfer check seven days later.
+
+## Try Strings
+
+Open **Learn → Strings → Distinct**. In the example `abba`, predict where the left edge will land after the final `a`. Tap Step to check each move. Replace the source with `dvdf`, then use Show Python to compare your reasoning with the code. Lab inputs accept up to eight printable ASCII characters. Lesson questions use their own examples.
+
+Finish a lesson to unlock four spaced reviews and earn 45 XP. Search **Library → Mental models** for Strings to see assumptions, counterexamples and Python templates. Challenge **Echo Bard** in Arena for a one-time 250 XP reward.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.

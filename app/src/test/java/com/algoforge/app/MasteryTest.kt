@@ -9,10 +9,10 @@ class MasteryTest {
     private val lessons=Json.decodeFromString<List<Lesson>>(File("src/main/assets/arrays.json").readText())
     private val dayMs=24L*60L*60L*1000L
 
-    @Test fun mentalModelsCoverAllSevenChaptersAndHaveValidChecks() {
+    @Test fun mentalModelsCoverBothTracksAndHaveValidChecks() {
         assertTrue(mentalModels.size>=14)
         assertEquals(mentalModels.size,mentalModels.distinctBy { it.id }.size)
-        val expectedChapters=setOf("Basics","Traversal","Pointers","Ranges","Maps","Search","Patterns")
+        val expectedChapters=setOf("Basics","Traversal","Pointers","Ranges","Maps","Search","Patterns","Strings")
         assertEquals(expectedChapters,mentalModels.map { it.chapter }.toSet())
         mentalModels.forEach { m ->
             assertTrue(m.title.isNotBlank() && m.cue.isNotBlank() && m.assumption.isNotBlank())

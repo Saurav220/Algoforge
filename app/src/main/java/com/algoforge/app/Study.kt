@@ -21,10 +21,11 @@ data class Progress(
     val arbiter: Boss = Boss(),
     val breaker: Boss = Boss(),
     val sovereign: Boss = Boss(),
-    val mastery: Mastery = Mastery()
+    val mastery: Mastery = Mastery(),
+    val bard: Boss = Boss()
 ) {
     val step get() = positions[current] ?: 0
-    val xp get() = completed.size * 45 + 250 * listOf(boss,sentinel,warden,arbiter,breaker,sovereign).count { it.cleared }
+    val xp get() = completed.size * 45 + 250 * listOf(boss,sentinel,warden,arbiter,breaker,sovereign,bard).count { it.cleared }
 
     fun answer(id:String, correct:Boolean, count:Int):Progress {
         val index = positions[id] ?: 0

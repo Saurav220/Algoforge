@@ -33,6 +33,7 @@ fun restore(raw:String, lessons:List<Lesson>):Progress {
     val archive=Json.decodeFromString<Archive>(raw)
     val p=archive.progress
     require(p.sovereign.run in 0..100000000 && p.sovereign.stage in 0..5 && p.sovereign.misses in 0..100000000)
+    require(p.bard.run in 0..100000000 && p.bard.stage in 0..5 && p.bard.misses in 0..100000000)
     require(p.mastery.explained.all { it in mentalModelIds })
     require(p.mastery.simulations in 0..100000000 && p.mastery.examBest in 0..10 && p.mastery.examRuns in 0..100000000)
     require(p.mastery.examTotal in 0..100000000 && p.mastery.examHits in 0..p.mastery.examTotal)
@@ -93,6 +94,7 @@ fun Progress.merge(other:Progress):Progress {
     )
     return copy(mastery=mergedMastery,
         sovereign=maxOf(sovereign,other.sovereign,compareBy(Boss::run,Boss::stage,Boss::misses)),
+        bard=maxOf(bard,other.bard,compareBy(Boss::run,Boss::stage,Boss::misses)),
         breaker=maxOf(breaker,other.breaker,compareBy(Boss::run,Boss::stage,Boss::misses)),
         arbiter=maxOf(arbiter,other.arbiter,compareBy(Boss::run,Boss::stage,Boss::misses)),
         warden=maxOf(warden,other.warden,compareBy(Boss::run,Boss::stage,Boss::misses)),
