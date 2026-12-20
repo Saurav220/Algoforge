@@ -254,11 +254,9 @@ import kotlinx.coroutines.delay
     val quad=n*n
     val maxWork=maxOf(1,quad)
     Body("O(n log n) sort   •   $nlogn ops")
-    LinearProgressIndicator(progress={nlogn.toFloat()/maxWork},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.secondary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(nlogn.toFloat()/maxWork,color=colors.secondary,height=6.dp)
     Body("O(n²) pairs   •   $quad ops")
-    LinearProgressIndicator(progress={quad.toFloat()/maxWork},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.primary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(quad.toFloat()/maxWork,color=colors.primary,height=6.dp)
     Code("b = sorted(a)   # returns new list\na.sort()        # in-place, returns None")
 }
 
@@ -307,11 +305,9 @@ import kotlinx.coroutines.delay
     SearchPlayback(step,frames.size) { step=it }
     Label("TOTAL CHECKS   /   THIS INPUT")
     Body("Linear scan   $linear")
-    LinearProgressIndicator(progress={linear.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.primary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(linear.toFloat()/maxChecks,color=colors.primary,height=6.dp)
     Body("Binary search   $binary")
-    LinearProgressIndicator(progress={binary.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.secondary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(binary.toFloat()/maxChecks,color=colors.secondary,height=6.dp)
     Code("lo, hi = 0, len(a) - 1\nwhile lo <= hi:\n    mid = lo + (hi - lo) // 2\n    if a[mid] == target: return mid\n    if a[mid] < target: lo = mid + 1\n    else: hi = mid - 1")
 }
 

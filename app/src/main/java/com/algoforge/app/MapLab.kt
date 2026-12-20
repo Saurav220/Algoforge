@@ -177,11 +177,9 @@ import kotlinx.coroutines.delay
     MapPlayback(step,frames.size) { step=it }
     Label("TOTAL CHECKS TO FIRST MATCH")
     Body("Linear scan   $linear")
-    LinearProgressIndicator(progress={linear.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.primary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(linear.toFloat()/maxChecks,color=colors.primary,height=6.dp)
     Body("Hash set   $hashed")
-    LinearProgressIndicator(progress={hashed.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.secondary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(hashed.toFloat()/maxChecks,color=colors.secondary,height=6.dp)
     Code("seen = set()\nfor x in a:\n    if x in seen:\n        return x\n    seen.add(x)")
 }
 
@@ -223,11 +221,9 @@ import kotlinx.coroutines.delay
     MapPlayback(safeStep,frames.size) { step=it }
     Label("TOTAL CHECKS   /   THIS INPUT")
     Body("Brute force   $bruteChecks")
-    LinearProgressIndicator(progress={bruteChecks.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.primary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(bruteChecks.toFloat()/maxChecks,color=colors.primary,height=6.dp)
     Body("Hash map   $hashChecks")
-    LinearProgressIndicator(progress={hashChecks.toFloat()/maxChecks},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.secondary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(hashChecks.toFloat()/maxChecks,color=colors.secondary,height=6.dp)
     Code(if(brute) "for i in range(len(a)):\n    for j in range(i + 1, len(a)):\n        if a[i] + a[j] == target:\n            return i, j"
          else "seen = {}\nfor i, x in enumerate(a):\n    need = target - x\n    if need in seen:\n        return seen[need], i\n    seen[x] = i")
 }
@@ -299,11 +295,9 @@ import kotlinx.coroutines.delay
     Label("COMPARE ON THIS INPUT")
     val maxHits=maxOf(1,naiveHits,exactHits)
     Body("Naive window   •   $naiveHits ${if(naiveHits==1)"match" else "matches"}")
-    LinearProgressIndicator(progress={naiveHits.toFloat()/maxHits},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.primary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(naiveHits.toFloat()/maxHits,color=colors.primary,height=6.dp)
     Body("Prefix sum + map   •   $exactHits ${if(exactHits==1)"match" else "matches"}")
-    LinearProgressIndicator(progress={exactHits.toFloat()/maxHits},modifier=Modifier.fillMaxWidth().height(6.dp),
-        color=colors.tertiary,trackColor=colors.surfaceVariant)
+    ForgeProgressBar(exactHits.toFloat()/maxHits,color=colors.tertiary,height=6.dp)
     Code("# Fails with negative values:\nwhile total > target and l <= r:\n    total -= a[l]; l += 1")
 }
 

@@ -152,8 +152,8 @@ private val pointerCode=mapOf(
         for((key,title) in listOf("brute" to "Brute force","pairs" to "Two pointers")) {
             val checks=remember(raw,arg,key){pointerTrace("arrays.$key",values,arg).last().checks}
             Body("$title   $checks")
-            LinearProgressIndicator(progress={checks.toFloat()/maxOf(1,values.size*(values.size-1)/2)},
-                modifier=Modifier.fillMaxWidth().height(6.dp),color=if(key=="brute")colors.primary else colors.secondary,trackColor=colors.surfaceVariant)
+            ForgeProgressBar(checks.toFloat()/maxOf(1,values.size*(values.size-1)/2),
+                color=if(key=="brute")colors.primary else colors.secondary,height=6.dp)
         }
         Body("Worst case on sorted input • O(n²) vs O(n). Both stop on a match.")
     }

@@ -123,7 +123,7 @@ import kotlinx.coroutines.delay
     val shifts=n*(n-1)/2
     listOf("Read a[0]" to 1,"Insert at front" to n,"Remove all from front" to shifts).forEach { (op,count) ->
         Body("$op   ·   $count")
-        LinearProgressIndicator(progress={count.toFloat()/maxOf(shifts,n)},modifier=Modifier.fillMaxWidth().height(8.dp),color=colors.secondary,trackColor=colors.surfaceVariant)
+        ForgeProgressBar(count.toFloat()/maxOf(shifts,n),color=colors.secondary,height=8.dp)
     }
     Body("Compare one indexed read with reference shifts. Bars scale to the largest count. Resizing is excluded.")
 }

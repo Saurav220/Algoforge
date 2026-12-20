@@ -206,8 +206,7 @@ import kotlin.math.roundToInt
     val max=costs.maxOf{it.second}
     costs.forEach { (title,value) ->
         Body("$title   •   $value")
-        LinearProgressIndicator(progress={value.toFloat()/max},modifier=Modifier.fillMaxWidth().height(8.dp),
-            color=colors.secondary,trackColor=colors.surfaceVariant)
+        ForgeProgressBar(value.toFloat()/max,color=colors.secondary,height=8.dp)
     }
     Body("Intervals grow quadratically. Reading every slice from scratch takes cubic work. Every extra position doubles the masks.")
     Code("ranges = n*(n+1)//2\nreads = n*(n+1)*(n+2)//6\nmasks = 1 << n")

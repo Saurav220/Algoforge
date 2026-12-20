@@ -72,14 +72,14 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
             checkNotNull(ctx.contentResolver.openInputStream(uri)).use { readArchive(it,lessons) }
         },"")
     }
-    OutlinedButton(onClick={open=!open},modifier=Modifier.fillMaxWidth()) {
-        Text(if(open)"Close backups" else "Backup and restore")
+    OutlinedButton(onClick={open=!open},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,colors.outlineVariant)) {
+        Text(if(open)"Close backups" else "Backup and restore",color=colors.onSurface)
     }
     if(open) Panel {
         Label("PORTABLE JSON")
         Body("Includes your name, theme, progress, mistakes and review history. Keep the file private.")
-        OutlinedButton(onClick={create.launch("AlgoForge-"+today()+".json")},enabled=!busy){Text("Export progress")}
-        OutlinedButton(onClick={pick.launch(arrayOf("application/json","text/plain","application/octet-stream"))},enabled=!busy){Text("Import backup")}
+        OutlinedButton(onClick={create.launch("AlgoForge-"+today()+".json")},enabled=!busy,shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,colors.outlineVariant)){Text("Export progress",color=colors.onSurface)}
+        OutlinedButton(onClick={pick.launch(arrayOf("application/json","text/plain","application/octet-stream"))},enabled=!busy,shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,colors.outlineVariant)){Text("Import backup",color=colors.onSurface)}
         if(rollback.baseFile.exists()) {
             TextButton(onClick={process({rollback.openRead().use { readArchive(it,lessons) }},"")},enabled=!busy){Text("Recover previous profile")}
         }
@@ -101,7 +101,7 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
                 Body("Current profile • ${p.xp} XP")
                 Body("Merge keeps your settings, combines lessons and uses the latest card ratings. Replace loads the selected profile. Both save one recovery copy on this device.")
                 Action("Merge • ${p.merge(other).xp} XP"){applyImport(true)}
-                OutlinedButton(onClick={applyImport(false)},modifier=Modifier.fillMaxWidth()){Text("Replace profile")}
+                OutlinedButton(onClick={applyImport(false)},modifier=Modifier.fillMaxWidth().heightIn(min=46.dp),shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,colors.outlineVariant)){Text("Replace profile",color=colors.onSurface)}
             }
         },confirmButton={TextButton(onClick={incoming=null}){Text("Cancel")}})
     }

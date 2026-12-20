@@ -1,5 +1,21 @@
 # AlgoForge progress
 
+## 1.0.1 • Midnight Forge UI Redesign (Stitch-guided)
+- **Full Material 3 color system & offline variable fonts** (`Design.kt`): Populated complete `dark` (Midnight Forge `#0B0F17`), `oled` (`#000000`), and `light` (`Paper` `#F5F4EF`) color schemes to eliminate default M3 purple across chips, buttons, outlines, and tracks. Wired `FontVariation.Settings(FontVariation.weight(...))` for bundled variable `Plus Jakarta Sans` and `JetBrains Mono` (API 26+, safe fallback on API 24–25) plus full `forgeTypography`.
+- **Upgraded shared components** (`Design.kt`): Bordered `Panel` cards with subtle semantic accent rims, theme-adaptive recessed `Code(..., header = "PYTHON")` terminal blocks (readable in both dark and Paper light modes), recessed `Cells` array wells, `StatusPill`, `ChoiceButton` with `A`/`B`/`C`/`D` keycaps, `ForgeChip`, `MetricRow`, `SecondaryAction`, and dotless `ForgeProgressBar` (replacing M3 `LinearProgressIndicator` stop-indicator artifacts in lessons, exams, and `Labs.kt`/`MapLab.kt`/`PointerLab.kt`/`RangeLab.kt`/`SearchLab.kt`).
+- **Screen-level layout polish** (`Forge.kt`, `Guardian.kt`, `ExamScreen.kt`, `Practice.kt`, `Backups.kt`):
+  - **Home**: Compact Byte badge + bordered `XP` pill, hero lesson card with amber accent rim, balanced `RECALL`/`ARENA` cards, and unified `Arrays` progress panel integrating `Mastery / 5 stars` above the fold.
+  - **Learn**: Cyan-tinted chapter chips, compact 2-column recessed lab grid tiles (`LabGridPanel`), and numbered lesson cards with `COMPLETED ✓` / `RESUME` / challenge count pills.
+  - **Arena & Mastery Hub**: Calm secondary actions for already-cleared bosses (single dominant amber CTA per view), recessed 2-column stat strip on Mastery Exam, semantic borders on the Evidence Checklist, and `NO HINTS` pill + keycap choices on active exams.
+  - **Library & Profile**: Color-coded FSRS rating buttons, structured `MetricRow` Independent Evidence panel, 2-column boss Trophy Grid, and 2×2 theme selector cards with live color swatches.
+- No changes were made to `Study.kt`, `Mastery.kt`, `Portability.kt`, `ReviewScheduler.kt`, `arrays.json`, IDs, or persistence schemas.
+- Signed debug APK in `dist/AlgoForge-1.0.1-debug.apk` (`versionCode = 11`, `versionName = "1.0.1"`). Install over v1.0.0 with the same key. Export progress before uninstalling.
+
+## Verified on 1.0.1
+- After fixing a missing `FontWeight` import in `Guardian.kt` and uppercase `Rating` enum entries in `Practice.kt`, `.\gradlew.bat testDebugUnitTest compileDebugKotlin assembleDebug` passed with **67 JVM tests (0 failures, 0 errors)** and **0 Kotlin compiler warnings** (including after the final `labelLarge`, Home spacing polish, and `1.0.1` version bump).
+- Installed `app\build\outputs\apk\debug\app-debug.apk` over existing data on `emulator-5554` (retained 1545 XP, 4 due cards, 1 of 70 lessons complete, 6 boss victories, and 2/5 mastery stars) and installed/launched cleanly in Windows Subsystem for Android (`127.0.0.1:58526`, cold launch `Status: ok`, PID verified).
+- Saved and visually inspected screenshots (`home-v101.png`, `learn-v101.png`, `lab-v101.png`, `arena-v101.png`, `mastery-v101.png`, `exam-v101.png`, `profile-v101.png`, `trophies-v101.png`, `paper-v101.png`) plus Library `Mental models` and `Paper` theme Profile/Lesson views. APK v2 signature verified (`apksigner verify --verbose`, 1 signer). Physical devices, other API levels, screen readers, and exhaustive checks of every lesson remain untested.
+
 ## 1.0.0 • Arrays Mixed Mastery Exam, Mental Models and Delayed Mastery
 - **Unlabelled Mixed Mastery Exam** (Arena → Mastery Exam): 10 unlabelled questions across all seven Arrays chapters (8 MC + 2 typed) with chapter tags, pattern labels and Byte hints hidden until completion. Scoring ≥ 8/10 (80%) earns the Mixed Exam star and starts the 7-day Delayed Transfer clock.
 - **7-Day Delayed Transfer Check**: 5 unfamiliar unassisted variation problems (3 MC + 2 typed, ≥ 4/5 to pass), locked behind an exact countdown until 7 full days after the first ≥ 80% Mixed Exam pass.
