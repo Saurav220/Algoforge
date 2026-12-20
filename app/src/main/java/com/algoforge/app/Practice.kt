@@ -114,12 +114,17 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     }
 }
 
-@Composable fun Arena(p: Progress, save: (Progress) -> Unit, battle: (Opponent) -> Unit, onStartExam: () -> Unit = {}, onStartDelayed: () -> Unit = {}) {
+@Composable fun Arena(p: Progress, save: (Progress) -> Unit, battle: (Opponent) -> Unit, onStartExam: () -> Unit = {}, onStartDelayed: () -> Unit = {}, strings: () -> Unit) {
     var section by rememberSaveable { mutableIntStateOf(0) }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        ForgeChip(section == 0, { section = 0 }, "Mini-boss")
-        ForgeChip(section == 1, { section = 1 }, "Mastery Exam")
-        ForgeChip(section == 2, { section = 2 }, "Pointer Pilot")
+    Column(Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ForgeChip(section == 0, { section = 0 }, "Mini-boss", Modifier.weight(1f))
+            ForgeChip(section == 2, { section = 2 }, "Pointer Pilot", Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ForgeChip(section == 1, { section = 1 }, "Arrays Mastery", Modifier.weight(1f))
+            ForgeChip(false, strings, "Strings Mastery", Modifier.weight(1f))
+        }
     }
     if (section == 1) {
         MasteryHub(p, onStartExam, onStartDelayed)
@@ -185,7 +190,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     Label("Rounds solved • ${p.best}", colors.onSurfaceVariant)
 }
 
-@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit) {
+@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit, strings:()->Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(
             Modifier
@@ -213,7 +218,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     }
     Panel(accent = colors.primary) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Label("MASTERY   /   ${m.stars} OF 5 STARS", colors.primary)
+            Label("ARRAYS   /   ${m.stars} OF 5 STARS", colors.primary)
             StatusPill("${m.stars}/5", if (m.stars == 5) colors.tertiary else colors.primary)
         }
         Heading("Independent Evidence", 19)
@@ -226,12 +231,13 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
             HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
             MetricRow("Clean simulations", "${m.simulations} / 3", valueColor = if (m.starSimulate) colors.tertiary else colors.onSurface)
             HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
-            MetricRow("Mental models verified", "${m.explained.size} / ${mentalModels.size}", valueColor = if (m.starExplain) colors.tertiary else colors.onSurface)
+            MetricRow("All verified models", "${p.verifiedModels.size} / ${mentalModels.size}", valueColor = if (m.starExplain) colors.tertiary else colors.onSurface)
             HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
             MetricRow("Delayed transfer", delayedText, valueColor = if (m.starDelayed) colors.tertiary else colors.secondary)
         }
         Body("Stars are tracked separately and never inferred from lesson XP.")
     }
+    StringsSummary(p,strings)
     val clearedBosses = Opponent.entries.filter { p.encounter(it).cleared }
     if (clearedBosses.isNotEmpty()) {
         Label("TROPHIES   /   ${clearedBosses.size} OF ${Opponent.entries.size}", colors.tertiary)

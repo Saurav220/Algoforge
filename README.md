@@ -1,6 +1,24 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.2 covers Arrays and Strings with 90 lessons, 363 recall questions, eight mini-bosses and 34 searchable mental models. The Arrays track includes a mixed exam and a transfer check seven days later.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.3 covers Arrays and Strings with 90 lessons, 363 recall questions, eight mini-bosses and 34 searchable mental models. Arrays and Strings have separate mastery exams, results and seven-day checks.
+
+## Try Strings Mastery
+
+Open **Arena → Strings Mastery** or **Learn → Strings → Mastery**. No prerequisite blocks the exam. Submitted answers survive a restart. Review each completed round from the same screen, see missed questions first and open the matching lab to practise.
+
+| Star | What earns it |
+| --- | --- |
+| Explain | Verify five different Strings mental models. |
+| Recognize | Finish three perfect five-question rounds. Each has three method choices and two state predictions. |
+| Exam | Score at least 8/10 on an unlabelled mix of five Foundations and five Advanced questions. |
+| Code | Complete two distinct Python expression blanks correctly in finished mixed exams. |
+| Retain | After seven full days, score at least 4/5 on a fresh check. |
+
+Each mixed exam has eight choices and two short Python expressions. Only the requested blanks are checked. They accept listed alternatives and optional spaces around symbols. AlgoForge does not run arbitrary Python. New rounds rotate the skills. Two mixed exams or four pattern rounds visit all 20 lessons.
+
+The first passing exam starts the clock. Retakes keep that date. Check the opening time in Strings Mastery. If a retention attempt falls short, retry with different questions without another seven-day wait. **Profile** separates the two tracks and reports exam accuracy, perfect rounds, model checks and code solves. Neither lesson XP nor the practice drill grants mastery stars.
+
+[Mastery](docs/screenshots/strings-mastery.png) · [Python blank](docs/screenshots/strings-code.png) · [Recognition](docs/screenshots/strings-recognition.png) · [Results](docs/screenshots/strings-results.png) · [Countdown](docs/screenshots/strings-countdown.png)
 
 ## Try Advanced Strings
 
@@ -69,7 +87,7 @@ Open Learn → Patterns. Step through Dutch flag 3-way partitioning, Cyclic sort
 Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All eight bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Mastery Exam, Delayed Transfer and Mental Models
-Open **Arena → Mastery Exam** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 34 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
+Open **Arena → Arrays Mastery** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 34 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

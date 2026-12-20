@@ -1,5 +1,18 @@
 # Verification
 
+## Strings Mastery
+
+Run from the repository root with JDK 17, Android SDK 37 and Python 3.
+
+```powershell
+.\gradlew.bat --offline testDebugUnitTest assembleDebug lintDebug --rerun-tasks
+python tools/check_string_mastery.py
+```
+
+`StringsMasteryTest` checks the v1.2 backup fixture, question validity and coverage, a restart after each answer, stale submissions, accepted Python tokens, separate stars, the exact millisecond boundary, repeated exams, failed checks, merges and invalid archives. The development JSON produced in `app/build` contains only generated cases. The Python checker uses direct enumeration, syntax trees and independently specified conceptual answers for 100 rounds of each mode. It never evaluates learner code.
+
+On an onboarded Pixel 5 test emulator with no prior Strings attempts, use `python tools/strings_mastery.py` to exercise the mixed exam and three recognition rounds. For a separate eligible test profile with no previous retention attempts, use `python tools/strings_mastery.py --retention`. These scripts submit answers and change the development profile. They reject WSA and never change the clock. The v1.3 release was also checked with a temporary, independently packaged development build initialized with a synthetic eight-day-old result. This build and its fixture are excluded from the distributed APK.
+
 ## Advanced Strings
 Run these from the repository root after editing v1.2 code. The Python check executes only the project’s generated examples on the development computer.
 

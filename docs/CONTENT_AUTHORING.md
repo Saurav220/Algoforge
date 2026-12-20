@@ -1,5 +1,11 @@
 # AlgoForge content
 
+## Strings Mastery
+
+Keep assessment prompts separate from lesson cards, model checks and boss stages. Use stable `strings.*` lesson IDs for targeted practice. A mixed or retention prompt must not announce the chapter or algorithm. The answer, explanation and pattern name are only shown after submission. Multiple-choice answers must be distinct. For code blanks, specify the allowed form in the prompt and add equivalent expressions to the accepted alternatives. Never evaluate learner input.
+
+The run seed, shuffle order and eligible items determine the meaning of persisted answers. Preserve the v1.3 generators for existing records or migrate them explicitly before changing the order, choices or answers. Run `StringsMasteryTest` and the development reference checker after content changes.
+
 ## Advanced Strings
 Keep `advanced_strings.json` aligned with the ten entries in `AdvancedTopic`. The ID identifies the question set, the lab, the corresponding `model.<lesson ID>` and the boss practice link. Keep the original ten Strings lessons in `strings.json` and preserve task IDs when revising text. Write separate guiding questions, hints and explanations.
 

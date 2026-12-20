@@ -23,7 +23,8 @@ data class Progress(
     val sovereign: Boss = Boss(),
     val mastery: Mastery = Mastery(),
     val bard: Boss = Boss(),
-    val phantom: Boss = Boss()
+    val phantom: Boss = Boss(),
+    val strings: StringsMastery = StringsMastery()
 ) {
     val step get() = positions[current] ?: 0
     val xp get() = completed.size * 45 + 250 * Opponent.entries.count { encounter(it).cleared }

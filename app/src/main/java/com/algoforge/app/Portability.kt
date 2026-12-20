@@ -36,6 +36,7 @@ fun restore(raw:String, lessons:List<Lesson>):Progress {
         val boss = p.encounter(opponent)
         require(boss.run in 0..100000000 && boss.stage in 0..5 && boss.misses in 0..100000000)
     }
+    p.strings.validate()
     require(p.mastery.explained.all { it in mentalModelIds })
     require(p.mastery.simulations in 0..100000000 && p.mastery.examBest in 0..10 && p.mastery.examRuns in 0..100000000)
     require(p.mastery.examTotal in 0..100000000 && p.mastery.examHits in 0..p.mastery.examTotal)
@@ -89,7 +90,7 @@ fun Progress.merge(other:Progress):Progress {
         firstExamPassedAt=firstPassed,
         delayedPassed=mastery.delayedPassed || other.mastery.delayedPassed
     )
-    return copy(mastery=mergedMastery,
+    return copy(mastery=mergedMastery,strings=strings.merge(other.strings),
         sovereign=maxOf(sovereign,other.sovereign,compareBy(Boss::run,Boss::stage,Boss::misses)),
         bard=maxOf(bard,other.bard,compareBy(Boss::run,Boss::stage,Boss::misses)),
         phantom=maxOf(phantom,other.phantom,compareBy(Boss::run,Boss::stage,Boss::misses)),

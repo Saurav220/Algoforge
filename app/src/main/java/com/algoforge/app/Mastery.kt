@@ -30,6 +30,10 @@ data class Mastery(
 
 fun Progress.explainModel(modelId:String):Progress {
     require(modelId in mentalModelIds)
+    if (modelId.startsWith("model.strings.")) {
+        if (modelId in verifiedModels) return this
+        return copy(strings=strings.copy(verified=strings.verified+modelId),dates=dates+today())
+    }
     return copy(mastery=mastery.copy(explained=mastery.explained+modelId),dates=dates+today())
 }
 

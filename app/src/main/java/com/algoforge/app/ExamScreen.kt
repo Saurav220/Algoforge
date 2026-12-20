@@ -266,12 +266,13 @@ internal fun formatCountdown(ms: Long): String {
     Body("Independent mode: chapter tags and hints are hidden until you finish.")
 }
 
-@Composable fun MentalModelsView(p: Progress, save: (Progress) -> Unit) {
+@Composable fun MentalModelsView(p: Progress, save: (Progress) -> Unit, stringsOnly: Boolean = false) {
     var query by rememberSaveable { mutableStateOf("") }
-    val filtered = remember(query) {
+    val filtered = remember(query,stringsOnly) {
+        val catalog=if (stringsOnly) mentalModels.filter { it.id.startsWith("model.strings.") } else mentalModels
         val q = query.trim().lowercase()
-        if (q.isEmpty()) mentalModels
-        else mentalModels.filter {
+        if (q.isEmpty()) catalog
+        else catalog.filter {
             it.title.lowercase().contains(q) ||
                 it.chapter.lowercase().contains(q) ||
                 it.cue.lowercase().contains(q) ||
@@ -285,8 +286,9 @@ internal fun formatCountdown(ms: Long): String {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Label(
-            "EXPLAINED   ${p.mastery.explained.size} / ${mentalModels.size}   (NEED 5 FOR STAR)",
-            if (p.mastery.starExplain) colors.tertiary else colors.secondary
+            if (stringsOnly) "STRINGS   ${p.stringExplained.size} / 20   •   VERIFY 5 FOR A STAR"
+            else "VERIFIED   ${p.verifiedModels.size} / ${mentalModels.size}   •   STRINGS   ${p.stringExplained.size} / 20",
+            if (p.stringExplained.size >= 5) colors.tertiary else colors.secondary
         )
     }
     OutlinedTextField(
@@ -302,7 +304,7 @@ internal fun formatCountdown(ms: Long): String {
         return
     }
     filtered.forEach { m ->
-        val done = m.id in p.mastery.explained
+        val done = m.id in p.verifiedModels
         var open by rememberSaveable(m.id) { mutableStateOf(false) }
         var picked by rememberSaveable(m.id) { mutableStateOf("") }
         Panel(Modifier.clickable { open = !open }, accent = if (done) colors.tertiary else null) {

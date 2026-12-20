@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.*
     val lessons = model.lessons
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var page by rememberSaveable { mutableStateOf("") }
+    var stringMode by rememberSaveable { mutableStateOf(StringMode.MIXED) }
+    var reviewLab by rememberSaveable { mutableStateOf("") }
     var chapter by rememberSaveable { mutableIntStateOf(0) }
     val chipScroll = rememberScrollState()
     var earnedLessonXp by rememberSaveable { mutableStateOf(false) }
@@ -56,7 +58,16 @@ import androidx.compose.ui.unit.*
         val lesson = lessons.find { it.id == p.current } ?: lessons.first()
         val next = p.recommend(lessons)
         fun start(l: Lesson, lab: Boolean = false) { save(p.copy(current = l.id)); openLab = lab; page = "lesson" }
-        BackHandler(enabled = page != "" || tab != 0) { if (page != "") page = "" else tab = 0 }
+        fun closePage() {
+            when (page) {
+                "stringsTest", "stringsResults", "stringsModels" -> page="stringsHub"
+                "reviewLab" -> page="stringsResults"
+                "" -> tab=0
+                else -> page=""
+            }
+        }
+        fun openStrings() { page="stringsHub" }
+        BackHandler(enabled = page != "" || tab != 0) { closePage() }
         Scaffold(
             containerColor = colors.background,
             bottomBar = {
@@ -95,7 +106,7 @@ import androidx.compose.ui.unit.*
                 }
             }
         ) { insets ->
-            key(tab, page, chapter, opponent?.let { p.encounter(it).stage } ?: 0, p.name.isBlank(), if (page == "lesson") lesson.id else "", if (page == "lesson") p.step else 0) {
+            key(tab, page, chapter, if (page=="stringsTest") p.strings[stringMode].pending.size else 0, opponent?.let { p.encounter(it).stage } ?: 0, p.name.isBlank(), if (page == "lesson") lesson.id else "", if (page == "lesson") p.step else 0) {
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -107,11 +118,41 @@ import androidx.compose.ui.unit.*
                 ) {
                     when {
                         p.name.isBlank() -> Welcome(p, save)
+                        page == "arraysHub" -> {
+                            StringHeader("Arrays Mastery",::closePage)
+                            MasteryHub(p,{ page="exam" },{ page="delayed" })
+                        }
                         page == "exam" || page == "delayed" -> ExamSession(p, page == "delayed", save) { page = ""; tab = 2 }
                         opponent != null -> Guardian(p, opponent, save, { page = ""; tab = 2 }, { id ->
                             tab = 2
                             start(lessons.first { it.id == id }, true)
                         })
+                        page == "stringsHub" -> StringMasteryHub(p,::closePage,{ page="stringsModels" },
+                            { mode -> stringMode=mode; page="stringsTest" },
+                            { mode -> stringMode=mode; page="stringsResults" })
+                        page == "stringsTest" -> StringSession(p,stringMode,save,::closePage) { page="stringsResults" }
+                        page == "stringsResults" -> StringResults(p,stringMode,::closePage) { id ->
+                            reviewLab=id
+                            page="reviewLab"
+                        }
+                        page == "reviewLab" -> {
+                            val target=lessons.first { it.id==reviewLab }
+                            StringHeader("Targeted practice",::closePage)
+                            Heading(target.title,19)
+                            Body(target.intro)
+                            Panel(accent=colors.secondary) {
+                                if (target.id in AdvancedTopic.byId) {
+                                    val topic=AdvancedTopic.byId.getValue(target.id)
+                                    var method by rememberSaveable { mutableStateOf(topic) }
+                                    AdvancedPlayer(topic,method) { method=it }
+                                } else StringLab(target.id)
+                            }
+                            SecondaryAction("Return to review",action=::closePage)
+                        }
+                        page == "stringsModels" -> {
+                            StringHeader("Strings models",::closePage)
+                            MentalModelsView(p,save,stringsOnly=true)
+                        }
                         page == "stringDrill" -> StringDrill({ page = "" }) { id ->
                             start(lessons.first { it.id == id }, true)
                         }
@@ -147,7 +188,7 @@ import androidx.compose.ui.unit.*
                             Action("Back home") { page = ""; tab = 0 }
                             if (next != lesson) SecondaryAction("Next • ${next.title}") { start(next) }
                         }
-                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it })
+                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it }, ::openStrings, { page="arraysHub" })
                         tab == 1 -> {
                             Label("LEARNING PATH   /   PYTHON")
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -156,9 +197,10 @@ import androidx.compose.ui.unit.*
                                     if (chapter < 7) chapter = if (p.current in AdvancedTopic.byId) 8 else 7
                                 }, "Strings")
                             }
-                            if (chapter >= 7) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (chapter >= 7) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ForgeChip(chapter == 7, { chapter = 7 }, "Foundations")
                                 ForgeChip(chapter == 8, { chapter = 8 }, "Advanced")
+                                ForgeChip(false, ::openStrings, "Mastery")
                             } else Row(
                                 Modifier.fillMaxWidth().horizontalScroll(chipScroll),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -304,9 +346,9 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab == 2 -> Arena(p, save, { page = it.page }, { page = "exam" }, { page = "delayed" })
+                        tab == 2 -> Arena(p, save, { page = it.page }, { page = "exam" }, { page = "delayed" }, ::openStrings)
                         tab == 3 -> Library(p, lessons, save)
-                        else -> Profile(p, lessons, save)
+                        else -> Profile(p, lessons, save, ::openStrings)
                     }
                 }
             }
@@ -402,7 +444,7 @@ import androidx.compose.ui.unit.*
     Action("Start learning") { save(p.copy(name = name.trim().ifEmpty { "Saurav" })) }
 }
 
-@Composable fun Home(p: Progress, lessons: List<Lesson>, next: Lesson, start: () -> Unit, go: (Int) -> Unit) {
+@Composable fun Home(p: Progress, lessons: List<Lesson>, next: Lesson, start: () -> Unit, go: (Int) -> Unit, strings: () -> Unit, arrays: () -> Unit) {
     val pos = p.positions[next.id] ?: 0
     val due = cards(p, lessons).count { (p.reviews[it.first]?.dueAt ?: 0) <= System.currentTimeMillis() }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -476,32 +518,30 @@ import androidx.compose.ui.unit.*
         ForgeProgressBar(p.completed.size.toFloat() / lessons.size.coerceAtLeast(1), color = colors.primary, height = 7.dp)
         Label("${p.completed.size} of ${lessons.size} lessons complete", colors.onSurfaceVariant)
         HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .clickable { go(2) }
-                .padding(vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                "Mastery   ${p.mastery.stars} / 5 stars",
-                fontFamily = display,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
-                color = colors.onSurface
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                repeat(5) { idx ->
-                    val earned = idx < p.mastery.stars
-                    Text(
-                        if (earned) "★" else "☆",
-                        fontSize = 16.sp,
-                        color = if (earned) colors.tertiary else colors.outline
-                    )
-                }
-            }
+        MasteryLink("Arrays",p.mastery.stars,arrays)
+        MasteryLink("Strings",p.stringStars,strings)
+        val pending=p.strings.mixed.pending.size
+        when {
+            p.strings.ready(retentionClock(p.strings)) -> SecondaryAction("Take Strings retention check",action=strings)
+            pending>0 -> SecondaryAction("Resume Strings exam   •   $pending/10 saved",action=strings)
+        }
+    }
+}
+
+@Composable
+private fun MasteryLink(track:String,stars:Int,open:()->Unit) {
+    Row(
+        modifier=Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+            .clickable(onClick=open).heightIn(min=42.dp),
+        verticalAlignment=Alignment.CenterVertically,
+        horizontalArrangement=Arrangement.SpaceBetween
+    ) {
+        Text("$track Mastery   $stars / 5",fontFamily=display,fontWeight=FontWeight.SemiBold,
+            fontSize=14.sp,color=colors.onSurface,modifier=Modifier.weight(1f))
+        repeat(5) { idx ->
+            val earned=idx<stars
+            Text(if(earned) "★" else "☆",fontSize=17.sp,
+                color=if(earned) colors.tertiary else colors.outline)
         }
     }
 }

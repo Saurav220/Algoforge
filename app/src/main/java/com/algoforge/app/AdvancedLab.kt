@@ -36,7 +36,7 @@ internal fun AdvancedLab(l: Lesson, close: () -> Unit) {
 }
 
 @Composable
-private fun AdvancedPlayer(lesson: AdvancedTopic, topic: AdvancedTopic, switch: (AdvancedTopic) -> Unit) {
+internal fun AdvancedPlayer(lesson: AdvancedTopic, topic: AdvancedTopic, switch: (AdvancedTopic) -> Unit) {
     var comparing by rememberSaveable(lesson) { mutableStateOf(false) }
     var text by rememberSaveable(lesson) { mutableStateOf(lesson.sample.text) }
     var pattern by rememberSaveable(lesson) { mutableStateOf(lesson.sample.pattern) }

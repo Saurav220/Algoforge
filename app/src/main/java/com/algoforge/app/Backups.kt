@@ -97,13 +97,13 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
         }
         AlertDialog(onDismissRequest={incoming=null},title={Text("Review backup")},text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nMastery   ${other.mastery.stars}/5 stars • Exam best ${other.mastery.examBest}/10")
+                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nArrays   ${other.mastery.stars}/5 stars • Best ${other.mastery.examBest}/10\nStrings   ${other.stringStars}/5 stars • Best ${other.strings.mixed.best}/10")
                 Body(Opponent.entries.reversed().joinToString("\n") { opponent ->
                     val boss = other.encounter(opponent)
                     "${opponent.nickname}   ${if (boss.cleared) "Defeated" else "${boss.stage}/5"}"
                 })
                 Body("Current profile • ${p.xp} XP")
-                Body("Merge keeps your settings, combines lessons and uses the latest card ratings. Replace loads the selected profile. Both save one recovery copy on this device.")
+                Body("Merge keeps your settings, combines lessons and uses the latest card ratings. Strings keeps the best complete score for each round. Replace loads the selected profile. Both save one recovery copy on this device.")
                 Action("Merge • ${p.merge(other).xp} XP"){applyImport(true)}
                 OutlinedButton(onClick={applyImport(false)},modifier=Modifier.fillMaxWidth().heightIn(min=46.dp),shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,colors.outlineVariant)){Text("Replace profile",color=colors.onSurface)}
             }

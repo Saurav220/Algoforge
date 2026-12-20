@@ -1,5 +1,16 @@
 # AlgoForge progress
 
+## 1.3.0 • Strings Mastery
+
+- Added an unlabelled ten-question exam across Foundations and Advanced, scored five-question pattern-recognition rounds and a separate retention check. A first score of 8/10 starts seven days. The check requires 4/5. A failed check offers fresh problems without resetting the wait.
+- Added five Strings stars, per-track summaries, saved partial answers, review of the last completed round and targeted lab links. The mixed exam rotates 12 typed Python tasks across six attempts. These are checked fragments, with no execution of user input.
+- Wrote failing assessment tests before implementation. All 101 JVM tests passed, with zero skipped. The independent Python checker verified 2,000 cases across 100 rounds per mode. The earlier 30 example scripts and 27,352 algorithm comparisons passed. Android lint reported zero errors and 21 existing warnings.
+- Fixed backup validation for two devices that solved different blanks in the same round. Added a regression and 45 pairs of partially completed profiles to test symmetry, idempotence and restoration.
+- Verified on the Android 15 emulator over v1.2. The test profile kept 2,090 XP, eight due reviews and two Arrays stars. Restarting after one answer resumed at question two. A 9/10 mixed result, two typed solves and three perfect recognition rounds produced three separate Strings stars. Checked the missed Z question, targeted lab, model search and verification, Home, Profile and persisted report after reinstall.
+- Verified the day-seven path using a separate emulator app with an eight-day-old test pass. A score of 3/5 kept the check open. The next set passed at 4/5 and remained cleared after restart. No system clock change or test progress was applied to WSA. The temporary QA app was removed.
+- Installed `dist/AlgoForge-1.3.0-debug.apk` (version code 14) in place over v1.2.0 on WSA and confirmed a cold launch. Checked the signing certificate, APK v2 signature, unchanged three lesson assets, absence of internet permission and matching installed SHA-256 `9517fefc2d119165e46d176dae40bf60049a2dd077e5db45865a00d0a47acecb`.
+- The gate uses the device clock. A real seven-day wait, screen readers, physical devices and every possible input variation remain untested.
+
 ## 1.2.0 • Advanced Strings
 
 - Learn → Strings → Advanced contains lessons 11–20. The ten new topics cover prefix tables, KMP, shortest repeat units, Z-boxes, Z search, rolling hashes, Rabin–Karp and three sliding window problems. They add 40 recall cards and ten searchable mental models, taking the catalog to 90 lessons, 363 questions and 34 models.
