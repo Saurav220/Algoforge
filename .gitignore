@@ -1,0 +1,9 @@
+**/build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.log
+*.apk
+*.jks
+__pycache__/

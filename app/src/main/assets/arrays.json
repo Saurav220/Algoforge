@@ -1,0 +1,321 @@
+[
+  {
+    "id": "arrays.index",
+    "title": "Meet the array",
+    "intro": "Five exam scores, one name. A Python list lets you reach any score by its position, called an index. Counting starts at zero.",
+    "tasks": [
+      {
+        "prompt": "Tap the score at index 2.",
+        "code": "scores = [82, 95, 71, 88, 90]",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [],
+        "answer": "71",
+        "hint": "Start at 82 and move two steps right.",
+        "why": "Index 2 is the third position. The first three indices are 0, 1 and 2."
+      },
+      {
+        "prompt": "What will Python print?",
+        "code": "print(scores[3])",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [
+          "71",
+          "88",
+          "95",
+          "90"
+        ],
+        "answer": "88",
+        "hint": "The first score is at index 0.",
+        "why": "Three steps from 82 lands on 88."
+      },
+      {
+        "prompt": "What happens at index 5?",
+        "code": "print(scores[5])",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [
+          "90",
+          "None",
+          "IndexError",
+          "0"
+        ],
+        "answer": "IndexError",
+        "hint": "Compare the number of scores with the last index.",
+        "why": "Five items have indices 0 through 4. Python raises IndexError beyond that range."
+      },
+      {
+        "prompt": "Fill the gap to change the third score to 100.",
+        "code": "scores[___] = 100",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [
+          "3",
+          "71",
+          "2",
+          "1"
+        ],
+        "answer": "2",
+        "hint": "Count positions from zero.",
+        "why": "Assignment replaces the item at index 2. The list still has five scores."
+      },
+      {
+        "prompt": "A new list has 100 scores. What is its last non-negative index?",
+        "code": "len(scores) == 100",
+        "values": [],
+        "choices": [
+          "100",
+          "99",
+          "101",
+          "1"
+        ],
+        "answer": "99",
+        "hint": "Subtract one from the length.",
+        "why": "For a non-empty list of length n, the last non-negative index is n − 1."
+      }
+    ]
+  },
+  {
+    "id": "arrays.reverse",
+    "title": "Count from the end",
+    "intro": "Python also lets you count backwards. The final item is −1, its neighbour is −2 and so on.",
+    "tasks": [
+      {
+        "prompt": "Tap the value at index −1.",
+        "code": "a = [82, 95, 71, 88, 90]",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [],
+        "answer": "90",
+        "hint": "Start on the far right.",
+        "why": "The last item is a[-1], even if the list grows."
+      },
+      {
+        "prompt": "Select the second score from the end.",
+        "code": "a[-2]",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [],
+        "answer": "88",
+        "hint": "Move left once from the final item.",
+        "why": "For five items, −2 and 3 refer to the same position."
+      },
+      {
+        "prompt": "Which item changes?",
+        "code": "a[-5] = 42",
+        "values": [
+          82,
+          95,
+          71,
+          88,
+          90
+        ],
+        "choices": [],
+        "answer": "82",
+        "hint": "Try adding the length to −5.",
+        "why": "For a five-item list, −5 maps to index 0. Any more negative index is out of bounds."
+      },
+      {
+        "prompt": "Which expression always gives the last item of a non-empty list?",
+        "code": "a = [6, 3, 8]",
+        "values": [],
+        "choices": [
+          "a[len(a)]",
+          "a[-0]",
+          "a[-1]"
+        ],
+        "answer": "a[-1]",
+        "hint": "Negative zero is zero.",
+        "why": "a[-1] counts from the end. a[len(a)] is one past the final element."
+      }
+    ]
+  },
+  {
+    "id": "arrays.traversal",
+    "title": "Running totals",
+    "intro": "Keep one running total as you visit each number. After every step, it holds the sum of everything you have seen so far.",
+    "tasks": [
+      {
+        "prompt": "Which value should total start with?",
+        "code": "for x in nums:\\n    total += x",
+        "values": [
+          4,
+          2,
+          7,
+          3
+        ],
+        "choices": [
+          "1",
+          "4",
+          "0"
+        ],
+        "answer": "0",
+        "hint": "Which value leaves the first number unchanged when added?",
+        "why": "Before visiting a number, the sum of the empty prefix is zero."
+      },
+      {
+        "prompt": "After adding 4 and 2, what does total hold?",
+        "code": "total = 4\\ntotal += 2",
+        "values": [
+          4,
+          2,
+          7,
+          3
+        ],
+        "choices": [
+          "2",
+          "4",
+          "6",
+          "16"
+        ],
+        "answer": "6",
+        "hint": "Keep the previous total.",
+        "why": "The running sum includes both visited numbers."
+      },
+      {
+        "prompt": "What is printed after the whole loop?",
+        "code": "total = 0\\nfor x in [4, 2, 7, 3]:\\n    total += x\\nprint(total)",
+        "values": [],
+        "choices": [
+          "13",
+          "16",
+          "3",
+          "7"
+        ],
+        "answer": "16",
+        "hint": "Trace the total after each addition.",
+        "why": "The total changes from 0 to 4, 6, 13 and finally 16."
+      },
+      {
+        "prompt": "What breaks if you reset total inside the loop?",
+        "code": "for x in [4, 2, 7, 3]:\\n    total = 0\\n    total += x\\nprint(total)",
+        "values": [],
+        "choices": [
+          "It prints 16",
+          "It prints 3",
+          "It prints 0"
+        ],
+        "answer": "It prints 3",
+        "hint": "Trace just the final iteration.",
+        "why": "Each reset discards the previous sum. Only the last value survives."
+      }
+    ]
+  },
+  {
+    "id": "arrays.pairs",
+    "title": "Two pointers",
+    "intro": "Find two different positions that add to 8 in a sorted list. Each move can rule out an entire group of pairs.",
+    "tasks": [
+      {
+        "prompt": "The sum is 12. Which value can you discard?",
+        "code": "1 + 11 > 8",
+        "values": [
+          1,
+          2,
+          4,
+          6,
+          11
+        ],
+        "choices": [
+          "1",
+          "11",
+          "Neither"
+        ],
+        "answer": "11",
+        "hint": "Even the smallest possible partner for 11 is too large.",
+        "why": "Every other partner is at least 1. No pair using 11 can total 8."
+      },
+      {
+        "prompt": "The sum is now 7. Which value can you discard?",
+        "code": "1 + 6 < 8",
+        "values": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "choices": [
+          "1",
+          "6",
+          "Neither"
+        ],
+        "answer": "1",
+        "hint": "6 is the largest remaining partner.",
+        "why": "Even with 6, the value 1 falls short. Move the left pointer right."
+      },
+      {
+        "prompt": "Which pair finishes the search?",
+        "code": "target = 8",
+        "values": [
+          2,
+          4,
+          6
+        ],
+        "choices": [
+          "4 + 4",
+          "2 + 6",
+          "2 + 4"
+        ],
+        "answer": "2 + 6",
+        "hint": "The two positions must be different.",
+        "why": "2 and 6 reach 8. Using 4 twice would reuse one position."
+      },
+      {
+        "prompt": "Which condition keeps the positions distinct?",
+        "code": "while ___:\\n    s = a[left] + a[right]",
+        "values": [],
+        "choices": [
+          "left <= right",
+          "left < right",
+          "left == right"
+        ],
+        "answer": "left < right",
+        "hint": "Stop when the pointers meet.",
+        "why": "Once the pointers meet, only one candidate remains. A pair needs two positions."
+      },
+      {
+        "prompt": "What makes these elimination rules reliable?",
+        "code": "a = [6, 2, 1, 11, 4]",
+        "values": [],
+        "choices": [
+          "Positive values",
+          "Sorted order",
+          "Odd length"
+        ],
+        "answer": "Sorted order",
+        "hint": "Can you rely on the endpoints being the smallest and largest here?",
+        "why": "In ascending order the endpoints bound every remaining value. That guarantee disappears when the list is shuffled."
+      }
+    ]
+  }
+]

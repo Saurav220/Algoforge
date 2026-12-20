@@ -1,0 +1,136 @@
+package com.algoforge.app
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.unit.*
+
+fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed }
+    .flatMap { l -> l.tasks.mapIndexed { i,q -> "${l.id}:$i" to q } }
+    .sortedBy { p.reviews[it.first]?.dueAt?:0 }
+
+@Composable fun Library(p:Progress,lessons:List<Lesson>,save:(Progress)->Unit) {
+    val deck=cards(p,lessons)
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(deck.firstOrNull()?.first) {
+        while(true) {now=System.currentTimeMillis();kotlinx.coroutines.delay(15000)}
+    }
+    val due=deck.filter { (p.reviews[it.first]?.dueAt?:0)<=now }
+    Label("SPACED REVIEW   /   FSRS")
+    Heading("Library")
+    if(due.isEmpty()) {
+        Body(if(deck.isEmpty()) "Finish a lesson to unlock its recall cards."
+            else "All caught up. Next review on "+java.text.DateFormat.getDateTimeInstance(2,3).format(java.util.Date(p.reviews.getValue(deck.first().first).dueAt)))
+    } else {
+        val (id,q)=due.first()
+        var reveal by rememberSaveable(id) {mutableStateOf(false)}
+        Panel {
+            Label("DUE NOW   /   ${due.size}")
+            Heading(q.prompt.replace("Tap the score","Recall the score").replace("Select the","Recall the"),20)
+            Code(q.code)
+            if(q.values.isNotEmpty() && !q.code.contains("[" + q.values.joinToString(", ") + "]")) Code(q.values.toString())
+            if(!reveal) Action("Reveal answer"){reveal=true}
+            else {
+                Heading(q.answer,22)
+                Body(q.why)
+                Label("HOW WELL DID YOU REMEMBER?")
+                Rating.entries.chunked(2).forEach { pair ->
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        pair.forEach { r ->
+                            OutlinedButton(onClick={
+                                val record=ReviewScheduler().schedule(p.reviews[id],r,System.currentTimeMillis(),id=id)
+                                reveal=false
+                                save(p.copy(reviews=p.reviews+(id to record)))
+                            },modifier=Modifier.weight(1f)) { Text(r.name.lowercase().replaceFirstChar{it.uppercase()}) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Heading("Field notes",22)
+    lessons.forEach { l ->
+        var open by rememberSaveable {mutableStateOf(false)}
+        Panel(Modifier.clickable{open=!open}) {
+            Heading((if(open)"−  " else "+  ")+l.title,18)
+            if(open) {
+                Body(l.intro)
+                l.tasks.forEach { Code(it.code); Body(it.why) }
+            }
+        }
+    }
+}
+
+@Composable fun Arena(p:Progress,save:(Progress)->Unit) {
+    var round by remember { mutableStateOf(PairRound.generate()) }
+    var message by remember { mutableStateOf("") }
+    var won by remember {mutableStateOf(false)}
+    var steps by remember {mutableIntStateOf(0)}
+    var errors by remember {mutableIntStateOf(0)}
+    Label("ARENA   /   TWO POINTERS")
+    Heading("Pointer Pilot")
+    Body("The array is sorted. Move the pointers inward until their values add up to the target.")
+    Panel {
+        Label("TARGET   ${round.target}",colors.primary)
+        Cells(round.nums,left=round.left,right=round.right)
+        Heading("${round.nums[round.left]} + ${round.nums[round.right]} = ${round.total}",24)
+        if(message.isNotEmpty()) Body(message,if(won) colors.tertiary else colors.secondary)
+        if(!won) listOf("Move L right","Move R left","Found pair").forEach { move ->
+            OutlinedButton(onClick={
+                if(move!=round.move) {
+                    errors++
+                    message=when {
+                        round.total<round.target -> "Too small. Even the largest partner falls short with L."
+                        round.total>round.target -> "Too large. Even the smallest partner overshoots with R."
+                        else -> "Check the sum against the target again."
+                    }
+                } else if(move=="Found pair") {
+                    won=true
+                    message="Pair found!   Moves: $steps   Mistakes: $errors"
+                    save(p.copy(best=p.best+1))
+                } else {
+                    message=if(round.total<round.target)"You ruled out the smallest value." else "You ruled out the largest value."
+                    round=round.next()
+                    steps++
+                }
+            },modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)) {Text(move)}
+        }
+    }
+    Action("New round"){round=PairRound.generate();won=false;steps=0;errors=0;message=""}
+    Body("Rounds solved • ${p.best}")
+}
+
+@Composable fun Profile(p:Progress,lessons:List<Lesson>,save:(Progress)->Unit) {
+    Label("PROFILE   /   PYTHON")
+    Heading(p.name)
+    Body("${p.xp} XP   •   Study days: ${p.dates.size}   •   Pairs: ${p.best}")
+    Heading("Theme",20)
+    listOf("Midnight","Paper","OLED","System").chunked(2).forEach { pair ->
+        Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+            pair.forEach { mode ->
+                OutlinedButton(onClick={save(p.copy(theme=mode))},modifier=Modifier.weight(1f)) {
+                    Text(if(p.theme==mode)"✓ $mode" else mode)
+                }
+            }
+        }
+    }
+    Heading("Mistake notebook",20)
+    if(p.missed.isEmpty()) Body("Missed questions will appear here for revision.")
+    lessons.forEach { l ->
+        l.tasks.forEachIndexed { i,q ->
+            p.missed["${l.id}:$i"]?.let { count ->
+                Panel { Label("${l.title}   /   $count missed"); Heading(q.prompt,18);Code(q.code);Body(q.why) }
+            }
+        }
+    }
+}

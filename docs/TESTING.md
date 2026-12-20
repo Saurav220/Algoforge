@@ -1,0 +1,14 @@
+# Verification
+
+## Local checks
+Use JDK 17 with the Gradle wrapper and Android SDK 37. Run `./gradlew testDebugUnitTest assembleDebug`. The five unit tests exercise missed answers, restart serialization and XP deduplication, review lapses, catalogue integrity and generated pointer rounds.
+
+## Android
+Install the debug APK on a fresh Android emulator. The Windows UI check reads the emulator UI hierarchy and taps controls with ADB. It requires one running emulator with English labels, default font size, a tall phone display and no existing AlgoForge profile. Run `python tools/smoke.py`. It writes study data on that emulator. Use a disposable test profile.
+
+It covers onboarding, a wrong answer, retry, process restart after Continue, completion, 45 XP, rating Good, opening Arena, creating a new round, viewing the notebook, theme switching and four remaining cards. Manual checks include tracing a sorted pair, reviewing layout in both themes and inspecting screenshots. Test large fonts, landscape and physical devices before a public release.
+
+## Offline Python feasibility
+The optional :probe project is a separate test application with a fixed sum and no external source input. Run `./gradlew -Pprobe :probe:assembleDebug` to build it. The ordinary app build excludes the module.
+
+The combined x86_64 and arm64 probe APK was 36,892,262 bytes. Chaquopy 17.2 with Python 3.11 compiled. Android 15 x86_64 raised IllegalStateException during AndroidPlatform construction. SharedPreferences requires UserManager, which is unavailable inside the isolated service. Python did not run. This rules out the default startup path for this design. The app continues to use curated questions. Evaluate a separately sandboxed runtime before accepting arbitrary source. Verify cancellation, resource limits, clean state and storage separation first.

@@ -1,0 +1,190 @@
+package com.algoforge.app
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.*
+import androidx.compose.ui.unit.*
+
+@Composable fun Forge(model:ForgeModel) {
+    val p=model.progress
+    val lessons=model.lessons
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var page by rememberSaveable { mutableStateOf("") }
+    val tabs=listOf("Home","Learn","Arena","Library","Profile")
+    val icons=listOf(Icons.Default.Home,Icons.Default.List,Icons.Default.PlayArrow,Icons.Default.Star,Icons.Default.Person)
+    val theme=when(p?.theme) {
+        "Paper"->light
+        "OLED"->dark.copy(background=Color.Black)
+        "System"->if(isSystemInDarkTheme()) dark else light
+        else->dark
+    }
+    val view=androidx.compose.ui.platform.LocalView.current
+    SideEffect {
+        val window=(view.context as android.app.Activity).window
+        val bars=androidx.core.view.WindowCompat.getInsetsController(window,view)
+        bars.isAppearanceLightStatusBars=theme==light
+        bars.isAppearanceLightNavigationBars=theme==light
+    }
+    MaterialTheme(colorScheme=theme) {
+        if(model.error.isNotBlank() || p==null) {
+            Surface(Modifier.fillMaxSize()) { Box(contentAlignment=Alignment.Center) { Heading(model.error.ifBlank{"AlgoForge"}) } }
+            return@MaterialTheme
+        }
+        val save=model::update
+        val lesson=lessons.find { it.id==p.current } ?: lessons.first()
+        val next=lessons.firstOrNull { (p.positions[it.id]?:0)>0 && it.id==p.current }
+            ?: lessons.firstOrNull { (p.positions[it.id]?:0)>0 }
+            ?: lessons.firstOrNull { it.id !in p.completed } ?: lesson
+        fun start(l:Lesson) { save(p.copy(current=l.id));page="lesson" }
+        BackHandler(enabled=page!=""||tab!=0) { if(page!="") page="" else tab=0 }
+        Scaffold(bottomBar={
+            if(p.name.isNotEmpty() && page=="") NavigationBar(containerColor=colors.surface,tonalElevation=0.dp) {
+                tabs.forEachIndexed { i,t ->
+                    NavigationBarItem(selected=i==tab,onClick={tab=i},icon={Icon(icons[i],null)},
+                        label={Text(t,fontSize=11.sp)},colors=NavigationBarItemDefaults.colors(
+                            indicatorColor=colors.primary.copy(alpha=.14f),selectedIconColor=colors.primary,selectedTextColor=colors.primary))
+                }
+            }
+        }) { insets ->
+            key(tab,page,p.name.isBlank(),lesson.id,p.step) {
+                Column(Modifier.fillMaxSize().padding(insets).imePadding().verticalScroll(rememberScrollState())
+                    .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+                    when {
+                        p.name.isBlank()->Welcome(p,save)
+                        page=="lesson"->LessonView(lesson,p,save,{page=""},{page="done"})
+                        page=="done"->{
+                            Bot(90)
+                            Label("ARRAYS   /   "+lesson.title.uppercase())
+                            Heading("Lesson complete")
+                            Body("You finished all ${lesson.tasks.size} challenges. Your recall cards are ready in the library.")
+                            Panel { Heading("${p.xp} XP",32); Body("Total earned • 45 XP per unique lesson") }
+                            Action("Back home"){ page="";tab=0 }
+                            if(next!=lesson) TextButton(onClick={start(next)}) { Text("Next • ${next.title}") }
+                        }
+                        tab==0->Home(p,lessons,next,{start(next)},{tab=it})
+                        tab==1->{
+                            Label("LEARNING PATH   /   PYTHON")
+                            Heading("Arrays")
+                            Body("Choose any lesson. Your place is saved after each correct answer.")
+                            lessons.forEachIndexed { i,l ->
+                                Panel(Modifier.clickable{start(l)}) {
+                                    Label("0${i+1}    "+when {
+                                        (p.positions[l.id]?:0)>0 -> "RESUME"
+                                        l.id in p.completed -> "COMPLETED  ✓"
+                                        else -> "${l.tasks.size} CHALLENGES"
+                                    })
+                                    Heading(l.title,21);Body(l.intro)
+                                }
+                            }
+                        }
+                        tab==2->Arena(p,save)
+                        tab==3->Library(p,lessons,save)
+                        else->Profile(p,lessons,save)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable fun Welcome(p:Progress,save:(Progress)->Unit) {
+    var name by rememberSaveable { mutableStateOf("Saurav") }
+    Spacer(Modifier.height(10.dp))
+    Bot(86)
+    Label("ALGOFORGE   /   PYTHON")
+    Heading("Learn to spot\nthe pattern.",36)
+    Body("Start with five scores. Tap through an array, trace a loop and solve your first two-pointer challenge.")
+    Panel {
+        Label("YOUR FIRST ARRAY")
+        Cells(listOf(82,95,71,88,90),selected=2)
+        Body("The third score lives at index 2.")
+    }
+    OutlinedTextField(name,{name=it.take(30)},label={Text("Your name")},singleLine=true,modifier=Modifier.fillMaxWidth())
+    Action("Start learning"){save(p.copy(name=name.trim().ifEmpty{"Saurav"}))}
+}
+
+@Composable fun Home(p:Progress,lessons:List<Lesson>,next:Lesson,start:()->Unit,go:(Int)->Unit) {
+    val pos=p.positions[next.id]?:0
+    val due=cards(p,lessons).count { (p.reviews[it.first]?.dueAt?:0)<=System.currentTimeMillis() }
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        Bot(40);Spacer(Modifier.width(10.dp));Heading("AlgoForge",21);Spacer(Modifier.weight(1f))
+        Label("${p.xp} XP",colors.primary)
+    }
+    Heading("Hi, ${p.name}",30)
+    Panel {
+        Label("ARRAYS    /    LESSON 0${lessons.indexOf(next)+1}",colors.primary)
+        Heading(next.title,25)
+        Cells(next.tasks.first().values,selected=when(next.id) {
+            "arrays.index" -> 2
+            "arrays.reverse" -> next.tasks.first().values.lastIndex
+            else -> 0
+        })
+        Body(if(pos==0) next.intro else "Continue at challenge ${pos+1} of ${next.tasks.size}.")
+        Action(when {pos>0->"Resume lesson";next.id in p.completed->"Replay lesson";else->"Start lesson"},start)
+    }
+    Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+        Panel(Modifier.weight(1f).clickable{go(3)}) { Label("RECALL");Heading("$due due",20) }
+        Panel(Modifier.weight(1f).clickable{go(2)}) { Label("ARENA",colors.primary);Heading("Pointer Pilot",18) }
+    }
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        Heading("Arrays",20);Spacer(Modifier.weight(1f))
+        TextButton(onClick={go(1)}) { Text("See lessons  →") }
+    }
+    LinearProgressIndicator(progress={p.completed.size.toFloat()/lessons.size},modifier=Modifier.fillMaxWidth().height(7.dp).clip(rounded),trackColor=colors.surfaceVariant)
+    Body("${p.completed.size} of ${lessons.size} starter lessons complete")
+}
+
+@Composable fun LessonView(l:Lesson,p:Progress,save:(Progress)->Unit,exit:()->Unit,finish:()->Unit) {
+    val q=l.tasks[p.step]
+    var pick by rememberSaveable { mutableStateOf("") }
+    var hint by rememberSaveable { mutableStateOf(false) }
+    val correct=pick==q.answer
+    fun select(value:String) {
+        if(pick.isNotEmpty()) return
+        pick=value
+        if(value!=q.answer) save(p.answer(l.id,false,l.tasks.size))
+    }
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
+        Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
+        Spacer(Modifier.weight(1f))
+        TextButton(onClick={hint=!hint}){Text(if(hint)"Hide hint" else "Hint")}
+    }
+    LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)
+    if(p.step==0) { Heading(l.title); Body(l.intro) }
+    Panel {
+        Code(q.code)
+        Heading(q.prompt,20)
+        if(q.values.isNotEmpty()) Cells(q.values,q.values.indexOfFirst{it.toString()==pick},
+            choose=if(q.choices.isEmpty()) {v->select(v.toString())} else null)
+        if(pick.isEmpty()) q.choices.chunked(if(q.choices.any{it.length>10}) 1 else 2).forEach { row ->
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                row.forEach { a ->
+                    OutlinedButton(onClick={select(a)},modifier=Modifier.weight(1f).heightIn(min=50.dp),shape=RoundedCornerShape(12.dp)) {
+                        Text(a,fontFamily=mono,color=colors.onSurface)
+                    }
+                }
+            }
+        }
+    }
+    if(pick.isNotEmpty()) {
+        Label(if(correct)"CORRECT   /   $pick" else "CHECK YOUR ANSWER   /   $pick",if(correct) colors.tertiary else colors.error)
+        Body(if(correct) q.why else q.hint,colors.onSurface)
+        Action(if(correct)"Continue" else "Try again") {
+            if(correct) {
+                save(p.answer(l.id,true,l.tasks.size))
+                if(p.step+1==l.tasks.size) finish()
+            } else pick=""
+        }
+    } else if(hint) Body(q.hint,colors.secondary)
+}

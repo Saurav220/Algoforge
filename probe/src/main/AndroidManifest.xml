@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<application android:label="Forge runtime test">
+    <activity android:name=".Probe" android:exported="true"/>
+    <service android:name=".Probe$Runner" android:exported="false" android:isolatedProcess="true"/>
+</application>
+</manifest>
