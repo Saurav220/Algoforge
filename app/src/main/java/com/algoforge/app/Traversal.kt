@@ -73,23 +73,27 @@ fun battle(run:Int):List<Challenge> {
 enum class Opponent(val title:String,val nickname:String,val page:String) {
     GUARDIAN("Array Guardian","Guardian","boss"),
     SENTINEL("Shift Sentinel","Sentinel","sentinel"),
-    WARDEN("Range Warden","Warden","warden")
+    WARDEN("Range Warden","Warden","warden"),
+    ARBITER("Hash Arbiter","Arbiter","arbiter")
 }
 
 fun Progress.encounter(opponent:Opponent)=when(opponent) {
     Opponent.GUARDIAN->boss
     Opponent.SENTINEL->sentinel
     Opponent.WARDEN->warden
+    Opponent.ARBITER->arbiter
 }
 fun challenges(opponent:Opponent,run:Int)=when(opponent) {
     Opponent.GUARDIAN->battle(run)
     Opponent.SENTINEL->sentinelBattle(run)
     Opponent.WARDEN->wardenBattle(run)
+    Opponent.ARBITER->arbiterBattle(run)
 }
 private fun Progress.recordEncounter(opponent:Opponent,value:Boss)=when(opponent) {
     Opponent.GUARDIAN->copy(boss=value)
     Opponent.SENTINEL->copy(sentinel=value)
     Opponent.WARDEN->copy(warden=value)
+    Opponent.ARBITER->copy(arbiter=value)
 }
 
 fun Progress.strike(response:String,opponent:Opponent=Opponent.GUARDIAN):Progress {

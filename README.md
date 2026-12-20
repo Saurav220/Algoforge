@@ -1,6 +1,6 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.6 has 40 lessons with 163 questions across Basics, Traversal, Pointers and Ranges. Arena includes Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.7 has 50 lessons with 203 questions across Basics, Traversal, Pointers, Ranges and Maps. Arena includes Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
@@ -26,7 +26,13 @@ Open Arena → Challenge Sentinel. Identify stable movement, discard a pair endp
 Open Learn → Ranges. Start with Highlight to tap two endpoints and inspect Python half-open slices `a[start:stop]`. Use Enumerate and Fixed width to step through intervals and sliding-window updates, and Running sum to compare additions against rescanning reads. Subsequence, Subsets and Bitmask map positions to bits (`0b...`, rightmost bit controls index 0) and show how repeated values collapse in a set. Mixed drill quizzes nine prompts across all three concepts, Prefix sums builds the `P` table with `P[stop] − P[start]`, and Growth compares quadratic intervals, cubic rescanning and exponential masks. Labs accept one to five integers from −9 to 9.
 
 ## Third mini-boss
-Open Arena → Challenge Warden. Classify a prompt, pick a Python slice range, choose the prefix-sum formula, count non-empty contiguous ranges and count set bits in a mask. A miss offers practice in the related lab. Use Arena → Resume Warden to continue. All three bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Warden. Classify a prompt, pick a Python slice range, choose the prefix-sum formula, count non-empty contiguous ranges and count set bits in a mask. A miss offers practice in the related lab. Use Arena → Resume Warden to continue.
+
+## Hashing, sliding windows and prefix maps
+Open Learn → Maps. Use Seen set and Frequencies to trace `set` and `dict` lookups, and Two sum to compare unsorted hash-map lookup against nested loops. Grouping buckets numbers by `x mod m`. Grow window and Distinct step through expanding/shrinking windows on non-negative inputs and distinct-value frequency maps. Window trap demonstrates why monotonic shrinking misses matches when negatives appear, Zero seed toggles `counts = {0: 1}` versus `{}`, Sum = k counts repeated prefix matches, and Pick tool drills nine mixed prompts. Numeric labs accept one to five integers (`0..9` for Grow window, `−9..9` otherwise).
+
+## Fourth mini-boss
+Open Arena → Challenge Arbiter. Classify a pattern, identify the complement needed before storing `x`, pick the `{0: 1}` initial map, find the longest distinct subarray length and count subarrays summing to `k` with negatives allowed. A miss offers practice in the related lab. Use Arena → Resume Arbiter to continue. All four bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

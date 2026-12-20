@@ -80,7 +80,7 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     if(!pilot) {
         Opponent.entries.reversed().forEach { opponent -> BossEntry(p,opponent){battle(opponent)} }
         Heading("Prepare for battle",20)
-        Body("Train for the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
+        Body("Train for the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
         return
     }
     var round by remember { mutableStateOf(PairRound.generate()) }
@@ -141,6 +141,12 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             GuardianBadge(true,Opponent.WARDEN)
             Column { Label("FIRST VICTORY  •  250 XP");Heading("Range Warden",18) }
+        }
+    }
+    if(p.arbiter.cleared) Panel {
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            GuardianBadge(true,Opponent.ARBITER)
+            Column { Label("FIRST VICTORY  •  250 XP");Heading("Hash Arbiter",18) }
         }
     }
     Heading("Theme",20)

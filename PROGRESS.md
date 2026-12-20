@@ -1,5 +1,18 @@
 # AlgoForge progress
 
+## 0.7.0 • Hashing, sliding windows and prefix maps
+- Learn → Maps adds ten lessons and ten interactive labs. The catalogue now has 50 lessons and 203 questions. All 40 earlier lessons and 163 question IDs remain intact.
+- Hash-set duplicate checks versus linear scans, frequency maps, unsorted Two Sum complement lookup (with brute-force check-count bars), modulo bucketing, variable non-negative sliding windows, distinct-value frequency windows, the negative-value window trap counterexample, prefix-sum + map `{0: 1}` seeding toggle, exact subarray sum counting and a nine-prompt mixed contrast drill.
+- Hash Arbiter adds a fourth mini-boss with a rose octagonal `#` crest, five independent stages, practice links, rematches and a one-time 250 XP reward. All four encounters persist and merge independently in backups.
+- Hoisted the Learn chapter chip row's horizontal scroll state out of the content `key(...)` in `Forge.kt` so tapping `Maps` keeps the chip row scrolled in view.
+- Signed debug APK in dist/AlgoForge-0.7.0-debug.apk. Install over v0.6 with the same key. Export progress before uninstalling.
+
+## Verified on 0.7.0
+TDD red phase ran first with `MapTest` failing to compile before production code. After implementation, 40 JVM tests passed (0 failures, 0 errors), including a v0.6 backup fixture without `arbiter`, 50 deterministic Arbiter runs, brute-force cross-checks for sliding windows, distinct-value windows and prefix-sum counting, negative-number window trap comparisons and independent four-boss merge checks. The Android 15 AlgoForge35 emulator retained 795 XP, four due cards and all three prior boss victories on upgrade from v0.6. `tools/arbiter.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1045 XP. After hoisting `chipScroll` in `Forge.kt`, rebuilding and reinstalling the APK with signature verified, `tools/maps.py` passed from Home (Maps chip scroll, Two sum 4 vs 3 checks, Grow window best 3, Window trap 0 vs 1 match, Zero seed 2 vs 1 matches, Sum = k 3 matches, Pick tool mixed drill, Profile with four badges and Home retaining 1045 XP, four due cards and 1 of 50 lessons complete). All six screenshots (`arbiter.png`, `maps.png`, `twosum.png`, `window-trap.png`, `prefix-hash.png`, `profile-v7.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
+
+## Next
+Continue with prefix/suffix products, Kadane's algorithm, sorting and binary search. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
+
 ## 0.6.0 • Subarrays, subsequences and subsets
 - Learn → Ranges adds ten lessons and ten interactive labs. The catalogue now has 40 lessons and 163 questions. All original questions and IDs remain intact.
 - Endpoint highlighting, subarray enumeration, fixed-width sliding windows, running-sum versus rescanning work counts, subsequences and subsets with duplicate collapse, bitmask toggling, a nine-prompt mixed contrast drill, prefix-sum table queries and O(n²)/O(n³)/O(2ⁿ) growth comparison.
@@ -8,9 +21,6 @@
 
 ## Verified on 0.6.0
 32 JVM tests passed, including v0.3 and v0.5 backup fixtures, 50 deterministic Warden runs, invalid interval and prefix bounds, prefix/cost invariants and independent three-boss merge checks. The Android 15 AlgoForge35 emulator retained 545 XP, four due cards and the Guardian and Sentinel victories on upgrade from v0.5. `tools/warden.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 795 XP. After reinstalling the rebuilt APK over v0.6, Home retained 795 XP, four due cards and 1 of 40 lessons complete; `tools/ranges.py` passed (prefix sums, enumeration step/back, bitmask selection, mixed drill and growth counts); Subsets duplicate-collapse copy and Running sum singular/plural labels were verified; and six screenshots plus the Warden battle screen were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
-
-## Next
-Continue with hashing, sliding windows and prefix sums with hashing. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
 
 ## 0.5.0 • In-place manipulation and two pointers
 - Learn → Pointers contains ten lessons and ten interactive labs. The updated catalogue has 30 lessons and 123 questions. All original questions and IDs remain intact.

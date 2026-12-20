@@ -2779,5 +2779,675 @@
         "why": "One linear pass builds P. Each of the q queries then uses a single subtraction."
       }
     ]
+  },
+  {
+    "id": "arrays.hashSet",
+    "title": "Check membership in O(1)",
+    "intro": "A Python set stores unique hashable items. Checking whether you have seen a value before takes O(1) average time instead of rescanning the list.",
+    "tasks": [
+      {
+        "id": "arrays.hashSet.lookup",
+        "prompt": "What is the average time for x in seen when seen is a Python set?",
+        "code": "seen = {4, 2, 7}\nif x in seen:\n    return True",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": "O(1)",
+        "values": [],
+        "guide": "Does a set scan every element one by one?",
+        "hint": "Hashing jumps straight to a bucket.",
+        "why": "Set membership averages constant time. Checking membership in a plain list scans linearly in O(n)."
+      },
+      {
+        "id": "arrays.hashSet.duplicate",
+        "prompt": "Which expression tests whether a list contains any duplicate value?",
+        "code": "a = [4, 2, 7, 2]",
+        "choices": [
+          "len(set(a)) == len(a)",
+          "len(set(a)) < len(a)",
+          "len(set(a)) > len(a)"
+        ],
+        "answer": "len(set(a)) < len(a)",
+        "values": [],
+        "guide": "What happens to duplicates when converted to a set?",
+        "hint": "A set drops repeated values, shrinking the count.",
+        "why": "Here set(a) has 3 items while a has 4, so 3 < 4 confirms a duplicate."
+      },
+      {
+        "id": "arrays.hashSet.first",
+        "prompt": "Why does a single-pass seen set find the first repeated value faster than nested loops?",
+        "code": "seen = set()\nfor x in a:\n    if x in seen:\n        return x\n    seen.add(x)",
+        "choices": [
+          "Each step checks seen in O(1) average time",
+          "It sorts the list in place first",
+          "It skips half the indices"
+        ],
+        "answer": "Each step checks seen in O(1) average time",
+        "values": [],
+        "guide": "How many times do you visit each element?",
+        "hint": "Compare one lookup per item with checking every earlier item.",
+        "why": "One pass with constant-time lookups gives O(n) average time instead of O(n²)."
+      },
+      {
+        "id": "arrays.hashSet.hashable",
+        "prompt": "Which Python object can be stored inside a set?",
+        "code": "seen = set()\nseen.add(key)",
+        "choices": [
+          "[1, 2]",
+          "(1, 2)",
+          "{1: 2}"
+        ],
+        "answer": "(1, 2)",
+        "values": [],
+        "guide": "Which one cannot be mutated after creation?",
+        "hint": "Python sets require hashable (immutable) keys.",
+        "why": "A tuple of ints is immutable and hashable. Lists and dicts are mutable and raise TypeError."
+      }
+    ]
+  },
+  {
+    "id": "arrays.freq",
+    "title": "Count frequencies with a dict",
+    "intro": "A dict maps each distinct value to how many times it appeared. Use get(x, 0) so unseen keys start cleanly at zero.",
+    "tasks": [
+      {
+        "id": "arrays.freq.get",
+        "prompt": "Fill the blank so unseen keys start at zero.",
+        "code": "counts = {}\nfor x in a:\n    counts[x] = counts.get(x, ___) + 1",
+        "choices": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "What should counts[x] equal on the very first visit?",
+        "hint": "We add 1 right after the lookup.",
+        "why": "Returning 0 for a missing key makes 0 + 1 = 1 on the first sighting."
+      },
+      {
+        "id": "arrays.freq.trace",
+        "prompt": "What is counts[4] after scanning the list?",
+        "code": "a = [4, 2, 4, 1, 4]",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "How many times does 4 appear?",
+        "hint": "Count indices 0, 2 and 4.",
+        "why": "The value 4 appears three times, so counts maps 4 to 3."
+      },
+      {
+        "id": "arrays.freq.unique",
+        "prompt": "How many keys are in counts after scanning the list?",
+        "code": "a = [5, 5, 5, 2]",
+        "choices": [
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": "2",
+        "values": [],
+        "guide": "Do repeated values create new keys?",
+        "hint": "List the distinct values.",
+        "why": "The dict holds one key per distinct value: {5: 3, 2: 1}."
+      },
+      {
+        "id": "arrays.freq.space",
+        "prompt": "What is the worst-case extra space for a frequency map of n items?",
+        "code": "counts = {}",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": "O(n)",
+        "values": [],
+        "guide": "What if every element in a is unique?",
+        "hint": "Count how many keys must be stored.",
+        "why": "When all n values differ, the dict stores n entries."
+      }
+    ]
+  },
+  {
+    "id": "arrays.complement",
+    "title": "Look up the complement",
+    "intro": "Instead of checking every pair (i, j), ask what partner value completes x. Store each visited value with its index in a dict.",
+    "tasks": [
+      {
+        "id": "arrays.complement.need",
+        "prompt": "Which key should you check in seen when x = 2?",
+        "code": "target = 9\nx = 2\nneed = target - x",
+        "choices": [
+          "7",
+          "2",
+          "11"
+        ],
+        "answer": "7",
+        "values": [],
+        "guide": "What number added to 2 equals 9?",
+        "hint": "Subtract x from target.",
+        "why": "9 − 2 = 7. If 7 was seen earlier, those two positions add to 9."
+      },
+      {
+        "id": "arrays.complement.order",
+        "prompt": "Why check target - x in seen before running seen[x] = i?",
+        "code": "if target - x in seen:\n    return seen[target - x], i\nseen[x] = i",
+        "choices": [
+          "Avoid pairing an index with itself",
+          "Keep keys sorted in ascending order",
+          "Save memory on small lists"
+        ],
+        "answer": "Avoid pairing an index with itself",
+        "values": [],
+        "guide": "What happens if target = 6 and x = 3 is inserted first?",
+        "hint": "A single 3 would look up 6 − 3 = 3 and find itself.",
+        "why": "Checking before inserting guarantees the matched partner comes from an earlier index."
+      },
+      {
+        "id": "arrays.complement.trace",
+        "prompt": "Which index pair is returned for target = 9?",
+        "code": "a = [4, 7, 2, 9]\ntarget = 9",
+        "choices": [
+          "(0, 3)",
+          "(1, 2)",
+          "(1, 3)"
+        ],
+        "answer": "(1, 2)",
+        "values": [],
+        "guide": "Which two values sum to 9?",
+        "hint": "Check a[1] and a[2].",
+        "why": "At index 2 (value 2), need = 7 is already in seen at index 1."
+      },
+      {
+        "id": "arrays.complement.unsorted",
+        "prompt": "Why use a hash map instead of sorting + two pointers when original indices are required?",
+        "code": "return (i, j) # original positions",
+        "choices": [
+          "Sorting changes original positions and takes O(n log n)",
+          "Two pointers cannot handle positive numbers",
+          "Hash maps never use extra space"
+        ],
+        "answer": "Sorting changes original positions and takes O(n log n)",
+        "values": [],
+        "guide": "What happens to indices after reordering?",
+        "hint": "Think about both index tracking and runtime.",
+        "why": "A hash map preserves original indices and runs in O(n) average time with O(n) space."
+      }
+    ]
+  },
+  {
+    "id": "arrays.group",
+    "title": "Bucket by a shared key",
+    "intro": "Turn each item into a hashable signature key, then collect matching items in the same dict bucket.",
+    "tasks": [
+      {
+        "id": "arrays.group.key",
+        "prompt": "Which hashable key groups \"eat\" and \"tea\" together while separating \"tan\"?",
+        "code": "words = [\"eat\", \"tea\", \"tan\"]",
+        "choices": [
+          "sorted(word)",
+          "tuple(sorted(word))",
+          "len(word)"
+        ],
+        "answer": "tuple(sorted(word))",
+        "values": [],
+        "guide": "Which option is both order-independent and hashable?",
+        "hint": "sorted() returns a list, which cannot be a dict key.",
+        "why": "Both \"eat\" and \"tea\" produce ('a', 'e', 't'). Wrapping sorted letters in a tuple makes it hashable."
+      },
+      {
+        "id": "arrays.group.mod",
+        "prompt": "How many buckets are created when grouping these numbers by x % 3?",
+        "code": "a = [3, 8, 5, 2, 6]",
+        "choices": [
+          "3",
+          "2",
+          "5"
+        ],
+        "answer": "2",
+        "values": [],
+        "guide": "Compute each remainder after dividing by 3.",
+        "hint": "Check if any value has remainder 1.",
+        "why": "3 and 6 go in bucket 0; 8, 5 and 2 go in bucket 2. No value has remainder 1."
+      },
+      {
+        "id": "arrays.group.append",
+        "prompt": "Which line appends x to bucket k without raising KeyError?",
+        "code": "groups = {}\nfor x in a:\n    k = x % 3\n    ___",
+        "choices": [
+          "groups.setdefault(k, []).append(x)",
+          "groups[k].append(x)",
+          "groups[k] = x"
+        ],
+        "answer": "groups.setdefault(k, []).append(x)",
+        "values": [],
+        "guide": "What happens when k is not yet in groups?",
+        "hint": "You need an empty list created automatically before appending.",
+        "why": "setdefault creates [] for a missing key and returns the bucket list for appending."
+      },
+      {
+        "id": "arrays.group.anagram",
+        "prompt": "What is the time to compare counts(s) == counts(t) for two strings of length n?",
+        "code": "counts(s) == counts(t)",
+        "choices": [
+          "O(n)",
+          "O(n log n)",
+          "O(n²)"
+        ],
+        "answer": "O(n)",
+        "values": [],
+        "guide": "Do you need to sort the characters?",
+        "hint": "Count each string once, then compare the dicts.",
+        "why": "Building and comparing two frequency dicts takes linear time in n."
+      }
+    ]
+  },
+  {
+    "id": "arrays.growWindow",
+    "title": "Expand and shrink a window",
+    "intro": "When values are non-negative, expanding right grows the sum and shrinking left reduces it. Keep the window valid after every step.",
+    "tasks": [
+      {
+        "id": "arrays.growWindow.rule",
+        "prompt": "For non-negative numbers with sum <= limit, when should l move right?",
+        "code": "total += a[r]\nwhile ___:\n    total -= a[l]\n    l += 1",
+        "choices": [
+          "While total > limit",
+          "While total < limit",
+          "Once after every step"
+        ],
+        "answer": "While total > limit",
+        "values": [],
+        "guide": "When does the current window break the constraint?",
+        "hint": "One large value might require dropping several small left items.",
+        "why": "Shrinking in a while loop restores total <= limit before recording the window length."
+      },
+      {
+        "id": "arrays.growWindow.trace",
+        "prompt": "What is the longest subarray with sum <= 5?",
+        "code": "a = [2, 1, 2, 4, 1]\nlimit = 5",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Check the first three items together.",
+        "hint": "2 + 1 + 2 = 5.",
+        "why": "The range [2, 1, 2] sums to 5 and has length 3. No 4-item window fits."
+      },
+      {
+        "id": "arrays.growWindow.complexity",
+        "prompt": "Why is a while loop inside for r in range(n) still O(n) total time?",
+        "code": "for r in range(n):\n    while total > limit:\n        l += 1",
+        "choices": [
+          "Each pointer moves forward at most n times",
+          "The inner loop always runs at most once",
+          "Python skips duplicate work automatically"
+        ],
+        "answer": "Each pointer moves forward at most n times",
+        "values": [],
+        "guide": "Can l ever move backwards?",
+        "hint": "Count total increments of l across the entire algorithm.",
+        "why": "Both l and r only advance, so the combined work across all iterations is at most 2n steps."
+      },
+      {
+        "id": "arrays.growWindow.update",
+        "prompt": "What is the length of the inclusive window from index l through r?",
+        "code": "best = max(best, ___)",
+        "choices": [
+          "r - l",
+          "r - l + 1",
+          "r + l"
+        ],
+        "answer": "r - l + 1",
+        "values": [],
+        "guide": "What should the formula give when l == r?",
+        "hint": "A single element has length 1.",
+        "why": "When l equals r, r − l + 1 equals 1."
+      }
+    ]
+  },
+  {
+    "id": "arrays.distinctWindow",
+    "title": "Window with a frequency map",
+    "intro": "Pair a sliding window with a frequency dict to track repeats or distinct keys inside [l..r] in linear time.",
+    "tasks": [
+      {
+        "id": "arrays.distinctWindow.shrink",
+        "prompt": "When counts[a[r]] reaches 2, what must the inner loop do?",
+        "code": "counts[x] = counts.get(x, 0) + 1\nwhile counts[x] > 1:\n    ...",
+        "choices": [
+          "Shrink from l until a[r] has count 1",
+          "Reset the entire dict immediately",
+          "Skip a[r] and leave l fixed"
+        ],
+        "answer": "Shrink from l until a[r] has count 1",
+        "values": [],
+        "guide": "Where is the earlier copy of x?",
+        "hint": "Keep removing from the left until that earlier copy leaves.",
+        "why": "Dropping elements from l preserves the longest valid suffix ending at r."
+      },
+      {
+        "id": "arrays.distinctWindow.cleanup",
+        "prompt": "When counts[a[l]] drops to 0 while tracking distinct count with len(counts), what should you do?",
+        "code": "counts[a[l]] -= 1\nif counts[a[l]] == 0:\n    ___",
+        "choices": [
+          "Delete a[l] from counts",
+          "Set counts[a[l]] = -1",
+          "Leave the zero entry in place"
+        ],
+        "answer": "Delete a[l] from counts",
+        "values": [],
+        "guide": "Does a key with value 0 still contribute to len(counts)?",
+        "hint": "len(counts) counts keys, not nonzero values.",
+        "why": "Removing zero-count keys ensures len(counts) matches the active distinct values."
+      },
+      {
+        "id": "arrays.distinctWindow.trace",
+        "prompt": "What is the length of the longest subarray with all distinct values?",
+        "code": "a = [2, 5, 2, 3, 4]",
+        "choices": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Drop only the first 2.",
+        "hint": "Look at [5, 2, 3, 4].",
+        "why": "After dropping index 0, the remaining four items are all unique."
+      },
+      {
+        "id": "arrays.distinctWindow.single",
+        "prompt": "What is the longest distinct subarray here?",
+        "code": "a = [7, 7, 7, 7]",
+        "choices": [
+          "0",
+          "1",
+          "4"
+        ],
+        "answer": "1",
+        "values": [],
+        "guide": "Can any two positions hold different values?",
+        "hint": "Every single-element window is valid.",
+        "why": "Each duplicate forces l up to r, leaving windows of length 1."
+      }
+    ]
+  },
+  {
+    "id": "arrays.windowTrap",
+    "title": "When sliding windows break",
+    "intro": "A variable sliding window works only when shrinking moves monotonically toward validity. Negative numbers break that guarantee.",
+    "tasks": [
+      {
+        "id": "arrays.windowTrap.monotonic",
+        "prompt": "What property lets a sliding window shrink l safely when total > target?",
+        "code": "while total > target:\n    total -= a[l]\n    l += 1",
+        "choices": [
+          "Dropping a[l] never increases the sum",
+          "The input is sorted alphabetically",
+          "The array has an even length"
+        ],
+        "answer": "Dropping a[l] never increases the sum",
+        "values": [],
+        "guide": "What happens if a[l] is negative or a later value is negative?",
+        "hint": "Non-negative values guarantee extending never reduces total.",
+        "why": "If a future negative value could pull total back down, shrinking early can miss valid ranges."
+      },
+      {
+        "id": "arrays.windowTrap.counter",
+        "prompt": "Why does shrinking when total > 5 fail on this input?",
+        "code": "a = [4, 2, -3, 2]\ntarget = 5",
+        "choices": [
+          "Dropping 4 discards [4, 2, -3, 2] before -3 lowers the sum",
+          "The list is too short for a window",
+          "The target cannot be odd"
+        ],
+        "answer": "Dropping 4 discards [4, 2, -3, 2] before -3 lowers the sum",
+        "values": [],
+        "guide": "What is the sum of the full array?",
+        "hint": "Compute 4 + 2 + (−3) + 2.",
+        "why": "At index 1 the sum hits 6 > 5, so the naive window drops 4 and misses the full-array match summing to 5."
+      },
+      {
+        "id": "arrays.windowTrap.fix",
+        "prompt": "Which technique finds subarrays with exact sum k when numbers may be negative?",
+        "code": "a = [4, 2, -3, 2]\nk = 5",
+        "choices": [
+          "Prefix sums with a hash map",
+          "Shrinking sliding window",
+          "Sorting the array first"
+        ],
+        "answer": "Prefix sums with a hash map",
+        "values": [],
+        "guide": "Which approach keeps exact history regardless of sign?",
+        "hint": "Store how often each running total has occurred.",
+        "why": "Prefix sums work for any sign because P[j] − P[i] = k holds with negatives and zeroes."
+      },
+      {
+        "id": "arrays.windowTrap.fixedOk",
+        "prompt": "Does a fixed-width window of length k still work with negative numbers?",
+        "code": "total += a[i] - a[i - k]",
+        "choices": [
+          "Yes, width stays fixed without monotonic shrinking",
+          "No, negatives break subtraction",
+          "Only when k equals 1"
+        ],
+        "answer": "Yes, width stays fixed without monotonic shrinking",
+        "values": [],
+        "guide": "Does a fixed window decide whether to shrink based on the sum?",
+        "hint": "Every step always removes one old item and adds one new item.",
+        "why": "Fixed-width updates rely purely on position arithmetic, not monotonicity of values."
+      }
+    ]
+  },
+  {
+    "id": "arrays.prefixHash",
+    "title": "Seed the prefix map with zero",
+    "intro": "Track running prefix sums in a dict. To spot a subarray ending now with sum k, look up total − k. Seed counts with {0: 1} before the loop.",
+    "tasks": [
+      {
+        "id": "arrays.prefixHash.equation",
+        "prompt": "If P[j] - P[i] == k, which earlier prefix sum must you look up at step j?",
+        "code": "P[j] - P[i] == k",
+        "choices": [
+          "P[j] - k",
+          "P[j] + k",
+          "k - P[j]"
+        ],
+        "answer": "P[j] - k",
+        "values": [],
+        "guide": "Rearrange the equation to isolate P[i].",
+        "hint": "Subtract k and add P[i] to both sides.",
+        "why": "P[i] = P[j] − k, so look up total − k in the frequency map."
+      },
+      {
+        "id": "arrays.prefixHash.seed",
+        "prompt": "Why initialize counts = {0: 1} before the loop starts?",
+        "code": "counts = {0: 1}\ntotal = 0",
+        "choices": [
+          "Count subarrays that start at index 0",
+          "Prevent division by zero",
+          "Skip empty input arrays"
+        ],
+        "answer": "Count subarrays that start at index 0",
+        "values": [],
+        "guide": "When total equals k, what is total − k?",
+        "hint": "The prefix before index 0 has sum 0.",
+        "why": "When total == k, looking up 0 finds the seeded empty prefix once."
+      },
+      {
+        "id": "arrays.prefixHash.miss",
+        "prompt": "What goes wrong if counts starts as {} on this input?",
+        "code": "a = [3, 2, -1, 4]\nk = 5\ncounts = {}",
+        "choices": [
+          "It misses a[0:2] = [3, 2]",
+          "It raises a ZeroDivisionError",
+          "It loops forever"
+        ],
+        "answer": "It misses a[0:2] = [3, 2]",
+        "values": [],
+        "guide": "At index 1, total is 5. What does total − k equal?",
+        "hint": "Check whether 0 is in counts at index 1.",
+        "why": "Without {0: 1}, counts.get(0, 0) returns 0 and misses the prefix subarray [3, 2]."
+      },
+      {
+        "id": "arrays.prefixHash.order",
+        "prompt": "When should you query counts.get(total - k, 0) relative to updating counts[total]?",
+        "code": "ans += counts.get(total - k, 0)\ncounts[total] = counts.get(total, 0) + 1",
+        "choices": [
+          "Before, so k = 0 never counts an empty subarray",
+          "After, so single items count twice",
+          "The order never matters"
+        ],
+        "answer": "Before, so k = 0 never counts an empty subarray",
+        "values": [],
+        "guide": "If k = 0, what would total − k match if you updated first?",
+        "hint": "A prefix would match itself with length 0.",
+        "why": "Querying first ensures only strictly earlier prefixes pair with the current index."
+      }
+    ]
+  },
+  {
+    "id": "arrays.subarrayCount",
+    "title": "Count subarrays with sum k",
+    "intro": "A prefix sum can repeat several times. Adding its full frequency counts every distinct starting boundary in O(n) total time.",
+    "tasks": [
+      {
+        "id": "arrays.subarrayCount.multiplicity",
+        "prompt": "Why write ans += counts.get(total - k, 0) instead of ans += 1?",
+        "code": "ans += counts.get(total - k, 0)",
+        "choices": [
+          "Each earlier occurrence of total - k forms a distinct start",
+          "get() returns a boolean instead of a count",
+          "To ignore negative prefix sums"
+        ],
+        "answer": "Each earlier occurrence of total - k forms a distinct start",
+        "values": [],
+        "guide": "If prefix sum 2 occurred three times before now, how many subarrays end here with sum total − 2?",
+        "hint": "Each saved boundary defines its own subarray.",
+        "why": "Every earlier index with prefix total − k yields a different contiguous subarray ending at the current index."
+      },
+      {
+        "id": "arrays.subarrayCount.trace",
+        "prompt": "How many non-empty subarrays sum to k = 2?",
+        "code": "a = [2, -2, 2, 1]\nk = 2",
+        "choices": [
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Trace prefix totals: 0, 2, 0, 2, 3.",
+        "hint": "Look up total − 2 at each step.",
+        "why": "The three matching subarrays are [2] at 0, [2, -2, 2] at 0..2 and [2] at 2."
+      },
+      {
+        "id": "arrays.subarrayCount.zeroes",
+        "prompt": "How many non-empty subarrays sum to k = 0?",
+        "code": "a = [0, 0, 0]\nk = 0",
+        "choices": [
+          "3",
+          "6",
+          "1"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Every non-empty slice sums to zero.",
+        "hint": "Use n * (n + 1) // 2 for n = 3.",
+        "why": "counts hits {0: 1} → +1, +2, +3 = 6 total non-empty subarrays."
+      },
+      {
+        "id": "arrays.subarrayCount.longest",
+        "prompt": "To find the longest subarray with sum k instead of counting, what should the map store?",
+        "code": "first = {0: -1}",
+        "choices": [
+          "Only its earliest index, seeded with {0: -1}",
+          "Its frequency count, seeded with {0: 1}",
+          "Only its latest index"
+        ],
+        "answer": "Only its earliest index, seeded with {0: -1}",
+        "values": [],
+        "guide": "Which starting index maximizes j − i?",
+        "hint": "Keep the smallest i for each prefix sum.",
+        "why": "Preserving the earliest index maximizes span length, and index −1 represents the empty prefix before index 0."
+      }
+    ]
+  },
+  {
+    "id": "arrays.chooseMap",
+    "title": "Pick the right tool",
+    "intro": "Match the problem clues to the cheapest exact tool: hash map, sliding window, prefix sum + map, or opposite two pointers.",
+    "tasks": [
+      {
+        "id": "arrays.chooseMap.unsortedPair",
+        "prompt": "Find two indices summing to target in an unsorted list. Which tool fits best?",
+        "code": "a = [8, 3, 10, 1], target = 11",
+        "choices": [
+          "Hash map",
+          "Opposite two pointers",
+          "Prefix sum + map"
+        ],
+        "answer": "Hash map",
+        "values": [],
+        "guide": "Is the array sorted or asking for a contiguous subarray?",
+        "hint": "Store each value and its original index as you scan.",
+        "why": "A hash map finds the complement in O(n) average time without reordering indices."
+      },
+      {
+        "id": "arrays.chooseMap.negSubarray",
+        "prompt": "Count subarrays with sum k when values can be negative. Which tool fits best?",
+        "code": "a = [2, -1, 3, -2], k = 2",
+        "choices": [
+          "Sliding window",
+          "Prefix sum + map",
+          "Sort the list"
+        ],
+        "answer": "Prefix sum + map",
+        "values": [],
+        "guide": "Do negative values break window shrinking?",
+        "hint": "Remember exact prefix totals in a frequency dict.",
+        "why": "Prefix sums + frequencies stay exact regardless of negative numbers or zeroes."
+      },
+      {
+        "id": "arrays.chooseMap.posWindow",
+        "prompt": "Find the longest contiguous run of positive durations totaling at most k. Which tool fits best?",
+        "code": "durations = [2, 1, 3, 1, 2], k = 5",
+        "choices": [
+          "Sliding window",
+          "Hash set",
+          "Nested loops"
+        ],
+        "answer": "Sliding window",
+        "values": [],
+        "guide": "Are all durations positive and contiguous?",
+        "hint": "Expand right and shrink left in O(1) extra space.",
+        "why": "Positive contiguous ranges give monotonic sums, so a variable sliding window solves it in O(n) time and O(1) space."
+      },
+      {
+        "id": "arrays.chooseMap.sortedO1",
+        "prompt": "Check whether a sorted list has a pair summing to target using O(1) extra space.",
+        "code": "a = [1, 2, 4, 6, 9], target = 8",
+        "choices": [
+          "Hash map",
+          "Opposite two pointers",
+          "Prefix sum + map"
+        ],
+        "answer": "Opposite two pointers",
+        "values": [],
+        "guide": "Which constraint lets you drop the O(n) hash map?",
+        "hint": "Sorted order lets endpoints move inward deterministically.",
+        "why": "Opposite pointers achieve O(n) time with O(1) extra space when the input is already sorted."
+      }
+    ]
   }
 ]
