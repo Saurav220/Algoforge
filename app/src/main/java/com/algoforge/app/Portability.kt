@@ -37,6 +37,7 @@ fun restore(raw:String, lessons:List<Lesson>):Progress {
         require(boss.run in 0..100000000 && boss.stage in 0..5 && boss.misses in 0..100000000)
     }
     p.strings.validate()
+    p.linked.validate()
     require(p.linkedVerified.all { it.startsWith("model.linked.") && it in mentalModelIds })
     // Older profiles can contain Strings checks here, but never Linked Lists.
     require(p.mastery.explained.all { it in mentalModelIds && !it.startsWith("model.linked.") })
@@ -93,7 +94,9 @@ fun Progress.merge(other:Progress):Progress {
         delayedPassed=mastery.delayedPassed || other.mastery.delayedPassed
     )
     return copy(mastery=mergedMastery,strings=strings.merge(other.strings),
+        linked=linked.merge(other.linked),
         linkedVerified=linkedVerified+other.linkedVerified,
+        weaver=maxOf(weaver,other.weaver,compareBy(Boss::run,Boss::stage,Boss::misses)),
         hydra=maxOf(hydra,other.hydra,compareBy(Boss::run,Boss::stage,Boss::misses)),
         sovereign=maxOf(sovereign,other.sovereign,compareBy(Boss::run,Boss::stage,Boss::misses)),
         bard=maxOf(bard,other.bard,compareBy(Boss::run,Boss::stage,Boss::misses)),

@@ -137,7 +137,7 @@ class LinkedTrackTest {
         assertEquals(403,catalog.flatMap { it.tasks }.distinctBy { it.id }.size)
         val linked = catalog.drop(90)
         assertEquals(10,linked.size)
-        assertEquals(44,mentalModelIds.size)
+        assertEquals(10,mentalModels.count { it.chapter=="Linked Lists" })
         linked.forEachIndexed { i,lesson ->
             assertEquals("LINKED LISTS",topic(lesson))
             assertEquals(i+1,lessonNumber(lesson,catalog))

@@ -31,8 +31,8 @@ data class Mastery(
 fun Progress.explainModel(modelId:String):Progress {
     require(modelId in mentalModelIds)
     if (modelId.startsWith("model.linked.")) {
-        if (modelId in linkedVerified) return this
-        return copy(linkedVerified=linkedVerified+modelId,dates=dates+today())
+        if (modelId in verifiedModels) return this
+        return copy(linked=linked.copy(verified=linked.verified+modelId),dates=dates+today())
     }
     if (modelId.startsWith("model.strings.")) {
         if (modelId in verifiedModels) return this
@@ -252,7 +252,7 @@ val mentalModels=listOf(
         checkAnswer="The value from hi is not inspected yet",
         checkWhy="The incoming element from hi could be 0, 1 or another 2."
     )
-) + stringModels + advancedModels + linkModels
+) + stringModels + advancedModels + linkModels + advancedLinkModels
 
 val mentalModelIds = mentalModels.map { it.id }.toSet()
 

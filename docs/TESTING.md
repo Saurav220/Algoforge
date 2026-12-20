@@ -1,5 +1,19 @@
 # Verification
 
+## Advanced Linked Lists & Linked Lists Mastery
+
+Run with JDK 17, Android SDK 37 and Python 3:
+
+```powershell
+.\gradlew.bat --offline testDebugUnitTest assembleDebug lintDebug --rerun-tasks
+python tools/check_advanced_linked_lists.py
+python tools/check_linked_mastery.py
+```
+
+`AdvancedLinkedTest` checks the 110-lesson / 443-question / 54-model catalog, `recommend` continuity, immutable frames and `rows(capacity)`, edge cases, input validation, 2-round `advancedLinkSprint` coverage, 64 deterministic `Opponent.WEAVER` runs, rematch XP invariance and independent merges, and exports 30 examples to `app/build/adv-link-examples/`. `LinkedMasteryTest` verifies `progress-v14.json` compatibility, 100 rounds per `LinkMode`, 12 distinct Python blanks, restart/stale-submission safety, 5 independent Linked Lists stars, exact-millisecond 7-day retention gating, and multi-device partial merge, exporting 2,000 cases to `app/build/linked-assessment-cases.json`.
+
+`tools/linked_lists_v15.py` exercises Advanced Linked Lists on an onboarded development emulator only (`--labs`, `--weaver`, `--mastery`) and refuses WSA. For WSA upgrades, install in place with `adb -s 127.0.0.1:58526 install -r dist/AlgoForge-1.5.0-debug.apk`, confirm `firstInstallTime` and matching SHA-256, and perform read-only UI checks without submitting answers.
+
 ## Linked Lists
 
 Run the full build with JDK 17 and Android SDK 37. The Python checker reads only generated development examples under `app/build/link-examples`.

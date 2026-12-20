@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.*
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var page by rememberSaveable { mutableStateOf("") }
     var stringMode by rememberSaveable { mutableStateOf(StringMode.MIXED) }
+    var linkMode by rememberSaveable { mutableStateOf(LinkMode.MIXED) }
     var reviewLab by rememberSaveable { mutableStateOf("") }
     var chapter by rememberSaveable { mutableIntStateOf(0) }
     val chipScroll = rememberScrollState()
@@ -62,12 +63,15 @@ import androidx.compose.ui.unit.*
             when (page) {
                 "stringsTest", "stringsResults", "stringsModels" -> page="stringsHub"
                 "reviewLab" -> page="stringsResults"
+                "linkedTest", "linkedResults", "linkedModels" -> page="linkedHub"
+                "linkedReviewLab" -> page="linkedResults"
                 "" -> tab=0
                 else -> page=""
             }
         }
         fun openStrings() { page="stringsHub" }
-        fun openLinks() { chapter=9; tab=1; page="" }
+        fun openLinkedMastery() { page="linkedHub" }
+        fun openLinks() { chapter=if (p.current in AdvancedLinkTopic.byId) 10 else 9; tab=1; page="" }
         BackHandler(enabled = page != "" || tab != 0) { closePage() }
         Scaffold(
             containerColor = colors.background,
@@ -107,7 +111,7 @@ import androidx.compose.ui.unit.*
                 }
             }
         ) { insets ->
-            key(tab, page, chapter, if (page=="stringsTest") p.strings[stringMode].pending.size else 0, opponent?.let { p.encounter(it).stage } ?: 0, p.name.isBlank(), if (page == "lesson") lesson.id else "", if (page == "lesson") p.step else 0) {
+            key(tab, page, chapter, if (page=="stringsTest") p.strings[stringMode].pending.size else 0, if (page=="linkedTest") p.linked[linkMode].pending.size else 0, opponent?.let { p.encounter(it).stage } ?: 0, p.name.isBlank(), if (page == "lesson") lesson.id else "", if (page == "lesson") p.step else 0) {
                 Column(
                     Modifier
                         .fillMaxSize()
@@ -154,6 +158,28 @@ import androidx.compose.ui.unit.*
                             StringHeader("Strings models",::closePage)
                             MentalModelsView(p,save,stringsOnly=true)
                         }
+                        page == "linkedHub" -> LinkMasteryHub(p,::closePage,{ page="linkedModels" },
+                            { mode -> linkMode=mode; page="linkedTest" },
+                            { mode -> linkMode=mode; page="linkedResults" })
+                        page == "linkedTest" -> LinkSession(p,linkMode,save,::closePage) { page="linkedResults" }
+                        page == "linkedResults" -> LinkResults(p,linkMode,::closePage) { id ->
+                            reviewLab=id
+                            page="linkedReviewLab"
+                        }
+                        page == "linkedReviewLab" -> {
+                            val target=lessons.first { it.id==reviewLab }
+                            StringHeader("Targeted practice",::closePage)
+                            if (target.id in AdvancedLinkTopic.byId) AdvancedLinkLab(target,::closePage)
+                            else LinkLab(target,::closePage)
+                            SecondaryAction("Return to review",action=::closePage)
+                        }
+                        page == "linkedModels" -> {
+                            StringHeader("Linked Lists models",::closePage)
+                            MentalModelsView(p,save,linkedOnly=true)
+                        }
+                        page == "advLinkDrill" -> PatternDrill("ADVANCED LINKED LISTS","Back to Advanced",::advancedLinkSprint,{ page = "" }) { id ->
+                            start(lessons.first { it.id == id }, true)
+                        }
                         page == "linkDrill" -> PatternDrill("LINKED LISTS","Back to Linked Lists",::linkSprint,{ page = "" }) { id ->
                             start(lessons.first { it.id == id }, true)
                         }
@@ -192,7 +218,7 @@ import androidx.compose.ui.unit.*
                             Action("Back home") { page = ""; tab = 0 }
                             if (next != lesson) SecondaryAction("Next • ${next.title}") { start(next) }
                         }
-                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it }, ::openStrings, { page="arraysHub" }, ::openLinks)
+                        tab == 0 -> Home(p, lessons, next, { start(next) }, { tab = it }, ::openStrings, { page="arraysHub" }, ::openLinkedMastery)
                         tab == 1 -> {
                             Label("LEARNING PATH   /   PYTHON")
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -200,9 +226,15 @@ import androidx.compose.ui.unit.*
                                 ForgeChip(chapter in 7..8, {
                                     if (chapter !in 7..8) chapter = if (p.current in AdvancedTopic.byId) 8 else 7
                                 }, "Strings")
-                                ForgeChip(chapter == 9, ::openLinks, "Linked Lists")
+                                ForgeChip(chapter in 9..10, {
+                                    if (chapter !in 9..10) chapter = if (p.current in AdvancedLinkTopic.byId) 10 else 9
+                                }, "Linked Lists")
                             }
-                            if (chapter in 7..8) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (chapter in 9..10) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ForgeChip(chapter == 9, { chapter = 9 }, "Foundations")
+                                ForgeChip(chapter == 10, { chapter = 10 }, "Advanced")
+                                ForgeChip(false, ::openLinkedMastery, "Mastery")
+                            } else if (chapter in 7..8) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ForgeChip(chapter == 7, { chapter = 7 }, "Foundations")
                                 ForgeChip(chapter == 8, { chapter = 8 }, "Advanced")
                                 ForgeChip(false, ::openStrings, "Mastery")
@@ -214,7 +246,27 @@ import androidx.compose.ui.unit.*
                                     ForgeChip(chapter == index, { chapter = index }, title)
                                 }
                             }
-                            if (chapter == 9) {
+                            if (chapter == 10) {
+                                val advLinked = lessons.filter { it.id in AdvancedLinkTopic.byId }
+                                val completed = advLinked.count { it.id in p.completed }
+                                val recommended = p.recommend(advLinked)
+                                Heading("Advanced Linked Lists", 24)
+                                Body("Reverse sublists and k-groups, fold, partition, add digits, rotate, sort and build an LRU cache.")
+                                Label("$completed / ${advLinked.size} LESSONS COMPLETE")
+                                ForgeProgressBar(completed.toFloat() / advLinked.size, color = colors.secondary, height = 5.dp)
+                                val verb = when {
+                                    (p.positions[recommended.id] ?: 0) > 0 -> "Resume"
+                                    recommended.id in p.completed -> "Replay"
+                                    else -> "Start"
+                                }
+                                Action("$verb   •   ${recommended.title}") { start(recommended) }
+                                LabGridPanel("ADVANCED LABS", AdvancedLinkTopic.entries.map { it.tile }) { n ->
+                                    start(advLinked.first { it.id == AdvancedLinkTopic.entries[n].id }, true)
+                                }
+                                SecondaryAction("Spot the pattern   •   5 questions") { page = "advLinkDrill" }
+                                BossEntry(p, Opponent.WEAVER) { page = Opponent.WEAVER.page }
+                                Label("11–20   /   ADVANCED LINKED LISTS")
+                            } else if (chapter == 9) {
                                 val linked = lessons.filter { it.id in LinkTopic.byId }
                                 val completed = linked.count { it.id in p.completed }
                                 val recommended = p.recommend(linked)
@@ -314,6 +366,7 @@ import androidx.compose.ui.unit.*
                             }
                             lessons.forEachIndexed { i, l ->
                                 val section = when (l.id) {
+                                    in AdvancedLinkTopic.byId -> 10
                                     in LinkTopic.byId -> 9
                                     in AdvancedTopic.byId -> 8; in stringModes -> 7; in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
                                     in rangeModes -> 3; in pointerModes -> 2; in modes -> 1; else -> 0
@@ -372,9 +425,9 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab == 2 -> Arena(p, save, { page = it.page }, { page = "exam" }, { page = "delayed" }, ::openStrings)
+                        tab == 2 -> Arena(p, save, { page = it.page }, { page = "exam" }, { page = "delayed" }, ::openStrings, ::openLinkedMastery)
                         tab == 3 -> Library(p, lessons, save)
-                        else -> Profile(p, lessons, save, ::openStrings, ::openLinks)
+                        else -> Profile(p, lessons, save, ::openStrings, ::openLinks, ::openLinkedMastery)
                     }
                 }
             }
@@ -546,11 +599,16 @@ import androidx.compose.ui.unit.*
         HorizontalDivider(thickness = 1.dp, color = colors.outlineVariant)
         MasteryLink("Arrays",p.mastery.stars,arrays)
         MasteryLink("Strings",p.stringStars,strings)
-        SecondaryAction("Linked Lists   •   ${p.completed.count { it in LinkTopic.byId }} / ${LinkTopic.entries.size} lessons",action=links)
+        MasteryLink("Linked Lists",p.linkedStars,links)
         val pending=p.strings.mixed.pending.size
         when {
             p.strings.ready(retentionClock(p.strings)) -> SecondaryAction("Take Strings retention check",action=strings)
             pending>0 -> SecondaryAction("Resume Strings exam   •   $pending/10 saved",action=strings)
+        }
+        val linkPending=p.linked.mixed.pending.size
+        when {
+            p.linked.ready(linkedRetentionClock(p.linked)) -> SecondaryAction("Take Linked Lists retention check",action=links)
+            linkPending>0 -> SecondaryAction("Resume Linked Lists exam   •   $linkPending/10 saved",action=links)
         }
     }
 }
@@ -586,13 +644,17 @@ private fun MasteryLink(track:String,stars:Int,open:()->Unit) {
         IconButton(onClick = exit) { Icon(Icons.Default.Close, "Close lesson", tint = colors.onSurface) }
         Label("${topic(l)}   /   ${p.step + 1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if (l.id in LinkTopic.byId || l.id in AdvancedTopic.byId || l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
+        if (l.id in AdvancedLinkTopic.byId || l.id in LinkTopic.byId || l.id in AdvancedTopic.byId || l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
             TextButton(onClick = toggleLab) {
                 Text(if (lab) "Close lab" else "Open lab", color = colors.primary, fontWeight = FontWeight.SemiBold)
             }
         }
     }
     ForgeProgressBar((p.step + 1f) / l.tasks.size, color = colors.primary, height = 6.dp)
+    if (lab && l.id in AdvancedLinkTopic.byId) {
+        AdvancedLinkLab(l, toggleLab)
+        return
+    }
     if (lab && l.id in LinkTopic.byId) {
         LinkLab(l, toggleLab)
         return

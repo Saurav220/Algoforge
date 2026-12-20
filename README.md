@@ -1,6 +1,14 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.4 covers Arrays, Strings and Linked Lists with 100 lessons, 403 recall questions, nine mini-bosses and 44 searchable mental models. Arrays and Strings have separate mastery exams, results and seven-day checks.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.5 covers Arrays, Strings and Linked Lists with 110 lessons, 443 recall questions, ten mini-bosses and 54 searchable mental models. Arrays, Strings and Linked Lists each have separate mastery exams, results and seven-day retention checks.
+
+## Try Advanced Linked Lists & Linked Lists Mastery
+
+Open **Learn → Linked Lists → Advanced** for lessons 11–20: sublist reversal, reverse in k-groups, O(1)-space palindrome check, reorder/fold, stable partition, odd-even position grouping, reverse-digit addition, rotate right by `k % n`, top-down stable merge sort and a sentinel-bounded doubly-linked LRU cache. Each lab supports Play/Pause, Step/Back, `Your turn` link prediction, editable inputs, tricky cases and copyable Python examples.
+
+Challenge **Link Weaver** in **Arena** or **Learn → Linked Lists → Advanced** for five deterministic stages (three multiple-choice + two typed answers), targeted lab practice on misses, a trophy and a one-time 250 XP reward. Open **Arena → Linked Lists Mastery** or **Learn → Linked Lists → Mastery** to earn five independent stars (**Explain**, **Recognize**, **Exam**, **Code**, **Retain**), tracked separately from Arrays and Strings stars.
+
+[Advanced Linked Lists](docs/screenshots/linked-advanced.png) · [Predict a link](docs/screenshots/adv-link-predict.png) · [Stable partition](docs/screenshots/adv-link-partition.png) · [Link Weaver](docs/screenshots/weaver.png) · [Linked Lists Mastery](docs/screenshots/linked-mastery.png) · [Profile](docs/screenshots/profile-v15.png)
 
 ## Try Linked Lists
 

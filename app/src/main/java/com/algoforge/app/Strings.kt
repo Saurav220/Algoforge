@@ -10,6 +10,7 @@ fun topic(l: Lesson) = when {
 fun lessonNumber(l: Lesson, lessons: List<Lesson>) =
     when (l.id) {
         in LinkTopic.byId -> LinkTopic.byId.getValue(l.id).ordinal+1
+        in AdvancedLinkTopic.byId -> LinkTopic.entries.size + AdvancedLinkTopic.byId.getValue(l.id).ordinal + 1
         in stringModes -> stringModes.indexOf(l.id)+1
         in AdvancedTopic.byId -> stringModes.size + AdvancedTopic.byId.getValue(l.id).ordinal + 1
         else -> lessons.indexOf(l)+1
@@ -147,6 +148,8 @@ fun Progress.recommend(lessons: List<Lesson>): Lesson {
     fun pending(l: Lesson) = (positions[l.id] ?: 0) > 0
     val track = lessons.filter { topic(it) == topic(active) }
     val chapter = when (active.id) {
+        in AdvancedLinkTopic.byId -> track.filter { it.id in AdvancedLinkTopic.byId }
+        in LinkTopic.byId -> track.filter { it.id in LinkTopic.byId }
         in AdvancedTopic.byId -> track.filter { it.id in AdvancedTopic.byId }
         in stringModes -> track.filter { it.id in stringModes }
         else -> track

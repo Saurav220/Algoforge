@@ -29,6 +29,16 @@ import androidx.compose.ui.unit.*
             p.close()
             drawPath(p, color)
         }
+        if (opponent == Opponent.WEAVER) {
+            val indigo = if (won) glow else Color(0xff7fa6ff)
+            plate(indigo, 50, 4, 92, 26, 92, 74, 50, 96, 8, 74, 8, 26)
+            plate(ink, 50, 14, 82, 32, 82, 68, 50, 86, 18, 68, 18, 32)
+            // Interwoven diagonal link bars
+            plate(indigo, 26, 36, 38, 26, 74, 62, 62, 72)
+            plate(indigo, 74, 36, 62, 26, 26, 62, 38, 72)
+            plate(glow, 50, 40, 60, 50, 50, 60, 40, 50)
+            return@Canvas
+        }
         if (opponent == Opponent.HYDRA) {
             val jade = if (won) glow else Color(0xff52d9be)
             // Three angular heads, joined at a single tail.

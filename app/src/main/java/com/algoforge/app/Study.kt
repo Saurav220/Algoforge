@@ -26,7 +26,9 @@ data class Progress(
     val phantom: Boss = Boss(),
     val strings: StringsMastery = StringsMastery(),
     val hydra: Boss = Boss(),
-    val linkedVerified: Set<String> = emptySet()
+    val linkedVerified: Set<String> = emptySet(),
+    val weaver: Boss = Boss(),
+    val linked: LinkedMastery = LinkedMastery()
 ) {
     val step get() = positions[current] ?: 0
     val xp get() = completed.size * 45 + 250 * Opponent.entries.count { encounter(it).cleared }

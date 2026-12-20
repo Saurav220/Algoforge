@@ -1,0 +1,672 @@
+[
+  {
+    "id": "linked.sublist",
+    "title": "Reverse a sublist",
+    "intro": "Reverse nodes from 1-based position left to right in one pass. A dummy predecessor anchors the boundary, and head-insertion pulls each next node straight to the front of the span.",
+    "tasks": [
+      {
+        "id": "linked.sublist.anchor",
+        "guide": "What happens when left is 1?",
+        "prompt": "Why start prev at a dummy node before head when reversing positions left..right?",
+        "code": "dummy = Node(0, head)\nprev = dummy\nfor _ in range(left - 1):\n    prev = prev.next",
+        "values": [],
+        "choices": [
+          "So left = 1 still has a predecessor",
+          "To sort the sublist values first",
+          "To allocate a second reversed list"
+        ],
+        "answer": "So left = 1 still has a predecessor",
+        "hint": "Position 1 has no real node before it.",
+        "why": "A dummy lets head-insertion update prev.next identically whether left is 1 or deeper in the list."
+      },
+      {
+        "id": "linked.sublist.step",
+        "guide": "Which node moves to the front of the sublist on each pass?",
+        "prompt": "Given prev(1) → cur(2) → tmp(3) → 4, what is the list after one head-insertion of tmp?",
+        "code": "tmp = cur.next\ncur.next = tmp.next\ntmp.next = prev.next\nprev.next = tmp",
+        "values": [],
+        "choices": [
+          "1 → 3 → 2 → 4",
+          "1 → 2 → 4 → 3",
+          "3 → 1 → 2 → 4"
+        ],
+        "answer": "1 → 3 → 2 → 4",
+        "hint": "tmp jumps directly after prev while cur stays the tail of the reversed slice.",
+        "why": "cur detaches 3 and links to 4, then 3 points to 2 and prev points to 3."
+      },
+      {
+        "id": "linked.sublist.count",
+        "guide": "How many nodes must be pulled ahead of cur?",
+        "prompt": "When reversing positions 2 through 5 inclusive, how many head-insertions run?",
+        "code": "for _ in range(right - left):\n    ...",
+        "values": [],
+        "choices": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "3",
+        "hint": "The first node in the span stays anchored as cur.",
+        "why": "A four-node span needs right − left = 5 − 2 = 3 moves to bring positions 3, 4 and 5 to the front."
+      },
+      {
+        "id": "linked.sublist.order",
+        "guide": "What breaks if you point prev.next to tmp before setting tmp.next?",
+        "prompt": "Which line must run before prev.next = tmp?",
+        "code": "tmp = cur.next\ncur.next = tmp.next\n___\nprev.next = tmp",
+        "values": [],
+        "choices": [
+          "tmp.next = prev.next",
+          "tmp.next = cur.next",
+          "cur = tmp"
+        ],
+        "answer": "tmp.next = prev.next",
+        "hint": "You still need the current front of the sublist.",
+        "why": "prev.next holds the front of the reversed prefix. Overwriting it first loses the nodes already flipped."
+      }
+    ]
+  },
+  {
+    "id": "linked.kgroup",
+    "title": "Reverse in k-groups",
+    "intro": "Flip consecutive blocks of exactly k nodes. Confirm k nodes remain before reversing a block so a short trailing group keeps its original order.",
+    "tasks": [
+      {
+        "id": "linked.kgroup.short",
+        "guide": "Does the last group have at least k nodes?",
+        "prompt": "What is the result of reversing 1 → 2 → 3 → 4 → 5 in groups of k = 3?",
+        "code": "# reverse full groups of size 3 only\nhead = 1 → 2 → 3 → 4 → 5",
+        "values": [],
+        "choices": [
+          "3 → 2 → 1 → 4 → 5",
+          "3 → 2 → 1 → 5 → 4",
+          "5 → 4 → 3 → 2 → 1"
+        ],
+        "answer": "3 → 2 → 1 → 4 → 5",
+        "hint": "Only two nodes remain after the first block.",
+        "why": "The first three nodes reverse to 3 → 2 → 1. The tail 4 → 5 is shorter than 3, so it stays unchanged."
+      },
+      {
+        "id": "linked.kgroup.check",
+        "guide": "Should you reverse first and undo if short, or measure first?",
+        "prompt": "What does advancing kth by k hops from group_prev verify before rewiring?",
+        "code": "kth = group_prev\nfor _ in range(k):\n    kth = kth.next\n    if not kth:\n        return dummy.next",
+        "values": [],
+        "choices": [
+          "At least k nodes remain in the group",
+          "All values in the group are unique",
+          "The list has an even total length"
+        ],
+        "answer": "At least k nodes remain in the group",
+        "hint": "If kth hits None early, no link has been changed yet.",
+        "why": "Probing k steps ahead avoids reversing and reverting a short trailing remainder."
+      },
+      {
+        "id": "linked.kgroup.seed",
+        "guide": "Where should the first node of the flipped group point?",
+        "prompt": "Before reversing the nodes between group_prev and group_next, what is prev seeded to?",
+        "code": "group_next = kth.next\nprev, cur = ___, group_prev.next",
+        "values": [],
+        "choices": [
+          "group_next",
+          "None",
+          "group_prev"
+        ],
+        "answer": "group_next",
+        "hint": "The old head of the block becomes its tail and must reconnect to the next block.",
+        "why": "Seeding prev = group_next links the reversed group’s tail directly to the untouched remainder in one step."
+      },
+      {
+        "id": "linked.kgroup.advance",
+        "guide": "After linking group_prev.next = kth, which node precedes the next group?",
+        "prompt": "Which assignment moves group_prev to the predecessor of the next block?",
+        "code": "old_head = group_prev.next\ngroup_prev.next = kth\ngroup_prev = ___",
+        "values": [],
+        "choices": [
+          "old_head",
+          "kth",
+          "group_next"
+        ],
+        "answer": "old_head",
+        "hint": "Which node ended up last in the just-reversed group?",
+        "why": "Reversal sends old_head to the end of its block, right before group_next."
+      }
+    ]
+  },
+  {
+    "id": "linked.palindrome",
+    "title": "Palindrome linked list",
+    "intro": "Test whether a chain reads the same forwards and backwards in O(1) extra space. Stop slow at the first middle, reverse the second half and compare both halves node by node.",
+    "tasks": [
+      {
+        "id": "linked.palindrome.guard",
+        "guide": "Compare two-node lists under both runner guards.",
+        "prompt": "Why use while fast.next and fast.next.next when splitting a list for a palindrome check?",
+        "code": "slow = fast = head\nwhile fast.next and fast.next.next:\n    slow = slow.next\n    fast = fast.next.next",
+        "values": [],
+        "choices": [
+          "slow stops at the end of the first half",
+          "fast skips the first node completely",
+          "It reverses the first half automatically"
+        ],
+        "answer": "slow stops at the end of the first half",
+        "hint": "On 1 → 2 → 3 → 4, slow lands on 2.",
+        "why": "Stopping at the first middle puts slow.next at the exact start of the second half for both even and odd lengths."
+      },
+      {
+        "id": "linked.palindrome.odd",
+        "guide": "On 1 → 2 → 3 → 2 → 1, which node sits alone in the middle?",
+        "prompt": "After reversing slow.next on an odd-length list, which half stops the comparison loop?",
+        "code": "left, right = head, second\nwhile right:\n    if left.val != right.val:\n        return False\n    left, right = left.next, right.next",
+        "values": [],
+        "choices": [
+          "right reaches None first",
+          "left reaches None first",
+          "Both compare the middle twice"
+        ],
+        "answer": "right reaches None first",
+        "hint": "For 5 nodes, slow is at index 2 so slow.next holds 2 nodes.",
+        "why": "The second half never exceeds the first half’s length, so looping while right avoids comparing the lone center node."
+      },
+      {
+        "id": "linked.palindrome.space",
+        "guide": "What does copying values into a Python list cost?",
+        "prompt": "What extra space does reversing the second half in place use?",
+        "code": "second = reverse(slow.next)\n# compare left and second",
+        "values": [],
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n / 2)"
+        ],
+        "answer": "O(1)",
+        "hint": "Only a fixed number of pointer variables are needed.",
+        "why": "Flipping links inside the second half reuses the existing nodes and needs only constant extra memory."
+      },
+      {
+        "id": "linked.palindrome.restore",
+        "guide": "What happens if callers keep using head after your check?",
+        "prompt": "How can you leave the input list unchanged after checking it?",
+        "code": "ok = compare(head, second)\n___\nreturn ok",
+        "values": [],
+        "choices": [
+          "slow.next = reverse(second)",
+          "head.next = second",
+          "slow = None"
+        ],
+        "answer": "slow.next = reverse(second)",
+        "hint": "Reversing a reversed chain restores its original links.",
+        "why": "Reversing second back and reattaching it to slow.next preserves the caller’s list in O(n) time and O(1) space."
+      }
+    ]
+  },
+  {
+    "id": "linked.reorder",
+    "title": "Reorder and fold a list",
+    "intro": "Fold L0 → L1 → … → Ln into L0 → Ln → L1 → Ln−1 in place. Combine three core skills: find the first middle, cut and reverse the tail, then interleave alternating nodes.",
+    "tasks": [
+      {
+        "id": "linked.reorder.cut",
+        "guide": "What happens during interleaving if the first half still points to the tail?",
+        "prompt": "Why set slow.next = None right after extracting second = slow.next?",
+        "code": "second = reverse(slow.next)\nslow.next = None",
+        "values": [],
+        "choices": [
+          "To prevent a cycle after interleaving",
+          "To delete the middle node’s value",
+          "To sort the second half"
+        ],
+        "answer": "To prevent a cycle after interleaving",
+        "hint": "Two separate chains must end cleanly at None.",
+        "why": "Without cutting the bridge, the end of the first half still references a node now woven earlier into the list."
+      },
+      {
+        "id": "linked.reorder.output",
+        "guide": "Alternate from 1 → 2 → 3 and 5 → 4.",
+        "prompt": "What is the folded order of 1 → 2 → 3 → 4 → 5?",
+        "code": "first  = 1 → 2 → 3\nsecond = 5 → 4",
+        "values": [],
+        "choices": [
+          "1 → 5 → 2 → 4 → 3",
+          "1 → 4 → 2 → 5 → 3",
+          "5 → 1 → 4 → 2 → 3"
+        ],
+        "answer": "1 → 5 → 2 → 4 → 3",
+        "hint": "Always start with the front of the first half.",
+        "why": "Weaving 1, 5, 2, 4 leaves the lone tail node 3 at the end."
+      },
+      {
+        "id": "linked.reorder.save",
+        "guide": "Which two links are overwritten in every weave iteration?",
+        "prompt": "Before rewiring a.next = b and b.next = t1, what must you save?",
+        "code": "t1, t2 = ___\na.next = b\nb.next = t1\na, b = t1, t2",
+        "values": [],
+        "choices": [
+          "a.next, b.next",
+          "a.val, b.val",
+          "a, b"
+        ],
+        "answer": "a.next, b.next",
+        "hint": "Both lists lose their outgoing front edge during the stitch.",
+        "why": "Saving t1 = a.next and t2 = b.next preserves the remaining nodes of both halves."
+      },
+      {
+        "id": "linked.reorder.loop",
+        "guide": "Which half is always shorter or equal in length?",
+        "prompt": "When interleaving first and reversed second, why is while b sufficient?",
+        "code": "a, b = head, second\nwhile b:\n    t1, t2 = a.next, b.next\n    a.next, b.next = b, t1\n    a, b = t1, t2",
+        "values": [],
+        "choices": [
+          "second never has more nodes than first",
+          "first always becomes empty first",
+          "The loop stops before the last pair"
+        ],
+        "answer": "second never has more nodes than first",
+        "hint": "Splitting at the first middle puts any odd node in first.",
+        "why": "When b runs out, any remaining node in first is already attached after the last stitched b node."
+      }
+    ]
+  },
+  {
+    "id": "linked.partition",
+    "title": "Stable partition",
+    "intro": "Move all nodes strictly less than x before nodes greater than or equal to x while preserving each group’s relative order. Build two dummy chains, join them and close the high tail.",
+    "tasks": [
+      {
+        "id": "linked.partition.cycle",
+        "guide": "Look at the last node placed in the high chain.",
+        "prompt": "Why is high.next = None mandatory before connecting low.next = high_dummy.next?",
+        "code": "low.next = high_dummy.next\nhigh.next = None",
+        "values": [],
+        "choices": [
+          "Its old next may still point into the low chain",
+          "Python forbids returning a list with length > 2",
+          "low_dummy would otherwise stay in the output"
+        ],
+        "answer": "Its old next may still point into the low chain",
+        "hint": "Suppose input is 4 → 1 with pivot x = 3.",
+        "why": "Node 4 originally pointed to 1. After placing 1 in low and joining low to 4, leaving 4.next intact creates 1 → 4 → 1."
+      },
+      {
+        "id": "linked.partition.order",
+        "guide": "Does a pivot node equal to x go into low or high?",
+        "prompt": "With pivot x = 3, what does stable partition produce for 3 → 1 → 4 → 2?",
+        "code": "if cur.val < x:\n    low.next = cur\n    low = low.next\nelse:\n    high.next = cur\n    high = high.next",
+        "values": [],
+        "choices": [
+          "1 → 2 → 3 → 4",
+          "1 → 3 → 2 → 4",
+          "2 → 1 → 3 → 4"
+        ],
+        "answer": "1 → 2 → 3 → 4",
+        "hint": "3 is not strictly less than 3, so it joins high before 4.",
+        "why": "Low preserves 1 → 2 and high preserves 3 → 4. Joining them gives 1 → 2 → 3 → 4."
+      },
+      {
+        "id": "linked.partition.empty",
+        "guide": "What if every node is >= x?",
+        "prompt": "When the low chain stays empty, what does low_dummy.next return after low.next = high_dummy.next?",
+        "code": "low_dummy = low = Node(0)\n# no node added to low\nlow.next = high_dummy.next\nreturn low_dummy.next",
+        "values": [],
+        "choices": [
+          "The head of the high chain",
+          "None",
+          "high_dummy"
+        ],
+        "answer": "The head of the high chain",
+        "hint": "low still points to low_dummy.",
+        "why": "When nothing entered low, low is low_dummy, so low.next = high_dummy.next points straight at the first high node."
+      },
+      {
+        "id": "linked.partition.copy",
+        "guide": "Do you allocate a new Node for each input element?",
+        "prompt": "How many new Node objects does the two-chain partition create?",
+        "code": "low_dummy = Node(0)\nhigh_dummy = Node(0)",
+        "values": [],
+        "choices": [
+          "2 dummy nodes",
+          "n nodes",
+          "n + 2 nodes"
+        ],
+        "answer": "2 dummy nodes",
+        "hint": "Every original node is relinked in place.",
+        "why": "Only the two sentinel heads are allocated, giving O(1) extra space."
+      }
+    ]
+  },
+  {
+    "id": "linked.oddeven",
+    "title": "Odd-even positions",
+    "intro": "Group all 1st, 3rd, 5th… nodes before all 2nd, 4th, 6th… nodes in place. This splits by position parity, never by whether the node’s value is odd or even.",
+    "tasks": [
+      {
+        "id": "linked.oddeven.parity",
+        "guide": "Read the numbers as positions 1, 2, 3, 4, 5.",
+        "prompt": "What does odd-even position grouping return for 2 → 7 → 8 → 3 → 4?",
+        "code": "# 1st=2, 2nd=7, 3rd=8, 4th=3, 5th=4",
+        "values": [],
+        "choices": [
+          "2 → 8 → 4 → 7 → 3",
+          "7 → 3 → 2 → 8 → 4",
+          "2 → 4 → 8 → 3 → 7"
+        ],
+        "answer": "2 → 8 → 4 → 7 → 3",
+        "hint": "Values 2, 8 and 4 sit at positions 1, 3 and 5.",
+        "why": "Even though 2, 8 and 4 are even numbers, they occupy odd positions, so they stay first in order."
+      },
+      {
+        "id": "linked.oddeven.guard",
+        "guide": "Why is checking only even enough inside the loop?",
+        "prompt": "What loop condition prevents AttributeError on both even.next and even.next.next?",
+        "code": "odd, even = head, head.next\neven_head = even\nwhile ___:\n    odd.next = even.next\n    odd = odd.next\n    even.next = odd.next\n    even = even.next",
+        "values": [],
+        "choices": [
+          "even and even.next",
+          "odd and odd.next",
+          "odd.next is None"
+        ],
+        "answer": "even and even.next",
+        "hint": "even leads odd by one node.",
+        "why": "Because even is ahead of odd, verifying even and even.next guarantees even.next exists and odd.next is safe to read."
+      },
+      {
+        "id": "linked.oddeven.stitch",
+        "guide": "Which variable saved the start of the even chain before the loop?",
+        "prompt": "After the loop finishes, which line connects the two chains?",
+        "code": "odd.next = ___\nreturn head",
+        "values": [],
+        "choices": [
+          "even_head",
+          "even",
+          "head.next"
+        ],
+        "answer": "even_head",
+        "hint": "even moved to the tail during the loop.",
+        "why": "Saving even_head before advancing lets odd.next attach the entire even-position chain in one assignment."
+      },
+      {
+        "id": "linked.oddeven.short",
+        "guide": "Trace a 2-node list A → B.",
+        "prompt": "For A → B → None, how many times does the while even and even.next loop run?",
+        "code": "odd, even = A, B",
+        "values": [],
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "0",
+        "hint": "What is B.next?",
+        "why": "B.next is None, so the loop skips straight to A.next = B and leaves A → B unchanged."
+      }
+    ]
+  },
+  {
+    "id": "linked.add",
+    "title": "Add two digit lists",
+    "intro": "Add numbers stored in reverse digit order (ones place at the head). Keep looping while either list or a leftover carry remains so overflow digits are never dropped.",
+    "tasks": [
+      {
+        "id": "linked.add.order",
+        "guide": "The head is the ones place.",
+        "prompt": "Which integer does 2 → 4 → 3 represent when digits are stored in reverse order?",
+        "code": "# head = ones place",
+        "values": [],
+        "choices": [
+          "342",
+          "243",
+          "432"
+        ],
+        "answer": "342",
+        "hint": "Read from tail back to head.",
+        "why": "2 is the ones digit, 4 is tens and 3 is hundreds, forming 342."
+      },
+      {
+        "id": "linked.add.carry",
+        "guide": "Check 9 → 9 plus 1.",
+        "prompt": "Why must the loop condition be while a or b or carry?",
+        "code": "while a or b or carry:\n    total = (a.val if a else 0) + (b.val if b else 0) + carry\n    carry, digit = divmod(total, 10)",
+        "values": [],
+        "choices": [
+          "A final carry creates one more output node",
+          "It prevents integer overflow in Python",
+          "It skips leading zero nodes"
+        ],
+        "answer": "A final carry creates one more output node",
+        "hint": "99 + 1 needs three digits: 0 → 0 → 1.",
+        "why": "When both input chains finish with carry = 1, dropping carry from the guard loses the most significant digit."
+      },
+      {
+        "id": "linked.add.divmod",
+        "guide": "Split total = 15 into carry and node digit.",
+        "prompt": "With total = 15, what do carry, digit = divmod(15, 10) assign?",
+        "code": "carry, digit = divmod(total, 10)",
+        "values": [],
+        "choices": [
+          "carry = 1, digit = 5",
+          "carry = 5, digit = 1",
+          "carry = 1, digit = 10"
+        ],
+        "answer": "carry = 1, digit = 5",
+        "hint": "divmod returns quotient first, remainder second.",
+        "why": "15 // 10 = 1 carries to the next place and 15 % 10 = 5 stays in the current node."
+      },
+      {
+        "id": "linked.add.unequal",
+        "guide": "What value contributes when one list ends early?",
+        "prompt": "When computing 5 + 3 → 2 (5 + 23), what is the output chain?",
+        "code": "a = 5\nb = 3 → 2",
+        "values": [],
+        "choices": [
+          "8 → 2",
+          "8 → 7",
+          "2 → 8"
+        ],
+        "answer": "8 → 2",
+        "hint": "Treat the exhausted list as 0 at the tens place.",
+        "why": "Ones place: 5 + 3 = 8. Tens place: 0 + 2 = 2. Result: 8 → 2 (28)."
+      }
+    ]
+  },
+  {
+    "id": "linked.rotate",
+    "title": "Rotate list right",
+    "intro": "Shift every node right by k places in O(n) time. Measure the length once, reduce k modulo n, temporarily close the ring and break just before the new head.",
+    "tasks": [
+      {
+        "id": "linked.rotate.mod",
+        "guide": "Every n right rotations return the original list.",
+        "prompt": "Rotating 1 → 2 → 3 right by k = 5 produces the same list as rotating by:",
+        "code": "k = k % n",
+        "values": [],
+        "choices": [
+          "2",
+          "1",
+          "0"
+        ],
+        "answer": "2",
+        "hint": "Compute 5 % 3.",
+        "why": "3 full shifts restore the chain, leaving 5 % 3 = 2 effective right shifts (result: 2 → 3 → 1)."
+      },
+      {
+        "id": "linked.rotate.break",
+        "guide": "Moving k nodes from the end to the front leaves n − k nodes before them.",
+        "prompt": "On a closed ring of length n, which node is the new tail after rotating right by k (0 < k < n)?",
+        "code": "tail.next = head\nsteps = n - k - 1\nnew_tail = head\nfor _ in range(steps):\n    new_tail = new_tail.next",
+        "values": [],
+        "choices": [
+          "The node at zero-based index n − k − 1",
+          "The node at zero-based index k",
+          "The original tail"
+        ],
+        "answer": "The node at zero-based index n − k − 1",
+        "hint": "The new head sits immediately after the new tail at index n − k.",
+        "why": "Breaking the ring after index n − k − 1 makes index n − k the new head, bringing the last k nodes to the front."
+      },
+      {
+        "id": "linked.rotate.zero",
+        "guide": "Do you need to rewire anything when k % n == 0?",
+        "prompt": "Which guard avoids unnecessary work and returns head safely?",
+        "code": "if not head or not head.next or k == 0:\n    return head\n...\nk %= n\nif k == 0:\n    return head",
+        "values": [],
+        "choices": [
+          "k == 0 after taking k %= n",
+          "n == 2",
+          "k > n"
+        ],
+        "answer": "k == 0 after taking k %= n",
+        "hint": "When k is a multiple of n, no link changes.",
+        "why": "Returning early when k % n == 0 avoids closing and immediately re-breaking the ring."
+      },
+      {
+        "id": "linked.rotate.open",
+        "guide": "Remember to open the temporary circle.",
+        "prompt": "Once new_tail is located on the ring, which two lines restore an acyclic rotated list?",
+        "code": "___\n___\nreturn new_head",
+        "values": [],
+        "choices": [
+          "new_head = new_tail.next; new_tail.next = None",
+          "new_tail.next = None; new_head = new_tail.next",
+          "head.next = None; new_head = tail"
+        ],
+        "answer": "new_head = new_tail.next; new_tail.next = None",
+        "hint": "Save the new head before breaking the outgoing edge.",
+        "why": "Breaking new_tail.next first would discard the reference to new_head."
+      }
+    ]
+  },
+  {
+    "id": "linked.sort",
+    "title": "Merge sort on lists",
+    "intro": "Sort a linked list in O(n log n) time without random access. Split at the first middle, recursively sort both halves and merge them stably in linear time.",
+    "tasks": [
+      {
+        "id": "linked.sort.base",
+        "guide": "What happens if you split a 2-node list using the second middle?",
+        "prompt": "Why must merge sort split a 2-node list into lengths 1 and 1 instead of 2 and 0?",
+        "code": "slow, fast = head, head.next\nwhile fast and fast.next:\n    slow = slow.next\n    fast = fast.next.next",
+        "values": [],
+        "choices": [
+          "A 2/0 split causes infinite recursion",
+          "Lists of length 1 cannot be merged",
+          "The second node would be skipped"
+        ],
+        "answer": "A 2/0 split causes infinite recursion",
+        "hint": "Starting fast at head.next lands slow on index 0.",
+        "why": "Each recursive call must strictly shrink the list. Splitting 2 nodes into 1 and 1 guarantees termination."
+      },
+      {
+        "id": "linked.sort.stable",
+        "guide": "Two equal keys appear in left and right halves.",
+        "prompt": "Which comparison preserves the original relative order of equal values?",
+        "code": "if ___:\n    tail.next = left\n    left = left.next\nelse:\n    tail.next = right\n    right = right.next",
+        "values": [],
+        "choices": [
+          "left.val <= right.val",
+          "left.val < right.val",
+          "left is right"
+        ],
+        "answer": "left.val <= right.val",
+        "hint": "Every node in left appeared before every node in right.",
+        "why": "Taking from left on ties keeps earlier equal nodes ahead of later ones."
+      },
+      {
+        "id": "linked.sort.time",
+        "guide": "How many halving levels, and how much merge work per level?",
+        "prompt": "What is the worst-case time complexity of top-down merge sort on a linked list?",
+        "code": "# split at mid, sort left & right, merge",
+        "values": [],
+        "choices": [
+          "O(n log n)",
+          "O(n²)",
+          "O(n)"
+        ],
+        "answer": "O(n log n)",
+        "hint": "Every level splits and merges n nodes in total.",
+        "why": "Halving produces log n levels and each level scans O(n) nodes across its merges."
+      },
+      {
+        "id": "linked.sort.why",
+        "guide": "Compare random access cost against relinking.",
+        "prompt": "Why is merge sort preferred over array-style heapsort or index quicksort for singly-linked lists?",
+        "code": "# no O(1) a[i] indexing on Node chains",
+        "values": [],
+        "choices": [
+          "Sequential splits and relinks need no indexing",
+          "Merge sort always uses zero recursion stack",
+          "Linked lists cannot hold duplicate values"
+        ],
+        "answer": "Sequential splits and relinks need no indexing",
+        "hint": "Splitting uses runners; merging only redirects next pointers.",
+        "why": "Merge sort walks sequentially and relinks nodes in O(1) extra heap space per merge, matching linked-list strengths."
+      }
+    ]
+  },
+  {
+    "id": "linked.lru",
+    "title": "Doubly-linked LRU cache",
+    "intro": "Combine a hash map with a doubly-linked list to support O(1) lookup, promotion and eviction. Dummy head and tail sentinels keep the most-recent and least-recent edges clean.",
+    "tasks": [
+      {
+        "id": "linked.lru.pair",
+        "guide": "What does each data structure do in O(1)?",
+        "prompt": "Why does an LRU cache need both a hash map and a doubly-linked list?",
+        "code": "self.map = {}  # key -> Node\n# head <-> MRU ... LRU <-> tail",
+        "values": [],
+        "choices": [
+          "Map finds a node in O(1); DLL unlinks/promotes in O(1)",
+          "Map stores recency; DLL sorts keys alphabetically",
+          "Only doubly-linked lists allow integer keys"
+        ],
+        "answer": "Map finds a node in O(1); DLL unlinks/promotes in O(1)",
+        "hint": "A singly-linked list cannot unlink a middle node without its predecessor.",
+        "why": "Direct lookup plus prev/next links lets both get and put remove and reinsert any node in constant time."
+      },
+      {
+        "id": "linked.lru.evict",
+        "guide": "Trace capacity = 2 on accesses 1, 2, 1, 3.",
+        "prompt": "With capacity 2, accessing keys 1, 2, 1, 3 evicts which key?",
+        "code": "# head <-> MRU ... LRU <-> tail\naccess = [1, 2, 1, 3]",
+        "values": [],
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "The second access to 1 moves it ahead of 2.",
+        "why": "After touching 1 again, 2 becomes the least recently used entry, so inserting 3 evicts 2."
+      },
+      {
+        "id": "linked.lru.unlink",
+        "guide": "To splice out node, stitch its two neighbors directly.",
+        "prompt": "Which two lines unlink an interior doubly-linked node?",
+        "code": "___\n___",
+        "values": [],
+        "choices": [
+          "node.prev.next = node.next; node.next.prev = node.prev",
+          "node.prev = node.next; node.next = node.prev",
+          "node.prev.next = None; node.next.prev = None"
+        ],
+        "answer": "node.prev.next = node.next; node.next.prev = node.prev",
+        "hint": "Sentinels guarantee both node.prev and node.next exist.",
+        "why": "Pointing the predecessor forward and the successor backward bypasses node completely in O(1)."
+      },
+      {
+        "id": "linked.lru.sentinel",
+        "guide": "What edge cases disappear with dummy head and tail?",
+        "prompt": "Why wire empty sentinels head ↔ tail in __init__?",
+        "code": "self.head, self.tail = Node(0, 0), Node(0, 0)\nself.head.next = self.tail\nself.tail.prev = self.head",
+        "values": [],
+        "choices": [
+          "Every real node always has non-None prev and next",
+          "They double the cache capacity for free",
+          "They store the two most recent keys"
+        ],
+        "answer": "Every real node always has non-None prev and next",
+        "hint": "Unlinking the only real node touches only head and tail.",
+        "why": "Permanent sentinels eliminate special-case None checks when inserting, promoting or evicting."
+      }
+    ]
+  }
+]

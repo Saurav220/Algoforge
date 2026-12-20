@@ -12,7 +12,7 @@ class MasteryTest {
     @Test fun mentalModelsCoverAllTracksAndHaveValidChecks() {
         assertTrue(mentalModels.size>=14)
         assertEquals(mentalModels.size,mentalModels.distinctBy { it.id }.size)
-        val expectedChapters=setOf("Basics","Traversal","Pointers","Ranges","Maps","Search","Patterns","Strings","Advanced Strings","Linked Lists")
+        val expectedChapters=setOf("Basics","Traversal","Pointers","Ranges","Maps","Search","Patterns","Strings","Advanced Strings","Linked Lists","Advanced Linked Lists")
         assertEquals(expectedChapters,mentalModels.map { it.chapter }.toSet())
         mentalModels.forEach { m ->
             assertTrue(m.title.isNotBlank() && m.cue.isNotBlank() && m.assumption.isNotBlank())

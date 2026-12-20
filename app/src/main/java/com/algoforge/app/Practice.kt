@@ -114,7 +114,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     }
 }
 
-@Composable fun Arena(p: Progress, save: (Progress) -> Unit, battle: (Opponent) -> Unit, onStartExam: () -> Unit = {}, onStartDelayed: () -> Unit = {}, strings: () -> Unit) {
+@Composable fun Arena(p: Progress, save: (Progress) -> Unit, battle: (Opponent) -> Unit, onStartExam: () -> Unit = {}, onStartDelayed: () -> Unit = {}, strings: () -> Unit, linked: () -> Unit) {
     var section by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxWidth()) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -125,6 +125,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
             ForgeChip(section == 1, { section = 1 }, "Arrays Mastery", Modifier.weight(1f))
             ForgeChip(false, strings, "Strings Mastery", Modifier.weight(1f))
         }
+        ForgeChip(false, linked, "Linked Lists Mastery", Modifier.fillMaxWidth())
     }
     if (section == 1) {
         MasteryHub(p, onStartExam, onStartDelayed)
@@ -135,7 +136,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
         Panel {
             Label("BATTLE GUIDE")
             Heading("Prepare for battle", 20)
-            Body("Train for Chain Hydra in Linked Lists. Try the Reverse and Cycle entry labs, then test yourself with Spot the pattern.")
+            Body("Train for Link Weaver in Linked Lists → Advanced. Try Sublist reverse, Partition and LRU cache, then test yourself with Spot the pattern.")
             Body("For every boss, a miss opens a practice link to the matching skill. You can retry the stage without losing progress.")
         }
         return
@@ -191,7 +192,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
     Label("Rounds solved • ${p.best}", colors.onSurfaceVariant)
 }
 
-@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit, strings:()->Unit, links:()->Unit) {
+@Composable fun Profile(p: Progress, lessons: List<Lesson>, save: (Progress) -> Unit, strings:()->Unit, links:()->Unit, linkedMastery:()->Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(
             Modifier
@@ -239,13 +240,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
         Body("Stars are tracked separately and never inferred from lesson XP.")
     }
     StringsSummary(p,strings)
-    Panel(accent = colors.secondary) {
-        Label("LINKED LISTS")
-        MetricRow("Lessons complete","${p.completed.count { it in LinkTopic.byId }} / ${LinkTopic.entries.size}")
-        MetricRow("Verified models","${p.linkedVerified.size} / ${linkModels.size}")
-        MetricRow("Chain Hydra",if (p.hydra.cleared) "Defeated" else "${p.hydra.stage} / 5 stages")
-        SecondaryAction("Practise Linked Lists",action=links)
-    }
+    LinkedSummary(p,linkedMastery,links)
     val clearedBosses = Opponent.entries.filter { p.encounter(it).cleared }
     if (clearedBosses.isNotEmpty()) {
         Label("TROPHIES   /   ${clearedBosses.size} OF ${Opponent.entries.size}", colors.tertiary)

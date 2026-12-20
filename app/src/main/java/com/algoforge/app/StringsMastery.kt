@@ -104,7 +104,7 @@ data class StringsMastery(
 
 // v1.2 stored every checked model in the original shared set. Preserve those
 // IDs and stars while routing new Strings evidence to its own track.
-internal val Progress.verifiedModels get() = mastery.explained + strings.verified + linkedVerified
+internal val Progress.verifiedModels get() = mastery.explained + strings.verified + linkedVerified + linked.verified
 internal val Progress.stringExplained get() = verifiedModels.filter { it.startsWith("model.strings.") }
 internal val Progress.stringEvidence get() = listOf(
     stringExplained.size >= 5, strings.patterns.perfect >= 3, strings.passed,

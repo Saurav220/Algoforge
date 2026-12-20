@@ -1,5 +1,11 @@
 # AlgoForge content
 
+## Advanced Linked Lists & Linked Lists Mastery
+
+Keep `advanced_linked_lists.json` in `AdvancedLinkTopic` order (`sublist`, `kgroup`, `palindrome`, `reorder`, `partition`, `oddeven`, `add`, `rotate`, `sort`, `lru`). Each `linked.<skill>` ID connects its lesson, lab, practice link, `model.linked.<skill>` mental model (`chapter = "Advanced Linked Lists"`) and mastery exam references. Never assign node IDs `>= 18` because `DUMMY = -1` renders as `"S"`.
+
+Keep Linked Lists Mastery prompts separate from lesson questions, mental-model checks and boss decks. Mixed exam prompts must not leak chapter or algorithm names before submission. Preserve deterministic generators (`LinkExamBank.kt`, `LinkRecognition.kt`, `LinkRetention.kt`) and `Weaver.kt` for saved run/stage compatibility. Run `AdvancedLinkedTest`, `LinkedMasteryTest`, `tools/check_advanced_linked_lists.py` and `tools/check_linked_mastery.py` after content changes.
+
 ## Linked Lists
 
 Keep `linked_lists.json` in `LinkTopic` order. The permanent `linked.<skill>` key connects each lesson, lab, practice link and `model.linked.<skill>` reference card. Write standalone questions because a learner may see them later in Library. Letters name objects. Two nodes with the same number may be distinct.

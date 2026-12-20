@@ -266,10 +266,14 @@ internal fun formatCountdown(ms: Long): String {
     Body("Independent mode: chapter tags and hints are hidden until you finish.")
 }
 
-@Composable fun MentalModelsView(p: Progress, save: (Progress) -> Unit, stringsOnly: Boolean = false) {
+@Composable fun MentalModelsView(p: Progress, save: (Progress) -> Unit, stringsOnly: Boolean = false, linkedOnly: Boolean = false) {
     var query by rememberSaveable { mutableStateOf("") }
-    val filtered = remember(query,stringsOnly) {
-        val catalog=if (stringsOnly) mentalModels.filter { it.id.startsWith("model.strings.") } else mentalModels
+    val filtered = remember(query,stringsOnly,linkedOnly) {
+        val catalog=when {
+            stringsOnly -> mentalModels.filter { it.id.startsWith("model.strings.") }
+            linkedOnly -> mentalModels.filter { it.id.startsWith("model.linked.") }
+            else -> mentalModels
+        }
         val q = query.trim().lowercase()
         if (q.isEmpty()) catalog
         else catalog.filter {
@@ -286,9 +290,12 @@ internal fun formatCountdown(ms: Long): String {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Label(
-            if (stringsOnly) "STRINGS   ${p.stringExplained.size} / 20   •   VERIFY 5 FOR A STAR"
-            else "VERIFIED   ${p.verifiedModels.size} / ${mentalModels.size}   •   LINKED LISTS   ${p.linkedVerified.size} / ${linkModels.size}",
-            if (stringsOnly && p.stringExplained.size >= 5) colors.tertiary else colors.secondary
+            when {
+                stringsOnly -> "STRINGS   ${p.stringExplained.size} / 20   •   VERIFY 5 FOR A STAR"
+                linkedOnly -> "LINKED LISTS   ${p.linkedExplained.size} / 20   •   VERIFY 5 FOR A STAR"
+                else -> "VERIFIED   ${p.verifiedModels.size} / ${mentalModels.size}   •   LINKED LISTS   ${p.linkedExplained.size} / 20"
+            },
+            if ((stringsOnly && p.stringExplained.size >= 5) || (linkedOnly && p.linkedExplained.size >= 5)) colors.tertiary else colors.secondary
         )
     }
     OutlinedTextField(

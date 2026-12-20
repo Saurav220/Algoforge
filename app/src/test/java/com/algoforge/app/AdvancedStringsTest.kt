@@ -18,7 +18,7 @@ class AdvancedStringsTest {
         assertEquals(90, lessons.distinctBy { it.id }.size)
         assertEquals(363, lessons.flatMap { it.tasks }.distinctBy { it.id }.size)
         assertEquals(AdvancedTopic.entries.map { it.id }, advanced.map { it.id })
-        assertEquals(34, mentalModels.count { it.chapter != "Linked Lists" })
+        assertEquals(34, mentalModels.count { it.chapter != "Linked Lists" && it.chapter != "Advanced Linked Lists" })
         advanced.forEachIndexed { i,l ->
             assertEquals("STRINGS",topic(l))
             assertEquals(i+11,lessonNumber(l,lessons))
