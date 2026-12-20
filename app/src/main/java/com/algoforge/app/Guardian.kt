@@ -29,6 +29,17 @@ import androidx.compose.ui.platform.LocalFocusManager
             p.close()
             drawPath(p,color)
         }
+        if(opponent==Opponent.SOVEREIGN) {
+            val sapphire=if(won)glow else Color(0xff5b9cff)
+            plate(sapphire,10,24,30,36,50,10,70,36,90,24,84,82,50,96,16,82)
+            plate(ink,22,40,34,47,50,24,66,47,78,40,73,74,50,84,27,74)
+            plate(sapphire,31,46,42,46,42,57,31,57)
+            plate(sapphire,58,46,69,46,69,57,58,57)
+            plate(sapphire,44,33,56,33,56,44,44,44)
+            plate(sapphire,44,60,56,60,56,71,44,71)
+            plate(glow,50,45,57,52,50,59,43,52)
+            return@Canvas
+        }
         if(opponent==Opponent.BREAKER) {
             val gold=if(won)glow else Color(0xfff5c542)
             plate(gold,50,2,96,50,50,98,4,50)

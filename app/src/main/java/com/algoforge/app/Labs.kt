@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 @Composable fun Lab(id:String) {
     when(id) {
         in modes -> LoopLab(id)
+        in patternModes -> PatternLab(id)
         in searchModes -> SearchLab(id)
         in mapModes -> MapLab(id)
         in rangeModes -> RangeLab(id)

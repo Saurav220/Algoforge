@@ -80,7 +80,7 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     if(!pilot) {
         Opponent.entries.reversed().forEach { opponent -> BossEntry(p,opponent){battle(opponent)} }
         Heading("Prepare for battle",20)
-        Body("Train for the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
+        Body("Train for the Sovereign in Patterns, the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
         return
     }
     var round by remember { mutableStateOf(PairRound.generate()) }
@@ -153,6 +153,12 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             GuardianBadge(true,Opponent.BREAKER)
             Column { Label("FIRST VICTORY  •  250 XP");Heading("Bound Breaker",18) }
+        }
+    }
+    if(p.sovereign.cleared) Panel {
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            GuardianBadge(true,Opponent.SOVEREIGN)
+            Column { Label("FIRST VICTORY  •  250 XP");Heading("Matrix Sovereign",18) }
         }
     }
     Heading("Theme",20)

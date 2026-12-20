@@ -1,6 +1,6 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.8 has 60 lessons with 243 questions across Basics, Traversal, Pointers, Ranges, Maps and Search. Arena includes Bound Breaker, Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.9 completes the 70-lesson Arrays path with 283 questions across Basics, Traversal, Pointers, Ranges, Maps, Search and Patterns. Arena includes Matrix Sovereign, Bound Breaker, Hash Arbiter, Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
@@ -38,7 +38,13 @@ Open Arena → Challenge Arbiter. Classify a pattern, identify the complement ne
 Open Learn → Search. Step through Left × right prefix/suffix passes and compare Zeroes against `ZeroDivisionError`. Kadane highlights the active and best subarrays, and All negative contrasts `a[0]` initialization against the `0` bug. Sort cost compares `n log n` against `n²`, and Sort key displays original `#index` tags to reveal stable sorting. Binary search supports up to seven sorted values with dimmed discarded halves and check bars, Bounds traces `bisect_left` and `bisect_right` to count copies, On answer finds the minimum shipping capacity over `[max(w), sum(w)]`, and Pick pass drills eight mixed prompts.
 
 ## Fifth mini-boss
-Open Arena → Challenge Breaker. Classify an approach, compute `out[1]` with a zero in the array, fix all-negative Kadane initialization, solve Kadane's sum and find `bisect_left`. A miss offers practice in the related lab. Use Arena → Resume Breaker to continue. All five bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Breaker. Classify an approach, compute `out[1]` with a zero in the array, fix all-negative Kadane initialization, solve Kadane's sum and find `bisect_left`. A miss offers practice in the related lab. Use Arena → Resume Breaker to continue.
+
+## Advanced array patterns
+Open Learn → Patterns. Step through Dutch flag 3-way partitioning, Cyclic sort and Missing # duplicate detection. Merge renders visual timeline bars across Overlapping, Nested and Disjoint presets, while Greedy end contrasts sorting by end time (`3`) against start time (`1`). Diff array marks `+d` / `-d` endpoints before a single prefix pass. Grid scan lets you tap any cell to inspect valid 4-neighbours, Spiral / 90° animates wall-shrinking traversal and transpose-plus-reverse rotation, XOR / vote demonstrates XOR cancellation and Boyer-Moore majority vote, and Pick pattern drills eight mixed prompts.
+
+## Sixth mini-boss
+Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All six bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

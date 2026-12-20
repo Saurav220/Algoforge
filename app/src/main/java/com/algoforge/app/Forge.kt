@@ -83,11 +83,27 @@ import androidx.compose.ui.unit.*
                         tab==1->{
                             Label("LEARNING PATH   /   PYTHON")
                             Row(Modifier.fillMaxWidth().horizontalScroll(chipScroll),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                                listOf("Basics","Traversal","Pointers","Ranges","Maps","Search").forEachIndexed { index,title ->
+                                listOf("Basics","Traversal","Pointers","Ranges","Maps","Search","Patterns").forEachIndexed { index,title ->
                                     FilterChip(chapter==index,{chapter=index},{Text(title,fontSize=13.sp)})
                                 }
                             }
-                            if(chapter==5) {
+                            if(chapter==6) {
+                                Heading("Dutch flag, intervals, diff & matrices",24)
+                                Body("Partition in one pass, merge timelines, apply range deltas and walk 2D grids.")
+                                Panel {
+                                    Label("ADVANCED PATTERN LABS")
+                                    val labels=listOf("Dutch flag","Cyclic sort","Missing #","Merge","Greedy end","Diff array","Grid scan","Spiral / 90°","XOR / vote","Pick pattern")
+                                    labels.withIndex().toList().chunked(2).forEach { pair ->
+                                        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                            pair.forEach { (n,text) ->
+                                                OutlinedButton(onClick={start(lessons.first{it.id==patternModes[n]},true)},
+                                                    modifier=Modifier.weight(1f),contentPadding=PaddingValues(6.dp)){Text(text)}
+                                            }
+                                        }
+                                    }
+                                }
+                                BossEntry(p,Opponent.SOVEREIGN){page="sovereign"}
+                            } else if(chapter==5) {
                                 Heading("Prefix/suffix, Kadane & binary search",24)
                                 Body("Build two-sided passes, track best subarrays and halve monotonic search spaces.")
                                 Panel {
@@ -179,8 +195,9 @@ import androidx.compose.ui.unit.*
                             }
                             }
                             lessons.forEachIndexed { i,l ->
-                                val section=when(l.id){in searchModes->5;in mapModes->4;in rangeModes->3;in pointerModes->2;in modes->1;else->0}
+                                val section=when(l.id){in patternModes->6;in searchModes->5;in mapModes->4;in rangeModes->3;in pointerModes->2;in modes->1;else->0}
                                 if(section!=chapter) return@forEachIndexed
+                                if(i==60) Label("61–70    /    ADVANCED ARRAY PATTERNS")
                                 if(i==50) Label("51–60    /    PREFIX/SUFFIX, KADANE & BINARY SEARCH")
                                 if(i==40) Label("41–50    /    HASHING, WINDOWS & PREFIX MAPS")
                                 if(i==30) Label("31–40    /    RANGES AND SELECTIONS")
@@ -266,7 +283,7 @@ import androidx.compose.ui.unit.*
         IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
         Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if(l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
+        if(l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
             TextButton(onClick=toggleLab){Text(if(lab)"Close lab" else "Open lab")}
     }
     LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)

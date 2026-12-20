@@ -1,5 +1,17 @@
 # AlgoForge progress
 
+## 0.9.0 • Dutch national flag, cyclic placement, intervals, diff arrays and matrices
+- Learn → Patterns adds ten lessons and ten interactive labs, completing the 70-lesson Arrays path (283 questions total). All 60 earlier lessons and 243 question IDs remain intact.
+- Three-way Dutch national flag partitioning, cyclic placement with duplicate-safe home checks, missing/duplicate detection, visual interval merging timelines, end-time vs start-time greedy interval selection, difference-array range updates with prefix recovery, interactive 3×3 grid neighbour/scan exploration, spiral walk and 90° clockwise rotation (transpose + row reverse), XOR cancellation / Boyer-Moore majority vote and an eight-prompt master pattern drill.
+- Matrix Sovereign adds a sixth mini-boss with a sapphire crowned 3×3 crest, five independent stages, practice links, rematches and a one-time 250 XP reward. All six encounters persist and merge independently in backups.
+- Signed debug APK in dist/AlgoForge-0.9.0-debug.apk. Install over v0.8 with the same key. Export progress before uninstalling.
+
+## Verified on 0.9.0
+TDD red phase ran first with `PatternTest` failing to compile before production code. After implementation, 58 JVM tests passed on the first run (0 failures, 0 errors), including a v0.8 backup fixture without `sovereign`, 50 deterministic Sovereign runs, randomized Dutch flag and difference-array cross-checks, duplicate-safe cyclic placement, interval merge and greedy counterexample checks, rectangular spiral and 4×90° rotation checks, XOR/Boyer-Moore checks and independent six-boss merge checks. The Android 15 AlgoForge35 emulator retained 1295 XP, four due cards and all five prior boss victories on upgrade from v0.8. `tools/sovereign.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1545 XP. `tools/patterns.py` passed end-to-end from Home (Patterns chip scroll, Dutch flag sorted `[0, 0, 1, 1, 2, 2]`, Missing # `5` / duplicate `3`, Merge `[[1, 6], [8, 12]]`, Greedy end `3` vs start bug `1`, Diff array `[-1, 1, 4, 5, 3]`, Spiral order and Rotate 90° CW, XOR `4` and Majority vote `2`, Pick pattern mixed drill, Profile Matrix Sovereign badge and Home retaining 1545 XP, four due cards and 1 of 70 lessons complete). All seven screenshots (`sovereign.png`, `patterns.png`, `dutch-flag.png`, `intervals.png`, `diff-array.png`, `matrix.png`, `profile-v9.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
+
+## Next
+The 70-lesson Arrays curriculum is complete. Future milestones can add a mixed mastery/delayed recall exam mode, expand to Strings/Linked Lists/Stacks/Trees, or revisit sandboxed free-form Python execution (see docs/TESTING.md).
+
 ## 0.8.0 • Prefix/suffix products, Kadane, sorting and binary search
 - Learn → Search adds ten lessons and ten interactive labs. The catalogue now has 60 lessons and 243 questions. All 50 earlier lessons and 203 question IDs remain intact.
 - Two-pass prefix/suffix products, division-by-zero handling (with one/multiple zeroes), Kadane extend-or-restart playback, the all-negative initialization bug toggle, sort-first cost bars, stable key-sort index tracking, 7-cell binary search with dimmed discarded halves and check-count bars, half-open `bisect_left`/`bisect_right` bounds, binary search on the answer (package shipping capacity) and an eight-prompt mixed contrast drill.
@@ -8,9 +20,6 @@
 
 ## Verified on 0.8.0
 TDD red phase ran first with `SearchTest` failing to compile before production code. After implementation, 49 JVM tests passed on the first run (0 failures, 0 errors), including a v0.7 backup fixture without `breaker`, 50 deterministic Breaker runs, brute-force cross-checks for Kadane and binary search on the answer, zero/multi-zero product-except-self checks, stable sort tie-order checks, binary search and bound invariants and independent five-boss merge checks. The Android 15 AlgoForge35 emulator retained 1045 XP, four due cards and all four prior boss victories on upgrade from v0.7. `tools/breaker.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 1295 XP. `tools/search.py` passed end-to-end from Home (Search chip scroll, Zeroes/Division, Kadane best 6, All negative `-2` vs buggy `0`, Sort key stability, Binary search 6 vs 2 checks, Bounds count `4 − 1 = 3`, On answer minimum capacity 5, Pick pass mixed drill, Profile Bound Breaker badge and Home retaining 1295 XP, four due cards and 1 of 60 lessons complete). All six screenshots (`breaker.png`, `search.png`, `kadane.png`, `binary-search.png`, `binary-answer.png`, `profile-v8.png`) were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
-
-## Next
-Continue with Dutch national flag, intervals, difference arrays, matrices and cyclic placement. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
 
 ## 0.7.0 • Hashing, sliding windows and prefix maps
 - Learn → Maps adds ten lessons and ten interactive labs. The catalogue now has 50 lessons and 203 questions. All 40 earlier lessons and 163 question IDs remain intact.

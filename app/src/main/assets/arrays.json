@@ -4119,5 +4119,675 @@
         "why": "A stable key sort orders by priority and preserves original order on ties."
       }
     ]
+  },
+  {
+    "id": "arrays.dutchFlag",
+    "title": "Three-way partition",
+    "intro": "Sort values 0, 1 and 2 in one linear pass using three boundaries: lo for zeroes, mid for scanning, and hi for twos.",
+    "tasks": [
+      {
+        "id": "arrays.dutchFlag.regions",
+        "prompt": "Which index range holds uninspected values during Dutch national flag partitioning?",
+        "code": "0..lo-1: 0s | lo..mid-1: 1s | ___ | hi+1..n-1: 2s",
+        "choices": [
+          "mid .. hi",
+          "lo .. mid",
+          "0 .. hi"
+        ],
+        "answer": "mid .. hi",
+        "values": [],
+        "guide": "Which two pointers close in around unknown items?",
+        "hint": "Items below mid are already 0 or 1; items above hi are already 2.",
+        "why": "The loop runs while mid <= hi until the uninspected region shrinks to empty."
+      },
+      {
+        "id": "arrays.dutchFlag.swapTwo",
+        "prompt": "After swapping a[mid] == 2 with a[hi], why must mid stay put?",
+        "code": "a[mid], a[hi] = a[hi], a[mid]\nhi -= 1",
+        "choices": [
+          "The value swapped from hi has not been inspected yet",
+          "Two pointers cannot move in the same iteration",
+          "It keeps the output sorted in reverse"
+        ],
+        "answer": "The value swapped from hi has not been inspected yet",
+        "values": [],
+        "guide": "What values could have been sitting at a[hi]?",
+        "hint": "a[hi] might have been 0, 1 or another 2.",
+        "why": "Advancing mid would skip checking the newly swapped value from hi."
+      },
+      {
+        "id": "arrays.dutchFlag.guard",
+        "prompt": "Which loop guard ensures the final uninspected slot at mid == hi is checked?",
+        "code": "lo, mid, hi = 0, 0, len(a) - 1\nwhile ___:",
+        "choices": [
+          "mid < hi",
+          "mid <= hi",
+          "lo < hi"
+        ],
+        "answer": "mid <= hi",
+        "values": [],
+        "guide": "Is the uninspected range empty when mid == hi?",
+        "hint": "One slot still remains when both pointers meet.",
+        "why": "Using mid <= hi classifies that final element before finishing."
+      },
+      {
+        "id": "arrays.dutchFlag.cost",
+        "prompt": "What are the time and extra space of Dutch national flag?",
+        "code": "sort 0s, 1s and 2s in place",
+        "choices": [
+          "O(n) time, O(1) space",
+          "O(n log n) time, O(1) space",
+          "O(n) time, O(n) space"
+        ],
+        "answer": "O(n) time, O(1) space",
+        "values": [],
+        "guide": "How many times does hi - mid shrink across the entire run?",
+        "hint": "Every iteration either advances mid or decrements hi.",
+        "why": "The unknown gap shrinks by 1 every iteration with only three integer pointers."
+      }
+    ]
+  },
+  {
+    "id": "arrays.cyclicSort",
+    "title": "Cyclic placement in O(1) space",
+    "intro": "When values belong to 1..n, each value v has a known home index v − 1. Swap values directly into their homes in linear time.",
+    "tasks": [
+      {
+        "id": "arrays.cyclicSort.home",
+        "prompt": "For values in 1..n, which index is the home slot for value v?",
+        "code": "a = [3, 1, 5, 4, 2]",
+        "choices": [
+          "v",
+          "v - 1",
+          "n - v"
+        ],
+        "answer": "v - 1",
+        "values": [],
+        "guide": "Where does 1 belong in a 0-indexed list?",
+        "hint": "Subtract 1 to convert from 1-based value to 0-based index.",
+        "why": "Value 1 lives at index 0, value 2 at index 1, and value v at index v − 1."
+      },
+      {
+        "id": "arrays.cyclicSort.dupGuard",
+        "prompt": "Which while condition avoids an infinite loop when duplicates exist?",
+        "code": "while ___:\n    home = a[i] - 1\n    a[i], a[home] = a[home], a[i]",
+        "choices": [
+          "a[i] != a[a[i] - 1]",
+          "a[i] != i",
+          "i < len(a)"
+        ],
+        "answer": "a[i] != a[a[i] - 1]",
+        "values": [],
+        "guide": "What happens if both index i and index a[i] - 1 hold the same duplicate value?",
+        "hint": "Compare the value at i against the value currently at its home slot.",
+        "why": "Stopping when home already holds the same value prevents endlessly swapping duplicates."
+      },
+      {
+        "id": "arrays.cyclicSort.swaps",
+        "prompt": "Why is cyclic placement still O(n) total time despite a nested while loop?",
+        "code": "for i in range(len(a)):\n    while a[i] != a[a[i] - 1]:\n        swap(i, a[i] - 1)",
+        "choices": [
+          "Each swap places at least one value into its final home",
+          "It runs only on sorted inputs",
+          "Each index executes the while loop exactly once"
+        ],
+        "answer": "Each swap places at least one value into its final home",
+        "values": [],
+        "guide": "Once a value reaches its home slot, does it ever move again?",
+        "hint": "Count the maximum possible number of swaps across n slots.",
+        "why": "At most n − 1 swaps ever occur, so total work across both loops is O(n)."
+      },
+      {
+        "id": "arrays.cyclicSort.range",
+        "prompt": "When does cyclic placement apply directly?",
+        "code": "home = a[i] - 1",
+        "choices": [
+          "Values lie in a known dense range like 1..n",
+          "Values are arbitrary floating-point numbers",
+          "Values are unsorted strings"
+        ],
+        "answer": "Values lie in a known dense range like 1..n",
+        "values": [],
+        "guide": "What lets you compute a valid array index straight from a value?",
+        "hint": "Index arithmetic requires bounded consecutive integers.",
+        "why": "Cyclic placement needs a direct mapping from values to array indices."
+      }
+    ]
+  },
+  {
+    "id": "arrays.missingNum",
+    "title": "Find missing or duplicate via homes",
+    "intro": "After cyclic placement, every present number sits at v − 1. Any index i where a[i] != i + 1 immediately exposes both the missing number and the duplicate.",
+    "tasks": [
+      {
+        "id": "arrays.missingNum.scan",
+        "prompt": "After placing [3, 1, 3, 4, 2] into [1, 2, 3, 4, 3], which value from 1..5 is missing?",
+        "code": "placed = [1, 2, 3, 4, 3]",
+        "choices": [
+          "4",
+          "5",
+          "1"
+        ],
+        "answer": "5",
+        "values": [],
+        "guide": "Which index fails a[i] == i + 1?",
+        "hint": "Check index 4: expected value is 4 + 1.",
+        "why": "At index 4 we expect 5, so 5 is missing from the array."
+      },
+      {
+        "id": "arrays.missingNum.dup",
+        "prompt": "In placed = [1, 2, 3, 4, 3], what sits at the mismatched index 4?",
+        "code": "i = 4, placed[4] = 3",
+        "choices": [
+          "The duplicate value 3",
+          "The missing value 5",
+          "A zero sentinel"
+        ],
+        "answer": "The duplicate value 3",
+        "values": [],
+        "guide": "Why couldn't 3 move to index 2?",
+        "hint": "Index 2 already held another 3.",
+        "why": "The extra copy of 3 stayed stranded in the empty slot left by missing 5."
+      },
+      {
+        "id": "arrays.missingNum.outOfRange",
+        "prompt": "When finding the first missing positive with negatives or numbers > n present, what should cyclic sort do with them?",
+        "code": "if 1 <= a[i] <= n and a[i] != a[a[i] - 1]:",
+        "choices": [
+          "Ignore them and leave them in place",
+          "Raise ValueError immediately",
+          "Delete them from the list"
+        ],
+        "answer": "Ignore them and leave them in place",
+        "values": [],
+        "guide": "Can a negative number or n + 5 have a home slot in 0..n-1?",
+        "hint": "Only values inside 1..n map to valid homes.",
+        "why": "The first missing positive for length n always lies in 1..n+1, so out-of-range items can be skipped."
+      },
+      {
+        "id": "arrays.missingNum.xorAlt",
+        "prompt": "Which trick finds one missing value in 0..n without modifying the input?",
+        "code": "a = [3, 0, 1]  # n = 3",
+        "choices": [
+          "XOR all values with all indices 0..n",
+          "Sort the array in place",
+          "Reverse the array twice"
+        ],
+        "answer": "XOR all values with all indices 0..n",
+        "values": [],
+        "guide": "How can every present number cancel itself out?",
+        "hint": "x ^ x equals 0.",
+        "why": "Present values cancel with their matching numbers in 0..n, leaving only the missing value."
+      }
+    ]
+  },
+  {
+    "id": "arrays.mergeIntervals",
+    "title": "Merge overlapping intervals",
+    "intro": "Sort intervals by start time, then scan left to right. Either extend the last merged interval or append a fresh disjoint block.",
+    "tasks": [
+      {
+        "id": "arrays.mergeIntervals.sortBy",
+        "prompt": "Before merging overlapping intervals, what should you sort by?",
+        "code": "intervals.sort(key=lambda iv: ___)",
+        "choices": [
+          "Start time",
+          "Interval length",
+          "End time only"
+        ],
+        "answer": "Start time",
+        "values": [],
+        "guide": "What guarantees overlapping intervals appear next to each other?",
+        "hint": "Compare iv[0].",
+        "why": "Sorting by start ensures every new interval can only overlap the very last merged interval."
+      },
+      {
+        "id": "arrays.mergeIntervals.overlap",
+        "prompt": "After sorting by start, when does [start, end] overlap [prev_s, prev_e]?",
+        "code": "if ___:\n    merged[-1][1] = max(prev_e, end)",
+        "choices": [
+          "start <= prev_e",
+          "end < prev_s",
+          "start > prev_e"
+        ],
+        "answer": "start <= prev_e",
+        "values": [],
+        "guide": "If the new interval begins before or when the old one ends, do they intersect?",
+        "hint": "Since start >= prev_s already holds, only prev_e matters.",
+        "why": "Whenever start <= prev_e, the two inclusive intervals share at least one point."
+      },
+      {
+        "id": "arrays.mergeIntervals.nested",
+        "prompt": "What does merging [1, 6] and [2, 4] produce?",
+        "code": "merged[-1][1] = max(6, 4)",
+        "choices": [
+          "[1, 4]",
+          "[1, 6]",
+          "[2, 6]"
+        ],
+        "answer": "[1, 6]",
+        "values": [],
+        "guide": "Should you blindly overwrite prev_e with end?",
+        "hint": "Take max(prev_e, end) so a shorter nested interval never shrinks the span.",
+        "why": "[2, 4] lies completely inside [1, 6], so the merged end stays 6."
+      },
+      {
+        "id": "arrays.mergeIntervals.touch",
+        "prompt": "Do inclusive intervals [1, 3] and [3, 5] merge?",
+        "code": "start = 3, prev_e = 3",
+        "choices": [
+          "Yes, into [1, 5]",
+          "No, they remain separate",
+          "Only if lengths match"
+        ],
+        "answer": "Yes, into [1, 5]",
+        "values": [],
+        "guide": "Do both inclusive intervals contain point 3?",
+        "hint": "Check start <= prev_e.",
+        "why": "3 <= 3 is True, so inclusive intervals touching at an endpoint combine into [1, 5]."
+      }
+    ]
+  },
+  {
+    "id": "arrays.intervalPoints",
+    "title": "Sort by start vs end",
+    "intro": "Merging sorts by start time. Maximizing non-overlapping intervals sorts by end time instead, freeing up the timeline as early as possible.",
+    "tasks": [
+      {
+        "id": "arrays.intervalPoints.greedy",
+        "prompt": "To keep the maximum number of non-overlapping intervals, what should you sort by?",
+        "code": "intervals.sort(key=lambda iv: ___)",
+        "choices": [
+          "Start time",
+          "End time",
+          "Midpoint"
+        ],
+        "answer": "End time",
+        "values": [],
+        "guide": "Which choice leaves the most room for future intervals?",
+        "hint": "Finish the current task as early as possible.",
+        "why": "Always picking the earliest finishing compatible interval is provably optimal."
+      },
+      {
+        "id": "arrays.intervalPoints.trap",
+        "prompt": "On [[1, 10], [2, 3], [4, 5], [6, 7]], why does sorting by start fail?",
+        "code": "picked = [[1, 10]]",
+        "choices": [
+          "Picking [1, 10] blocks all three shorter intervals",
+          "It forgets to sort ascending",
+          "It fails on positive numbers"
+        ],
+        "answer": "Picking [1, 10] blocks all three shorter intervals",
+        "values": [],
+        "guide": "Compare starting earliest versus finishing earliest.",
+        "hint": "[1, 10] runs past 3, 5 and 7.",
+        "why": "An early start with a very late end blocks three disjoint intervals."
+      },
+      {
+        "id": "arrays.intervalPoints.maxCount",
+        "prompt": "How many non-overlapping intervals fit in [[1, 10], [2, 3], [4, 5], [6, 7]]?",
+        "code": "greedy by end time",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Skip [1, 10] and pick the earliest end times.",
+        "hint": "Select [2, 3], [4, 5] and [6, 7].",
+        "why": "All three short intervals are disjoint and fit cleanly."
+      },
+      {
+        "id": "arrays.intervalPoints.remove",
+        "prompt": "How does minimum intervals to remove relate to max_kept?",
+        "code": "remove = ___",
+        "choices": [
+          "len(intervals) - max_kept",
+          "max_kept - 1",
+          "len(intervals) // 2"
+        ],
+        "answer": "len(intervals) - max_kept",
+        "values": [],
+        "guide": "Every interval is either kept or removed.",
+        "hint": "Subtract the largest valid non-overlapping set from the total.",
+        "why": "Minimizing removals is the exact complement of maximizing kept intervals."
+      }
+    ]
+  },
+  {
+    "id": "arrays.diffArray",
+    "title": "Range updates with a difference array",
+    "intro": "Instead of looping from l to r on every update, mark +d at l and −d at r + 1. One prefix sum at the end applies every update at once.",
+    "tasks": [
+      {
+        "id": "arrays.diffArray.apply",
+        "prompt": "To add +d to inclusive range [l, r], which two entries change?",
+        "code": "diff = [0] * (n + 1)",
+        "choices": [
+          "diff[l] += d and diff[r + 1] -= d",
+          "diff[l] += d and diff[r] -= d",
+          "diff[l - 1] += d and diff[r] -= d"
+        ],
+        "answer": "diff[l] += d and diff[r + 1] -= d",
+        "values": [],
+        "guide": "Where should the +d effect begin and where should it cancel?",
+        "hint": "Index r itself must still include +d.",
+        "why": "Cancelling at r + 1 keeps the addition active across every index from l through r."
+      },
+      {
+        "id": "arrays.diffArray.size",
+        "prompt": "Why allocate diff with length n + 1 instead of n?",
+        "code": "diff = [0] * (n + 1)",
+        "choices": [
+          "So r = n - 1 can update diff[r + 1] without a bounds check",
+          "Python indices start at 1",
+          "To store the average at the end"
+        ],
+        "answer": "So r = n - 1 can update diff[r + 1] without a bounds check",
+        "values": [],
+        "guide": "What is r + 1 when an update touches the last index n - 1?",
+        "hint": "Index n exists only when length is n + 1.",
+        "why": "The extra sentinel slot eliminates IndexError and simplifies the update code."
+      },
+      {
+        "id": "arrays.diffArray.recover",
+        "prompt": "After recording q updates in diff, how do you recover the final array?",
+        "code": "for l, r, d in updates:\n    diff[l] += d\n    diff[r + 1] -= d",
+        "choices": [
+          "Take a single prefix sum over diff[:n]",
+          "Sort diff in ascending order",
+          "Reverse diff twice"
+        ],
+        "answer": "Take a single prefix sum over diff[:n]",
+        "values": [],
+        "guide": "What operation turns endpoint deltas back into active totals?",
+        "hint": "Accumulate running += diff[i] from 0 to n − 1.",
+        "why": "A prefix sum is the exact inverse of a difference array."
+      },
+      {
+        "id": "arrays.diffArray.cost",
+        "prompt": "What is the total time for q range additions followed by one read of length n?",
+        "code": "q updates, length n",
+        "choices": [
+          "O(n + q)",
+          "O(n * q)",
+          "O(q log n)"
+        ],
+        "answer": "O(n + q)",
+        "values": [],
+        "guide": "How much work is each update and the final prefix sweep?",
+        "hint": "O(1) per update plus O(n) at the end.",
+        "why": "Two writes per update plus one linear pass beats the naive O(n · q) loop."
+      }
+    ]
+  },
+  {
+    "id": "arrays.matrixScan",
+    "title": "Walk a 2D grid and boundaries",
+    "intro": "Store grids as a list of independent rows. Always check both row and column bounds before indexing neighbours.",
+    "tasks": [
+      {
+        "id": "arrays.matrixScan.dims",
+        "prompt": "For a non-empty rectangular grid, how do you get (rows, cols)?",
+        "code": "grid = [[1, 2, 3], [4, 5, 6]]",
+        "choices": [
+          "len(grid), len(grid[0])",
+          "len(grid[0]), len(grid)",
+          "len(grid) * len(grid[0])"
+        ],
+        "answer": "len(grid), len(grid[0])",
+        "values": [],
+        "guide": "How many inner lists are there, and how long is each?",
+        "hint": "Outer length is rows; inner length is columns.",
+        "why": "Here rows = 2 and cols = 3."
+      },
+      {
+        "id": "arrays.matrixScan.aliasBug",
+        "prompt": "What is wrong with creating a grid using [[0] * 3] * 3 in Python?",
+        "code": "grid = [[0] * 3] * 3\ngrid[0][0] = 9",
+        "choices": [
+          "All three rows reference the same inner list",
+          "It creates a 1D list of 9 zeroes",
+          "Python forbids nested multiplication"
+        ],
+        "answer": "All three rows reference the same inner list",
+        "values": [],
+        "guide": "What prints after setting grid[0][0] = 9?",
+        "hint": "Every row changes to [9, 0, 0].",
+        "why": "List repetition copies references rather than constructing separate inner lists."
+      },
+      {
+        "id": "arrays.matrixScan.safeGrid",
+        "prompt": "Which expression builds three independent rows of zeroes?",
+        "code": "grid[0][0] = 9  # only row 0 changes",
+        "choices": [
+          "[[0] * 3 for _ in range(3)]",
+          "[[0] * 3] * 3",
+          "[0] * 9"
+        ],
+        "answer": "[[0] * 3 for _ in range(3)]",
+        "values": [],
+        "guide": "Which option executes [0] * 3 fresh on every iteration?",
+        "hint": "Use a list comprehension for the outer dimension.",
+        "why": "Each iteration allocates a distinct row list."
+      },
+      {
+        "id": "arrays.matrixScan.bounds",
+        "prompt": "Which condition safely guards a neighbour (nr, nc) in a rows × cols grid?",
+        "code": "if ___:\n    visit(grid[nr][nc])",
+        "choices": [
+          "0 <= nr < rows and 0 <= nc < cols",
+          "nr < rows and nc < cols",
+          "0 < nr < rows and 0 < nc < cols"
+        ],
+        "answer": "0 <= nr < rows and 0 <= nc < cols",
+        "values": [],
+        "guide": "What happens in Python if nr is -1 without checking 0 <= nr?",
+        "hint": "Negative indices wrap to the opposite row silently!",
+        "why": "Checking both lower and upper bounds prevents accidental negative-index wraparound and IndexError."
+      }
+    ]
+  },
+  {
+    "id": "arrays.matrixSpiral",
+    "title": "Spiral walk and 90° rotation",
+    "intro": "Track four shrinking walls (top, bottom, left, right) for spiral order. Rotate square grids 90° clockwise by transposing, then reversing each row.",
+    "tasks": [
+      {
+        "id": "arrays.matrixSpiral.spiral",
+        "prompt": "What is the clockwise spiral order of this 3 × 3 grid?",
+        "code": "[[1, 2, 3],\n [4, 5, 6],\n [7, 8, 9]]",
+        "choices": [
+          "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+          "[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+          "[1, 4, 7, 8, 9, 6, 3, 2, 5]"
+        ],
+        "answer": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+        "values": [],
+        "guide": "Walk top row right, right column down, bottom row left, left column up.",
+        "hint": "End at the center cell 5.",
+        "why": "After peeling the outer ring clockwise, only 5 remains inside."
+      },
+      {
+        "id": "arrays.matrixSpiral.guard",
+        "prompt": "Why check if top <= bottom: before walking left across the bottom row?",
+        "code": "top += 1\n...\nright -= 1\nif top <= bottom:\n    for c in range(right, left - 1, -1): ...",
+        "choices": [
+          "Avoid revisiting a single remaining row on non-square grids",
+          "Skip the center of every even grid",
+          "Keep indices sorted"
+        ],
+        "answer": "Avoid revisiting a single remaining row on non-square grids",
+        "values": [],
+        "guide": "What happens on a 1 × 4 matrix after the top-row walk increments top?",
+        "hint": "top has already passed bottom.",
+        "why": "Without the guard, the bottom-row pass duplicates the row you just visited."
+      },
+      {
+        "id": "arrays.matrixSpiral.rotate",
+        "prompt": "Which two in-place steps rotate an n × n matrix 90° clockwise?",
+        "code": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n→ [[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+        "choices": [
+          "Transpose, then reverse each row",
+          "Reverse each row, then swap diagonals",
+          "Transpose, then reverse column 0 only"
+        ],
+        "answer": "Transpose, then reverse each row",
+        "values": [],
+        "guide": "Track where row 0 ([1, 2, 3]) moves.",
+        "hint": "Transpose turns row 0 into column 0; reversing rows moves column 0 to column n − 1.",
+        "why": "Cell (r, c) maps to (c, r) on transpose and then to (c, n − 1 − r) on row reversal."
+      },
+      {
+        "id": "arrays.matrixSpiral.diag",
+        "prompt": "During in-place transpose, why loop for c in range(r + 1, n): instead of range(n)?",
+        "code": "for r in range(n):\n    for c in range(r + 1, n):\n        g[r][c], g[c][r] = g[c][r], g[r][c]",
+        "choices": [
+          "Swapping both sides of the diagonal would undo every swap",
+          "The bottom triangle is always zero",
+          "Diagonal cells cannot be swapped"
+        ],
+        "answer": "Swapping both sides of the diagonal would undo every swap",
+        "values": [],
+        "guide": "If you swap (0, 1) with (1, 0) and later swap (1, 0) with (0, 1), what happens?",
+        "hint": "Visit each off-diagonal pair once.",
+        "why": "Only visiting c > r exchanges each mirror pair exactly once."
+      }
+    ]
+  },
+  {
+    "id": "arrays.xorMath",
+    "title": "XOR cancellation and majority vote",
+    "intro": "Two classic O(1)-space identities: XOR cancels matching pairs (x ^ x = 0), and Boyer-Moore cancels distinct votes to reveal a strict majority.",
+    "tasks": [
+      {
+        "id": "arrays.xorMath.selfXor",
+        "prompt": "What is x ^ x for any integer x?",
+        "code": "acc = x ^ x",
+        "choices": [
+          "0",
+          "x",
+          "2 * x"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Does every bit match itself?",
+        "hint": "XOR outputs 1 only when two bits differ.",
+        "why": "Identical bits produce 0 in every position, so x ^ x = 0."
+      },
+      {
+        "id": "arrays.xorMath.unique",
+        "prompt": "What is the XOR of all values in this list?",
+        "code": "a = [4, 1, 2, 1, 2]",
+        "choices": [
+          "0",
+          "4",
+          "2"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Group matching pairs together (XOR is commutative and associative).",
+        "hint": "(1 ^ 1) ^ (2 ^ 2) ^ 4.",
+        "why": "Both 1 and 2 cancel to 0, leaving 0 ^ 4 = 4."
+      },
+      {
+        "id": "arrays.xorMath.majority",
+        "prompt": "In Boyer-Moore majority vote, when votes == 0, what do you do at the next element x?",
+        "code": "if votes == 0:\n    ___",
+        "choices": [
+          "Set candidate = x and votes = 1",
+          "Return -1 immediately",
+          "Decrement votes to -1"
+        ],
+        "answer": "Set candidate = x and votes = 1",
+        "values": [],
+        "guide": "All earlier votes just cancelled out evenly.",
+        "hint": "Adopt the fresh element as the new leader.",
+        "why": "After resetting to zero, x starts a fresh lead with 1 vote."
+      },
+      {
+        "id": "arrays.xorMath.assumption",
+        "prompt": "What guarantees the surviving Boyer-Moore candidate is the true majority without a verification pass?",
+        "code": "count(majority) > n // 2",
+        "choices": [
+          "A value appears strictly more than n // 2 times",
+          "The array contains no negative numbers",
+          "The array is already sorted"
+        ],
+        "answer": "A value appears strictly more than n // 2 times",
+        "values": [],
+        "guide": "Can a value appearing more than half the time be completely cancelled by all others combined?",
+        "hint": "If no majority is guaranteed, add a second pass to verify count(candidate) > n // 2.",
+        "why": "Strict majority guarantees at least one uncancelled vote survives at the end."
+      }
+    ]
+  },
+  {
+    "id": "arrays.choosePattern",
+    "title": "Master pattern selector",
+    "intro": "You have the full Arrays toolkit. Spot the structural clue in an unfamiliar prompt and pick the simplest exact O(n) or O(n log n) technique.",
+    "tasks": [
+      {
+        "id": "arrays.choosePattern.threeWay",
+        "prompt": "Partition an array of 0s, 1s and 2s in one pass with O(1) extra space.",
+        "code": "a = [2, 0, 1, 2, 0]",
+        "choices": [
+          "3-way / cyclic",
+          "Diff array",
+          "Intervals"
+        ],
+        "answer": "3-way / cyclic",
+        "values": [],
+        "guide": "How many distinct categories exist?",
+        "hint": "Use lo, mid and hi regions.",
+        "why": "Dutch national flag sorts three values in one pass with constant space."
+      },
+      {
+        "id": "arrays.choosePattern.bookings",
+        "prompt": "Apply 50,000 inclusive flight seat bookings [first, last, seats] and return final seat counts.",
+        "code": "q range additions, read once",
+        "choices": [
+          "Intervals",
+          "Diff array",
+          "Matrix / XOR"
+        ],
+        "answer": "Diff array",
+        "values": [],
+        "guide": "Do you need the counts after every update or only at the end?",
+        "hint": "Mark +seats at first and -seats at last + 1.",
+        "why": "A difference array handles all updates in O(n + q) total time."
+      },
+      {
+        "id": "arrays.choosePattern.meetings",
+        "prompt": "Merge overlapping calendar slots into disjoint blocks.",
+        "code": "[[1, 3], [2, 6], [8, 10]]",
+        "choices": [
+          "Intervals",
+          "3-way / cyclic",
+          "Diff array"
+        ],
+        "answer": "Intervals",
+        "values": [],
+        "guide": "Each element is a [start, end] pair.",
+        "hint": "Sort by start time and merge overlapping ends.",
+        "why": "Sorting by start merges overlapping blocks in one linear sweep."
+      },
+      {
+        "id": "arrays.choosePattern.single",
+        "prompt": "Find the single unpaired ID where every other ID appears exactly twice, using O(1) extra space.",
+        "code": "every other value occurs twice",
+        "choices": [
+          "Diff array",
+          "Intervals",
+          "Matrix / XOR"
+        ],
+        "answer": "Matrix / XOR",
+        "values": [],
+        "guide": "Which bitwise operator cancels identical pairs?",
+        "hint": "Apply ^ across the entire list.",
+        "why": "XOR leaves only the unique value in O(n) time and O(1) space."
+      }
+    ]
   }
 ]
