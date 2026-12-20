@@ -1,10 +1,26 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.1 covers Arrays and Strings with 80 lessons, 323 recall questions, 80 interactive labs, seven mini-bosses and 24 searchable mental models. The Arrays track includes a mixed exam and a transfer check seven days later.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 1.2 covers Arrays and Strings with 90 lessons, 363 recall questions, eight mini-bosses and 34 searchable mental models. The Arrays track includes a mixed exam and a transfer check seven days later.
+
+## Try Advanced Strings
+
+Open **Learn → Strings → Advanced**. Start with **Prefix table**, then try **KMP search**. Predict how many times `aba` appears in `abababa`. Step past the first hit to see how one letter carries over. Finish the trace and tap **Compare searches** to try Z search or Rabin–Karp on the same text.
+
+- **Lessons 11–15** cover borders, KMP, repeat units, Z-box reuse and Z search.
+- **Lessons 16–17** cover rolling hashes and Rabin–Karp. In the example `baad`, the windows `ba` and `ad` have the same small hash. Comparing their letters eliminates the false hit.
+- **Lessons 18–20** cover minimum windows with duplicate requirements, counting substrings with exactly K distinct letters and uniform runs after replacements.
+
+Each lab accepts up to 12 printable ASCII characters for text and six for a pattern or target. **Show Python → Copy code** copies a standalone example using your inputs. The Android app runs Kotlin traces offline. To run the Python itself, use a Python editor. Tap **Go to question** to start or resume the lesson's own exercises.
+
+**Spot the pattern** gives you five problems without telling you which method to use. Play another five to cover the remaining methods. Missed choices link to their labs. The drill leaves XP and mastery unchanged.
+
+Open **Arena → Challenge Phantom** to take on the eighth mini-boss. Clear five stages for a one-time 250 XP and a Profile trophy. You can retry a miss, practise the related lesson or leave and resume later.
+
+[Chapter](docs/screenshots/advanced-strings.png) · [KMP](docs/screenshots/advanced-kmp.png) · [Compare methods](docs/screenshots/search-comparison.png) · [Pattern Phantom](docs/screenshots/phantom.png)
 
 ## Try Strings
 
-Open **Learn → Strings → Distinct**. In the example `abba`, predict where the left edge will land after the final `a`. Tap Step to check each move. Replace the source with `dvdf`, then use Show Python to compare your reasoning with the code. Lab inputs accept up to eight printable ASCII characters. Lesson questions use their own examples.
+Open **Learn → Strings → Foundations → Distinct**. In the example `abba`, predict where the left edge will land after the final `a`. Tap Step to check each move. Replace the source with `dvdf`, then use Show Python to compare your reasoning with the code. Lab inputs accept up to eight printable ASCII characters. Lesson questions use their own examples.
 
 Finish a lesson to unlock four spaced reviews and earn 45 XP. Search **Library → Mental models** for Strings to see assumptions, counterexamples and Python templates. Challenge **Echo Bard** in Arena for a one-time 250 XP reward.
 
@@ -50,10 +66,10 @@ Open Arena → Challenge Breaker. Classify an approach, compute `out[1]` with a 
 Open Learn → Patterns. Step through Dutch flag 3-way partitioning, Cyclic sort and Missing # duplicate detection. Merge renders visual timeline bars across Overlapping, Nested and Disjoint presets, while Greedy end contrasts sorting by end time (`3`) against start time (`1`). Diff array marks `+d` / `-d` endpoints before a single prefix pass. Grid scan lets you tap any cell to inspect valid 4-neighbours, Spiral / 90° animates wall-shrinking traversal and transpose-plus-reverse rotation, XOR / vote demonstrates XOR cancellation and Boyer-Moore majority vote, and Pick pattern drills eight mixed prompts.
 
 ## Sixth mini-boss
-Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All six bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Sovereign. Classify an advanced pattern, keep `mid` fixed after swapping a `2` in Dutch flag, compute a nested interval merge end, find an updated value from a difference array and solve an unpaired XOR value. A miss offers practice in the related lab. Use Arena → Resume Sovereign to continue. All eight bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Mastery Exam, Delayed Transfer and Mental Models
-Open **Arena → Mastery Exam** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 14 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
+Open **Arena → Mastery Exam** to take the 10-question unlabelled Arrays Mixed Mastery Exam across all seven chapters (no pattern tags or Byte hints until you finish). Scoring 8/10 (80%) earns the Mixed Exam star and starts a 7-day countdown for the 5-question Delayed Transfer variation check. Open **Library → Mental models** to search 34 permanent pattern cards covering cues, assumptions, counterexamples, complexity, Python templates and verification checks. **Profile → Independent Evidence** tracks all five mastery stars separately from lesson XP, FSRS delayed recall and lesson mistakes.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

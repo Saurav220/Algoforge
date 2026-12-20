@@ -1,5 +1,19 @@
 # Verification
 
+## Advanced Strings
+Run these from the repository root after editing v1.2 code. The Python check executes only the project’s generated examples on the development computer.
+
+```powershell
+.\gradlew.bat --offline testDebugUnitTest assembleDebug --rerun-tasks
+python tools/check_string_examples.py
+```
+
+The unit tests compare the traces with direct enumeration, including overlaps, empty text, hash collisions and duplicate target counts. The v1.1 fixture was exported with the old serializer before the new boss field was added. The Python test runs each sample, tricky case and quoted input, compares their printed results with the generated Kotlin expectations, then checks the functions against 27,352 reference results.
+
+On an onboarded development emulator with the default Pixel 5 display, run `python tools/advanced_strings.py` to check the ten lab results, prediction, reverse stepping, the collision, method switching and two practice rounds. The script saves screenshots under `build/`. Run `python tools/advanced_strings.py --battle` on an emulator that has never challenged Phantom to check retries, practice, restart, victory, XP and rematch. These scripts use a test profile and never clear it.
+
+For a manual upgrade check, inspect the pre-upgrade XP, due count and mastery before installing over v1.1. Resume after the second question, finish a lesson and confirm the four new cards. Search Library for `rabin`, open the matching card and verify it. Check the profile trophy and confirm a rematch adds no XP.
+
 ## Strings
 Run tools/strings.py from Home on the Pixel 5 development emulator after onboarding. It checks the Strings tab, final window, backward and forward stepping and opening Echo Bard. Screenshots go in build/. For the first run, miss a stage, retry, restart after two correct answers and resume from Arena. Verify that a first victory adds 250 XP and a rematch retains it.
 

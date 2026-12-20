@@ -335,8 +335,9 @@ internal fun formatCountdown(ms: Long): String {
                     Label("COUNTEREXAMPLE", colors.primary)
                     Body(m.counterexample, colors.onSurface)
                 }
-                MetricRow("Complexity", m.complexity, valueColor = colors.secondary)
-                Code(m.template, header = "PYTHON")
+                Label("COMPLEXITY")
+                Body(m.complexity, colors.onSurface)
+                Code(m.template, header = "PYTHON", scrollLines = true)
                 Label("VERIFY UNDERSTANDING", colors.secondary)
                 Heading(m.checkPrompt, 16)
                 if (picked.isEmpty()) {

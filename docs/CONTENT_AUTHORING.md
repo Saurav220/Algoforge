@@ -1,8 +1,14 @@
-# Arrays content
+# AlgoForge content
+
+## Advanced Strings
+Keep `advanced_strings.json` aligned with the ten entries in `AdvancedTopic`. The ID identifies the question set, the lab, the corresponding `model.<lesson ID>` and the boss practice link. Keep the original ten Strings lessons in `strings.json` and preserve task IDs when revising text. Write separate guiding questions, hints and explanations.
+
+`AdvancedModels.kt` supplies the Python shown in Library and in the interactive lab. Use the same alphabet, indices and edge-case rules in Kotlin and Python. `AdvancedStringsTest` checks algorithm results, permanent IDs, the first v1.1 backup fixture and rematches. Run the Python checks documented in TESTING.md after changing templates.
 
 ## Strings
 Keep strings.json lesson IDs in stringModes order and give every task a permanent strings.<skill>.<task> ID. Array IDs and ordering stay intact. Each lab looks up its Python example by model.<lesson ID> in StringModels.kt. Include a counterexample and a separate verification question. Test the combined catalog in StringTrackTest.
 
+## Arrays
 Edit app/src/main/assets/arrays.json. Each lesson has an id, title, intro and ordered tasks. A task has a permanent id, a guiding question in guide, a prompt, code, visible values, choices, answer, hint and reasoning. Empty choices turns the array into tappable answers. Use unique values for that mode. Answers match one exact displayed string.
 
 Keep existing lesson IDs and task order stable. The 18 original IDs retain their v0.2 lesson and ordinal strings for compatibility. New questions have explicit semantic IDs. Never reuse a retired ID. If you change the original order, preserve the v0.2 position migration for users upgrading directly. Verify the examples manually and run ContentTest. It checks IDs, answer membership and explanations. It does not prove the teaching is correct.

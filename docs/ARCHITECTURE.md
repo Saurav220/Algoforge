@@ -1,6 +1,6 @@
-# v0.3 implementation
+# AlgoForge implementation
 
-One Android application module and an optional isolated development probe. Compose renders screens from a ViewModel. The ViewModel reads the bundled arrays.json file and restores a serialized Progress snapshot from Room on startup. A single writer persists snapshots in order. The current build saves completed steps on Continue, wrong attempts on selection and review state on rating. Unsubmitted selections, hint visibility (the highest level requested is recorded) and partially played Arena rounds are transient.
+One Android application module and an optional isolated development probe. Compose renders screens from a ViewModel. The ViewModel reads the bundled arrays.json, strings.json and advanced_strings.json files and restores a serialized Progress snapshot from Room on startup. A single writer persists snapshots in order. The current build saves completed steps on Continue, wrong attempts on selection and review state on rating. Unsubmitted selections, hint visibility (the highest level requested is recorded) and partially played Arena rounds are transient.
 
 Study.kt contains the answer rules and sorted pair game. A target always has two distinct positions. Values are unique and sorted, so an extreme sum eliminates one endpoint. The accepted move is derived from that sum. No input generator can end in a single-position answer if the learner follows the accepted moves.
 
@@ -30,6 +30,11 @@ Patterns.kt defines pure trace builders and helpers for `dutchFlagTrace`, duplic
 
 ## Mastery system, unlabelled exams and Mental Models
 Mastery.kt defines `Mastery` (defaulted on `Progress`, omitted in JSON so v0.3–v0.9 backup checksums remain valid), pure evidence-recording helpers (`explainModel`, `recordSimulation`, `recordExam`, `recordDelayed`), 14 `mentalModels` across all seven chapters, the 10-question unlabelled `mixedExam(run)` (8 MC + 2 typed) and the 5-question 7-day gated `delayedTransferExam(run)`. ExamScreen.kt renders `MasteryHub`, `ExamSession` (saving progress with `rememberSaveable` across rotations and exam-run increments, hiding chapter labels and hints until submission) and `MentalModelsView` (live search filter + assumption checks). Mastery stars are never inferred from lesson XP; Profile reports Independent exam rate, FSRS delayed recall and lesson mistakes separately. `Progress.merge` combines `explained` sets, takes max counters, selects the `(examHits, examTotal)` pair with the most total questions, preserves the earliest positive `firstExamPassedAt` and ORs `delayedPassed`.
+
+## Strings and Advanced Strings
+`Progress.recommend` prioritizes the active Strings chapter and its partially completed lessons. The two chapters share track numbering. Each advanced lesson has four independent review cards. `AdvancedStrings.kt` and `AdvancedWindows.kt` produce immutable frame snapshots for short editable inputs. Tapping Back selects the previous snapshot. Table and frame copies belong to the visualization, so the complexity on the card describes the Python algorithm.
+
+`AdvancedLab.kt` lets the learner switch between the three exact searches without changing the underlying lesson or input. The lab uses a separator outside printable ASCII for Z matching, while the Python example uses a unique object. The rolling examples deliberately use a small modulus to make collisions visible. `StringDrill.kt` deals disjoint groups of five and keeps the answers in UI state. `Phantom.kt` generates deterministic stages from the saved run number. An omitted Phantom state defaults to an unplayed battle. Validation, preview, trophies and points use the opponent registry.
 
 ## Visual system
 Midnight background #0D1117, graphite panels, orange primary actions, cyan active cells and green completion. Paper, OLED and system options are available. Plus Jakarta Sans for prose and JetBrains Mono for code. Byte is an original Android vector. Buttons, index labels, pointer letters and sum feedback work together to explain the active positions.

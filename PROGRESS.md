@@ -1,5 +1,17 @@
 # AlgoForge progress
 
+## 1.2.0 • Advanced Strings
+
+- Learn → Strings → Advanced contains lessons 11–20. The ten new topics cover prefix tables, KMP, shortest repeat units, Z-boxes, Z search, rolling hashes, Rabin–Karp and three sliding window problems. They add 40 recall cards and ten searchable mental models, taking the catalog to 90 lessons, 363 questions and 34 models.
+- Added editable traces, tricky cases, reversible stepping, result predictions, comparisons of the three searches and copyable Python examples. Lab inputs are printable ASCII with a maximum of 12 text characters and six pattern characters. Python execution stays outside the app.
+- Spot the pattern uses two five-question rounds to cover the chapter. Missed answers link to the corresponding lab. Practice does not change XP or star counts. Pattern Phantom is the eighth mini-boss with five saved stages, retry, targeted practice, rematches and one award of 250 XP.
+- Added failing tests first, then verified 87 JVM tests with no failures, errors or skips. The tests cover exhaustive small strings, randomized windows, 60 battle seeds, stable card IDs, chapter progression, backup restore from a v1.1 fixture, validation, merge and rematch XP. The local Python verifier ran 30 generated examples and 27,352 independent comparisons.
+- Upgrading the Android 15 emulator from v1.1 retained 1,795 XP and four due cards. Tested all ten lab outputs, prediction feedback, reverse stepping, collision rejection, switching search methods and a five-question drill with a second round. A deliberate boss miss, practice, retry, app restart and two typed answers led to victory. Rematch retained 2,045 XP. Finishing Rabin–Karp after a restart brought the total to 2,090 XP with eight due cards. Library search and the Rabin–Karp model check passed.
+- Built `dist/AlgoForge-1.2.0-debug.apk` (version code 13) with the v1.1 debug signing certificate. Verified APK v2 signing and unchanged Arrays and Strings foundation assets. No internet permission.
+- Checked the tricky KMP case, copying Python, an impossible minimum cover and all eight trophies on the final emulator build. Android lint completed with zero errors and 21 existing warnings. Corrected SDK drive escaping in the untracked Windows local.properties.
+- Updated WSA in place from v1.1.0. Confirmed a cold launch and matched the installed SHA-256 to the packaged APK (`df41c2af72bdcb5a1465c10054cfd08d8595ecc404a93032fa39feb217d5797b`).
+- Physical phones, screen readers and exhaustive manual testing of every question remain unverified.
+
 ## 1.1.0 • Strings
 - Added a separate Strings path with ten lessons and 40 recall questions. Topics include slicing, building immutable strings, normalization, counting, palindrome checks, anagrams, subsequences, distinct windows, anagram windows and run-length encoding.
 - Added ten editable labs, ten searchable mental models and Echo Bard. Home prefers the active track. The Arrays exam and delayed transfer prompts are unchanged.

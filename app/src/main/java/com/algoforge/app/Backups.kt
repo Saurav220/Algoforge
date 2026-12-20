@@ -97,7 +97,11 @@ private fun checkpoint(file:AtomicFile,p:Progress) {
         }
         AlertDialog(onDismissRequest={incoming=null},title={Text("Review backup")},text={
             Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nMastery   ${other.mastery.stars}/5 stars • Exam best ${other.mastery.examBest}/10\nBard   ${if(other.bard.cleared)"Defeated" else "${other.bard.stage}/5"}\nSovereign   ${if(other.sovereign.cleared)"Defeated" else "${other.sovereign.stage}/5"}\nBreaker   ${if(other.breaker.cleared)"Defeated" else "${other.breaker.stage}/5"}\nArbiter   ${if(other.arbiter.cleared)"Defeated" else "${other.arbiter.stage}/5"}\nWarden   ${if(other.warden.cleared)"Defeated" else "${other.warden.stage}/5"}\nSentinel   ${if(other.sentinel.cleared)"Defeated" else "${other.sentinel.stage}/5"}\nGuardian   ${if(other.boss.cleared)"Defeated" else "${other.boss.stage}/5"}")
+                Body("${other.name} • ${other.xp} XP\nLessons completed   ${other.completed.size}\nCards rated   ${other.reviews.size}\nMastery   ${other.mastery.stars}/5 stars • Exam best ${other.mastery.examBest}/10")
+                Body(Opponent.entries.reversed().joinToString("\n") { opponent ->
+                    val boss = other.encounter(opponent)
+                    "${opponent.nickname}   ${if (boss.cleared) "Defeated" else "${boss.stage}/5"}"
+                })
                 Body("Current profile • ${p.xp} XP")
                 Body("Merge keeps your settings, combines lessons and uses the latest card ratings. Replace loads the selected profile. Both save one recovery copy on this device.")
                 Action("Merge • ${p.merge(other).xp} XP"){applyImport(true)}

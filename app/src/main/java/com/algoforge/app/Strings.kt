@@ -2,9 +2,13 @@ package com.algoforge.app
 
 val stringModes = listOf("slice","build","clean","counts","mirror","anagram","subseq","unique","matches","runs").map { "strings.$it" }
 
-fun topic(l: Lesson) = if (l.id in stringModes) "STRINGS" else "ARRAYS"
+fun topic(l: Lesson) = if (l.id.startsWith("strings.")) "STRINGS" else "ARRAYS"
 fun lessonNumber(l: Lesson, lessons: List<Lesson>) =
-    if (l.id in stringModes) stringModes.indexOf(l.id)+1 else lessons.indexOf(l)+1
+    when (l.id) {
+        in stringModes -> stringModes.indexOf(l.id)+1
+        in AdvancedTopic.byId -> stringModes.size + AdvancedTopic.byId.getValue(l.id).ordinal + 1
+        else -> lessons.indexOf(l)+1
+    }
 
 data class TextFrame(val active: List<Int>, val note: String, val result: String)
 
@@ -137,7 +141,14 @@ fun Progress.recommend(lessons: List<Lesson>): Lesson {
     val active = lessons.find { it.id == current } ?: lessons.first()
     fun pending(l: Lesson) = (positions[l.id] ?: 0) > 0
     val track = lessons.filter { topic(it) == topic(active) }
+    val chapter = when (active.id) {
+        in AdvancedTopic.byId -> track.filter { it.id in AdvancedTopic.byId }
+        in stringModes -> track.filter { it.id in stringModes }
+        else -> track
+    }
     return active.takeIf { pending(it) }
+        ?: chapter.firstOrNull { pending(it) }
+        ?: chapter.firstOrNull { it.id !in completed }
         ?: track.firstOrNull { pending(it) }
         ?: track.firstOrNull { it.id !in completed }
         ?: lessons.firstOrNull { pending(it) }

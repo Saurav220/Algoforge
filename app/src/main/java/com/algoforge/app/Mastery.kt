@@ -244,7 +244,7 @@ val mentalModels=listOf(
         checkAnswer="The value from hi is not inspected yet",
         checkWhy="The incoming element from hi could be 0, 1 or another 2."
     )
-) + stringModels
+) + stringModels + advancedModels
 
 val mentalModelIds = mentalModels.map { it.id }.toSet()
 

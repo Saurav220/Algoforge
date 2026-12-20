@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.*
     var page by rememberSaveable { mutableStateOf("") }
     var chapter by rememberSaveable { mutableIntStateOf(0) }
     val chipScroll = rememberScrollState()
+    var earnedLessonXp by rememberSaveable { mutableStateOf(false) }
     var openLab by rememberSaveable { mutableStateOf(false) }
     val tabs = listOf("Home", "Learn", "Arena", "Library", "Profile")
     val icons = listOf(Icons.Default.Home, Icons.AutoMirrored.Filled.List, Icons.Default.PlayArrow, Icons.Default.Star, Icons.Default.Person)
@@ -100,7 +101,7 @@ import androidx.compose.ui.unit.*
                         .fillMaxSize()
                         .padding(insets)
                         .imePadding()
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(key(openLab) { rememberScrollState() })
                         .padding(horizontal = 20.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -111,7 +112,13 @@ import androidx.compose.ui.unit.*
                             tab = 2
                             start(lessons.first { it.id == id }, true)
                         })
-                        page == "lesson" -> LessonView(lesson, p, save, { page = "" }, { page = "done" }, openLab, { openLab = !openLab })
+                        page == "stringDrill" -> StringDrill({ page = "" }) { id ->
+                            start(lessons.first { it.id == id }, true)
+                        }
+                        page == "lesson" -> LessonView(lesson, p, save, { page = "" }, {
+                            earnedLessonXp = lesson.id !in p.completed
+                            page = "done"
+                        }, openLab, { openLab = !openLab })
                         page == "done" -> {
                             Panel(accent = colors.tertiary) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -133,7 +140,7 @@ import androidx.compose.ui.unit.*
                                         Label("TOTAL EXPERIENCE", colors.primary)
                                         Heading("${p.xp} XP", 28)
                                     }
-                                    StatusPill("+45 XP", colors.tertiary)
+                                    StatusPill(if (earnedLessonXp) "+45 XP" else "REPLAY", colors.tertiary)
                                 }
                                 Body("45 XP per lesson and 250 XP per boss, awarded once each.")
                             }
@@ -144,10 +151,15 @@ import androidx.compose.ui.unit.*
                         tab == 1 -> {
                             Label("LEARNING PATH   /   PYTHON")
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ForgeChip(chapter != 7, { if (chapter == 7) chapter = 0 }, "Arrays")
-                                ForgeChip(chapter == 7, { chapter = 7 }, "Strings")
+                                ForgeChip(chapter < 7, { if (chapter >= 7) chapter = 0 }, "Arrays")
+                                ForgeChip(chapter >= 7, {
+                                    if (chapter < 7) chapter = if (p.current in AdvancedTopic.byId) 8 else 7
+                                }, "Strings")
                             }
-                            if (chapter != 7) Row(
+                            if (chapter >= 7) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                ForgeChip(chapter == 7, { chapter = 7 }, "Foundations")
+                                ForgeChip(chapter == 8, { chapter = 8 }, "Advanced")
+                            } else Row(
                                 Modifier.fillMaxWidth().horizontalScroll(chipScroll),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -155,7 +167,20 @@ import androidx.compose.ui.unit.*
                                     ForgeChip(chapter == index, { chapter = index }, title)
                                 }
                             }
-                            if (chapter == 7) {
+                            if (chapter == 8) {
+                                val topics = AdvancedTopic.entries
+                                val completed = p.completed.count { it in AdvancedTopic.byId }
+                                Heading("Advanced Strings", 24)
+                                Body("Reuse partial matches, verify hash hits and shrink windows. Predict a result before you step through it.")
+                                Label("$completed / ${topics.size} LESSONS COMPLETE")
+                                ForgeProgressBar(completed.toFloat() / topics.size, color = colors.secondary, height = 5.dp)
+                                LabGridPanel("TRACE LABS", topics.map { it.tile }) { n ->
+                                    start(lessons.first { it.id == topics[n].id }, true)
+                                }
+                                SecondaryAction("Spot the pattern   •   5 questions") { page = "stringDrill" }
+                                BossEntry(p, Opponent.PHANTOM) { page = Opponent.PHANTOM.page }
+                                Label("11–20   /   ADVANCED STRINGS")
+                            } else if (chapter == 7) {
                                 Heading("Strings", 24)
                                 Body("Read Python slices, compare words and slide a window over text.")
                                 Label("${p.completed.count { it in stringModes }} / ${stringModes.size} LESSONS COMPLETE")
@@ -222,7 +247,7 @@ import androidx.compose.ui.unit.*
                             }
                             lessons.forEachIndexed { i, l ->
                                 val section = when (l.id) {
-                                    in stringModes -> 7; in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
+                                    in AdvancedTopic.byId -> 8; in stringModes -> 7; in patternModes -> 6; in searchModes -> 5; in mapModes -> 4
                                     in rangeModes -> 3; in pointerModes -> 2; in modes -> 1; else -> 0
                                 }
                                 if (section != chapter) return@forEachIndexed
@@ -411,12 +436,14 @@ import androidx.compose.ui.unit.*
     Panel(accent = colors.primary) {
         Label("${topic(next)}   /   LESSON ${lessonNumber(next, lessons).toString().padStart(2, '0')}", colors.primary)
         Heading(next.title, 22)
-        if (next.tasks.first().values.isEmpty()) Code(next.tasks.first().code, header = "PYTHON")
+        val preview = next.tasks[pos]
+        if (preview.values.isEmpty()) Code(preview.code, header = "PYTHON")
         else Cells(
-            next.tasks.first().values,
-            selected = when (next.id) {
-                "arrays.index" -> 2
-                "arrays.reverse" -> next.tasks.first().values.lastIndex
+            preview.values,
+            selected = when {
+                pos > 0 -> -1
+                next.id == "arrays.index" -> 2
+                next.id == "arrays.reverse" -> preview.values.lastIndex
                 else -> 0
             }
         )
@@ -492,13 +519,17 @@ import androidx.compose.ui.unit.*
         IconButton(onClick = exit) { Icon(Icons.Default.Close, "Close lesson", tint = colors.onSurface) }
         Label("${topic(l)}   /   ${p.step + 1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if (l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
+        if (l.id in AdvancedTopic.byId || l.id in stringModes || l.id in patternModes || l.id in searchModes || l.id in mapModes || l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert", "arrays.delete", "arrays.slice", "arrays.copy", "arrays.cost")) {
             TextButton(onClick = toggleLab) {
                 Text(if (lab) "Close lab" else "Open lab", color = colors.primary, fontWeight = FontWeight.SemiBold)
             }
         }
     }
     ForgeProgressBar((p.step + 1f) / l.tasks.size, color = colors.primary, height = 6.dp)
+    if (lab && l.id in AdvancedTopic.byId) {
+        AdvancedLab(l, toggleLab)
+        return
+    }
     if (p.step == 0) { Heading(l.title); Body(l.intro) }
     if (lab) Panel(accent = colors.secondary) { Lab(l.id) }
     Panel {

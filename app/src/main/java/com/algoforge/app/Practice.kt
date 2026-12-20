@@ -130,7 +130,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
         Panel {
             Label("BATTLE GUIDE")
             Heading("Prepare for battle", 20)
-            Body("Train for the Bard in Strings, the Sovereign in Patterns, the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
+            Body("Train for the Phantom in Advanced Strings, the Bard in Strings, the Sovereign in Patterns, the Breaker in Search, the Arbiter in Maps, the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
         }
         return
     }
@@ -252,7 +252,7 @@ fun cards(p: Progress, lessons: List<Lesson>) = lessons.filter { it.id in p.comp
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
                                 color = colors.onSurface,
-                                maxLines = 1
+                                maxLines = 2
                             )
                         }
                     }

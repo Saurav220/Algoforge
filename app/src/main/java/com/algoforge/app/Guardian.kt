@@ -29,6 +29,15 @@ import androidx.compose.ui.unit.*
             p.close()
             drawPath(p, color)
         }
+        if (opponent == Opponent.PHANTOM) {
+            val violet = if (won) glow else Color(0xffb793ff)
+            plate(violet, 5, 44, 21, 16, 50, 4, 79, 16, 95, 44, 85, 90, 66, 78, 50, 97, 34, 78, 15, 90)
+            plate(ink, 15, 46, 50, 24, 85, 46, 75, 71, 65, 62, 50, 82, 35, 62, 25, 71)
+            plate(violet, 20, 42, 45, 50, 39, 59, 29, 54)
+            plate(violet, 80, 42, 55, 50, 61, 59, 71, 54)
+            plate(glow, 50, 28, 56, 37, 50, 46, 44, 37)
+            return@Canvas
+        }
         if (opponent == Opponent.BARD) {
             val coral = if (won) glow else Color(0xffff9670)
             plate(coral, 4, 18, 50, 32, 96, 18, 88, 70, 50, 94, 12, 70)

@@ -8,6 +8,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -350,7 +352,7 @@ val rounded = RoundedCornerShape(16.dp)
     Image(painterResource(R.drawable.byte_bot), null, Modifier.size(size.dp))
 }
 
-@Composable fun Code(s: String, header: String? = null) {
+@Composable fun Code(s: String, header: String? = null, scrollLines: Boolean = false) {
     val isDark = colors.background.luminance() < 0.5f
     val bg = if (isDark) Color(0xFF080D14) else Color(0xFFEEF2F7)
     val border = if (isDark) Color(0xFF1D2B3E) else Color(0xFFD0DAE5)
@@ -374,7 +376,10 @@ val rounded = RoundedCornerShape(16.dp)
                 color = colors.onSurfaceVariant.copy(alpha = 0.75f)
             )
         }
-        Text(s, color = fg, fontFamily = mono, fontSize = 14.sp, lineHeight = 21.sp)
+        Text(
+            s, color = fg, fontFamily = mono, fontSize = 14.sp, lineHeight = 21.sp,
+            modifier = if (scrollLines) Modifier.horizontalScroll(rememberScrollState()) else Modifier
+        )
     }
 }
 

@@ -10,6 +10,7 @@ def capture(name):
 capture("home11")
 find("Learn")
 find("Strings")
+find("Foundations")
 capture("strings")
 find("Distinct")
 capture("distinct")

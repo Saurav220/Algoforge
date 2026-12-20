@@ -1,0 +1,672 @@
+[
+  {
+    "id": "strings.borders",
+    "title": "Build the prefix table",
+    "intro": "A border is a proper prefix that also ends the word. Build π one position at a time so a mismatch can reuse a shorter border.",
+    "tasks": [
+      {
+        "id": "strings.borders.proper",
+        "guide": "Write shorter prefixes on paper.",
+        "prompt": "What is the longest proper border?",
+        "code": "s = 'ababa'",
+        "values": [],
+        "choices": [
+          "ababa",
+          "aba",
+          "ba"
+        ],
+        "answer": "aba",
+        "hint": "Read three letters at both ends.",
+        "why": "aba starts and ends the word. The whole word is excluded by “proper”."
+      },
+      {
+        "id": "strings.borders.overlap",
+        "guide": "The two pieces may share positions.",
+        "prompt": "What is π[3]?",
+        "code": "s = 'aaaa'\n# pi[i] ends at i",
+        "values": [],
+        "choices": [
+          "2",
+          "4",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Compare s[:3] with s[1:].",
+        "why": "aaa appears at both ends. The prefix must be shorter than four."
+      },
+      {
+        "id": "strings.borders.fallback",
+        "guide": "The first j matched letters are aba.",
+        "prompt": "c differs from s[3]. What is the first fallback length?",
+        "code": "s = 'ababac'\npi = [0, 0, 1, 2, 3]\ni, j = 5, 3",
+        "values": [],
+        "choices": [
+          "1",
+          "2",
+          "0"
+        ],
+        "answer": "1",
+        "hint": "Read π[j−1] before comparing c again.",
+        "why": "π[2] is 1. Try that shorter border before falling back to zero."
+      },
+      {
+        "id": "strings.borders.build",
+        "guide": "Start with the previous border a.",
+        "prompt": "Which length fills the blank?",
+        "code": "s = 'ababcab'\npi = [0, 0, 1, 2, 0, 1, ___]",
+        "values": [],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Compare the next b with s[1].",
+        "why": "The new b extends a to ab. A mismatch would require another fallback."
+      }
+    ]
+  },
+  {
+    "id": "strings.kmp",
+    "title": "KMP and overlapping matches",
+    "intro": "A naive search restarts at every position. Knuth–Morris–Pratt keeps the matched prefix length and never moves the text cursor backwards.",
+    "tasks": [
+      {
+        "id": "strings.kmp.invariant",
+        "guide": "Separate text position from pattern state.",
+        "prompt": "After matching aba and before reading the next text character, what does j count?",
+        "code": "s = 'ababac'\np = 'abac'\ni, j = 3, 3",
+        "values": [],
+        "choices": [
+          "Matched prefix length",
+          "Matches found",
+          "Text letters left"
+        ],
+        "answer": "Matched prefix length",
+        "hint": "The next comparison uses p[j].",
+        "why": "The first three pattern characters match the suffix of the text consumed so far."
+      },
+      {
+        "id": "strings.kmp.retry",
+        "guide": "Think about the suffix of aba.",
+        "prompt": "c differs from p[j]. Which update lets the same b extend a shorter match?",
+        "code": "p = 'abac'\npi = [0, 0, 1, 0]\nj = 3\nc = 'b'",
+        "values": [],
+        "choices": [
+          "j += 1",
+          "Skip this b",
+          "j = pi[j-1]"
+        ],
+        "answer": "j = pi[j-1]",
+        "hint": "Fall back to one matched a and retry b.",
+        "why": "π[2] is 1. The current b now matches p[1], extending j to 2 without rereading text."
+      },
+      {
+        "id": "strings.kmp.hits",
+        "guide": "Check starts inside the first hit.",
+        "prompt": "Which zero-based starts should KMP report?",
+        "code": "s = 'ababa'\np = 'aba'",
+        "values": [],
+        "choices": [
+          "[0]",
+          "[0, 3]",
+          "[0, 2]"
+        ],
+        "answer": "[0, 2]",
+        "hint": "After the first aba, keep its final a.",
+        "why": "The suffix a at index 2 starts another aba. Resetting to zero misses it."
+      },
+      {
+        "id": "strings.kmp.cost",
+        "guide": "Track how often j can increase.",
+        "prompt": "What is the worst-case time including preprocessing?",
+        "code": "# n text characters\n# m pattern characters\npi = prefix(p)\nhits = kmp(s, p)",
+        "values": [],
+        "choices": [
+          "O(n × m)",
+          "O(n + m)",
+          "O(m) only"
+        ],
+        "answer": "O(n + m)",
+        "hint": "Each fallback decreases j after earlier increases.",
+        "why": "Building π takes O(m). Scanning takes O(n) because decreases cannot outnumber prior increments."
+      }
+    ]
+  },
+  {
+    "id": "strings.period",
+    "title": "Find the shortest repeat unit",
+    "intro": "A long border suggests a short repeating unit. Check that the candidate tiles the whole text at least twice.",
+    "tasks": [
+      {
+        "id": "strings.period.derive",
+        "guide": "Align the two matching copies of the border.",
+        "prompt": "Which formula gives the candidate width?",
+        "code": "s = 'abcabcabc'\nborder = 6\nd = ___",
+        "values": [],
+        "choices": [
+          "border + 1",
+          "len(s) // border",
+          "len(s) - border"
+        ],
+        "answer": "len(s) - border",
+        "hint": "The suffix starts n minus border positions later.",
+        "why": "The shift is 9 − 6 = 3, so abc is the candidate."
+      },
+      {
+        "id": "strings.period.tail",
+        "guide": "Count whole copies.",
+        "prompt": "Why does ab fail to tile the word?",
+        "code": "s = 'ababa'\nd = 2",
+        "values": [],
+        "choices": [
+          "No border exists",
+          "One letter remains",
+          "It tiles exactly"
+        ],
+        "answer": "One letter remains",
+        "hint": "Check the remainder of 5 divided by 2.",
+        "why": "Two copies give abab. The last a is only a partial copy."
+      },
+      {
+        "id": "strings.period.single",
+        "guide": "How many copies are required?",
+        "prompt": "Which extra condition excludes one copy of the entire word?",
+        "code": "s = 'forge'\nn = len(s)\nd = n - 0\nok = n % d == 0",
+        "values": [],
+        "choices": [
+          "d < n",
+          "d == n",
+          "n > 1"
+        ],
+        "answer": "d < n",
+        "hint": "Width n always divides n.",
+        "why": "A strict reduction in width guarantees at least two copies when divisibility holds."
+      },
+      {
+        "id": "strings.period.shortest",
+        "guide": "Several widths can divide this word.",
+        "prompt": "What is the shortest repeating width?",
+        "code": "s = 'aaaaaa'\npi_last = 5",
+        "values": [],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": "1",
+        "hint": "Use the longest border to minimize the shift.",
+        "why": "6 − 5 = 1. One a repeated six times is the shortest unit."
+      }
+    ]
+  },
+  {
+    "id": "strings.zbox",
+    "title": "Reuse the Z-box",
+    "intro": "π measures a prefix ending at i. Z[i] measures a prefix starting at i. Track a matching interval [l, r) to reuse earlier comparisons.",
+    "tasks": [
+      {
+        "id": "strings.zbox.meaning",
+        "guide": "Compare the suffix at index 4 to the start.",
+        "prompt": "What is Z[4] with Z[0] set to zero?",
+        "code": "s = 'abacaba'\ni = 4",
+        "values": [],
+        "choices": [
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "hint": "The suffix is aba.",
+        "why": "All three remaining characters match the prefix. There is no fourth character."
+      },
+      {
+        "id": "strings.zbox.clip",
+        "guide": "The box excludes r.",
+        "prompt": "How much of the prefix can you safely reuse?",
+        "code": "l, r, i = 2, 7, 5\nz_copy = 4\nseed = min(r-i, z_copy)",
+        "values": [],
+        "choices": [
+          "2",
+          "4",
+          "3"
+        ],
+        "answer": "2",
+        "hint": "Only indices 5 and 6 remain inside.",
+        "why": "The seed is min(2, 4) = 2. Compare beyond the box before claiming anything more."
+      },
+      {
+        "id": "strings.zbox.extend",
+        "guide": "Two comparisons are already known.",
+        "prompt": "Which pair is compared next to extend this match?",
+        "code": "s = 'aaaaa'\ni = 2\nz_i = 2",
+        "values": [],
+        "choices": [
+          "s[0] and s[2]",
+          "s[1] and s[3]",
+          "s[2] and s[4]"
+        ],
+        "answer": "s[2] and s[4]",
+        "hint": "Use the prefix offset z_i and text offset i + z_i.",
+        "why": "Compare s[2] with s[4]. They match, so Z[2] reaches 3."
+      },
+      {
+        "id": "strings.zbox.linear",
+        "guide": "Track work beyond the known interval.",
+        "prompt": "Why can Z run in linear time?",
+        "code": "if i + z[i] > r:\n    l, r = i, i + z[i]",
+        "values": [],
+        "choices": [
+          "Every Z value is tiny",
+          "The right edge never retreats",
+          "The prefix never repeats"
+        ],
+        "answer": "The right edge never retreats",
+        "hint": "Each successful new extension advances the frontier.",
+        "why": "Rightward progress is bounded by n. Each start adds at most one failed extension."
+      }
+    ]
+  },
+  {
+    "id": "strings.zmatch",
+    "title": "Find a pattern with Z",
+    "intro": "Join the pattern, a unique separator and the text. A full prefix match in the text region gives an occurrence.",
+    "tasks": [
+      {
+        "id": "strings.zmatch.separator",
+        "guide": "Inspect both strings.",
+        "prompt": "Which separator is guaranteed distinct from every character?",
+        "code": "p = 'a#'\ns = 'a#a#'\nseq = list(p) + [___] + list(s)",
+        "values": [],
+        "choices": [
+          "'#'",
+          "'a'",
+          "object()"
+        ],
+        "answer": "object()",
+        "hint": "Choose an item that cannot be a character.",
+        "why": "A fresh Python object differs from every string element. A literal # is already present."
+      },
+      {
+        "id": "strings.zmatch.offset",
+        "guide": "Locate the first text position in the combined sequence.",
+        "prompt": "Which text index corresponds to i?",
+        "code": "p = 'ana'\ns = 'banana'\ni = 5  # combined index",
+        "values": [],
+        "choices": [
+          "1",
+          "2",
+          "5"
+        ],
+        "answer": "1",
+        "hint": "Subtract len(p) + 1.",
+        "why": "The pattern and separator occupy four slots. Combined index 5 maps to text index 1."
+      },
+      {
+        "id": "strings.zmatch.test",
+        "guide": "Z is a matching length.",
+        "prompt": "Which condition confirms a full match with a unique separator?",
+        "code": "m = len(p)\n# i is in the text region\nif ___:\n    hits.append(i - m - 1)",
+        "values": [],
+        "choices": [
+          "z[i] > 0",
+          "z[i] == m",
+          "z[i] == i"
+        ],
+        "answer": "z[i] == m",
+        "hint": "Require every pattern character.",
+        "why": "The separator stops the match at m. A positive shorter match is only a prefix."
+      },
+      {
+        "id": "strings.zmatch.choose",
+        "guide": "Think about memory for the text.",
+        "prompt": "Which standard method handles this stream without storing the combined sequence?",
+        "code": "# Text arrives one letter at a time.\n# Keep only the pattern and its table.",
+        "values": [],
+        "choices": [
+          "Full combined Z array",
+          "Sort the text",
+          "KMP"
+        ],
+        "answer": "KMP",
+        "hint": "Only j and the prefix table need to survive between letters.",
+        "why": "KMP carries a prefix length across input chunks. Building the entire combined Z array needs the text."
+      }
+    ]
+  },
+  {
+    "id": "strings.rolling",
+    "title": "Roll a fixed-width hash",
+    "intro": "Recomputing a number for each window repeats work. Subtract the outgoing contribution, shift the rest and add the next character.",
+    "tasks": [
+      {
+        "id": "strings.rolling.value",
+        "guide": "Evaluate one character at a time.",
+        "prompt": "What is the final value?",
+        "code": "h = 0\nfor c in 'ab':\n    h = (3*h + ord(c)) % 11\n# ord('a') = 97, ord('b') = 98",
+        "values": [],
+        "choices": [
+          "4",
+          "3",
+          "6"
+        ],
+        "answer": "4",
+        "hint": "97 % 11 is 9. Now compute (3 × 9 + 98) % 11.",
+        "why": "The two-character value is 389 % 11 = 4."
+      },
+      {
+        "id": "strings.rolling.high",
+        "guide": "Expand a three-character window.",
+        "prompt": "Which exponent weights the outgoing character?",
+        "code": "k = 3\nhigh = pow(3, ___, 11)",
+        "values": [],
+        "choices": [
+          "k",
+          "k - 1",
+          "1"
+        ],
+        "answer": "k - 1",
+        "hint": "Its weights are 3², 3¹ and 3⁰.",
+        "why": "The oldest character was shifted twice. Use k − 1 for any width."
+      },
+      {
+        "id": "strings.rolling.update",
+        "guide": "Remove the old contribution before shifting.",
+        "prompt": "Which expression moves one full window to the right?",
+        "code": "# out and new are character codes\n# high = pow(3, k-1, 11)\nh = ___",
+        "values": [],
+        "choices": [
+          "(h*3+new)%11",
+          "(h-out+new)%11",
+          "((h-out*high)*3+new)%11"
+        ],
+        "answer": "((h-out*high)*3+new)%11",
+        "hint": "Multiply the remaining value by 3.",
+        "why": "The old leading digit disappears, the rest move left and the new one enters at weight 1."
+      },
+      {
+        "id": "strings.rolling.space",
+        "guide": "Which values change?",
+        "prompt": "After setup, how much arithmetic is needed per slide?",
+        "code": "# n letters, fixed k\nfor h in hashes(s, k):\n    process(h)  # constant work",
+        "values": [],
+        "choices": [
+          "O(1)",
+          "O(k)",
+          "O(n)"
+        ],
+        "answer": "O(1)",
+        "hint": "Only the outgoing and incoming letters are needed.",
+        "why": "Precompute the high power once. Each subsequent update uses a constant number of operations."
+      }
+    ]
+  },
+  {
+    "id": "strings.rabin",
+    "title": "Verify Rabin–Karp hits",
+    "intro": "A matching hash suggests a candidate. Compare the actual window before reporting its index, even if the numbers agree.",
+    "tasks": [
+      {
+        "id": "strings.rabin.collision",
+        "guide": "Check the original strings.",
+        "prompt": "Should this window be reported?",
+        "code": "# base 3 and modulus 11\nwindow = 'ba'\npattern = 'ad'\n# both hashes are 6",
+        "values": [],
+        "choices": [
+          "Yes",
+          "Only at index 0",
+          "No"
+        ],
+        "answer": "No",
+        "hint": "Compare their first letters.",
+        "why": "The values collide, but b differs from a. Reject the candidate."
+      },
+      {
+        "id": "strings.rabin.guard",
+        "guide": "Check the exact location and every character.",
+        "prompt": "Which Python test verifies the window without copying it?",
+        "code": "# h equals the target hash\nif ___:\n    hits.append(i)",
+        "values": [],
+        "choices": [
+          "p in s",
+          "s.startswith(p, i)",
+          "s[i] == p[0]"
+        ],
+        "answer": "s.startswith(p, i)",
+        "hint": "Python startswith accepts an offset.",
+        "why": "The offset anchors the comparison at i. Membership can find a different occurrence."
+      },
+      {
+        "id": "strings.rabin.overlap",
+        "guide": "A verified match does not consume the whole window.",
+        "prompt": "How many starts survive exact verification?",
+        "code": "s = 'aaaa'\np = 'aa'",
+        "values": [],
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "3",
+        "hint": "Slide by one even after a hit.",
+        "why": "Windows starting at 0, 1 and 2 all equal aa."
+      },
+      {
+        "id": "strings.rabin.worst",
+        "guide": "Count how often the hash matches.",
+        "prompt": "If each verified candidate scans m letters, what worst-case time can occur?",
+        "code": "s = 'a' * n\np = 'a' * m\n# m is much smaller than n",
+        "values": [],
+        "choices": [
+          "O(n × m)",
+          "O(n + m) always",
+          "O(1)"
+        ],
+        "answer": "O(n × m)",
+        "hint": "Every full window needs checking here.",
+        "why": "Each of n − m + 1 candidates can take m comparisons. KMP avoids repeated verification."
+      }
+    ]
+  },
+  {
+    "id": "strings.cover",
+    "title": "Minimum covering substring",
+    "intro": "Find the shortest window that contains every required copy in any order. Expand to cover, then shrink until a copy goes missing.",
+    "tasks": [
+      {
+        "id": "strings.cover.copies",
+        "guide": "Count occurrences rather than distinct keys.",
+        "prompt": "After consuming all of s, how many copies are missing?",
+        "code": "s = 'AB'\nt = 'AAB'\nmissing = len(t)",
+        "values": [],
+        "choices": [
+          "1",
+          "0",
+          "2"
+        ],
+        "answer": "1",
+        "hint": "One A and one B have arrived.",
+        "why": "The target requires another A, so the current window is insufficient."
+      },
+      {
+        "id": "strings.cover.surplus",
+        "guide": "A negative balance means surplus.",
+        "prompt": "What happens to missing as this A leaves?",
+        "code": "# need[c] is target minus current\nneed = {'A': -1, 'B': 0}\nout = 'A'\nneed[out] += 1",
+        "values": [],
+        "choices": [
+          "It increases by 1",
+          "It decreases by 1",
+          "It stays zero"
+        ],
+        "answer": "It stays zero",
+        "hint": "The new balance is zero.",
+        "why": "The extra A leaves, but every required A remains covered."
+      },
+      {
+        "id": "strings.cover.shrink",
+        "guide": "Imagine this is the last valid window.",
+        "prompt": "Which operation belongs before the removal?",
+        "code": "while missing == 0:\n    ___\n    remove_left()",
+        "values": [],
+        "choices": [
+          "Record a shorter cover",
+          "Grow right",
+          "Discard the best answer"
+        ],
+        "answer": "Record a shorter cover",
+        "hint": "The next removal can break coverage.",
+        "why": "Compare the current length with the best while the window is still valid."
+      },
+      {
+        "id": "strings.cover.result",
+        "guide": "A lower bound is the target length.",
+        "prompt": "What is the shortest covering substring?",
+        "code": "s = 'CABBAAC'\nt = 'AAC'",
+        "values": [],
+        "choices": [
+          "AC",
+          "AAC",
+          "CABBA"
+        ],
+        "answer": "AAC",
+        "hint": "Inspect the final three letters.",
+        "why": "AAC contains both As and one C. A shorter window cannot hold three required copies."
+      }
+    ]
+  },
+  {
+    "id": "strings.exact",
+    "title": "Count exactly K distinct letters",
+    "intro": "Exactly K can become false when a window shrinks. Subtract two at-most counts to make the left boundaries easy to maintain.",
+    "tasks": [
+      {
+        "id": "strings.exact.relation",
+        "guide": "List the smaller valid counts.",
+        "prompt": "Which term leaves exactly three distinct letters?",
+        "code": "k = 3\nans = at_most(s, k) - ___",
+        "values": [],
+        "choices": [
+          "at_most(s, 1)",
+          "at_most(s, 2)",
+          "at_most(s, 4)"
+        ],
+        "answer": "at_most(s, 2)",
+        "hint": "Remove the windows with one or two distinct letters.",
+        "why": "At most three includes at most two. The difference is exactly three."
+      },
+      {
+        "id": "strings.exact.contribution",
+        "guide": "Every later start also works.",
+        "prompt": "How many valid nonempty substrings end here if left is the earliest valid start?",
+        "code": "left, right = 2, 5\n# At most K, inclusive endpoints",
+        "values": [],
+        "choices": [
+          "4",
+          "3",
+          "6"
+        ],
+        "answer": "4",
+        "hint": "Count positions from left through right.",
+        "why": "Starts 2, 3, 4 and 5 work. Add right − left + 1."
+      },
+      {
+        "id": "strings.exact.positions",
+        "guide": "Group the windows by their end index.",
+        "prompt": "How many substrings by position have exactly two distinct letters?",
+        "code": "s = 'aba'\nk = 2",
+        "values": [],
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": "3",
+        "hint": "Both length-two pieces and the full word qualify.",
+        "why": "ab, ba and aba have two distinct letters. Singletons have one."
+      },
+      {
+        "id": "strings.exact.zero",
+        "guide": "A valid piece must contain a character.",
+        "prompt": "What is the answer?",
+        "code": "s = 'abc'\nk = 0\n# Count nonempty substrings",
+        "values": [],
+        "choices": [
+          "1",
+          "0",
+          "3"
+        ],
+        "answer": "0",
+        "hint": "An empty piece is excluded.",
+        "why": "Every nonempty substring has at least one distinct character. Return zero."
+      }
+    ]
+  },
+  {
+    "id": "strings.replace",
+    "title": "Longest uniform window",
+    "intro": "Keep the most frequent letter in the window. Each other position costs one replacement. Shrink whenever that cost exceeds the budget.",
+    "tasks": [
+      {
+        "id": "strings.replace.cost",
+        "guide": "Keep the most frequent character.",
+        "prompt": "How many replacements make this whole string uniform?",
+        "code": "s = 'AABBA'\npeak = 3",
+        "values": [],
+        "choices": [
+          "3",
+          "1",
+          "2"
+        ],
+        "answer": "2",
+        "hint": "Subtract the highest count from the width.",
+        "why": "Keep all three As and replace the two Bs."
+      },
+      {
+        "id": "strings.replace.budget",
+        "guide": "Exactly k edits are allowed.",
+        "prompt": "Which condition shrinks only when the budget is exceeded?",
+        "code": "width, peak, k = 5, 3, 2\nif ___:\n    shrink_left()",
+        "values": [],
+        "choices": [
+          "width - peak >= k",
+          "width - peak > k",
+          "peak > k"
+        ],
+        "answer": "width - peak > k",
+        "hint": "Compare required edits with k, not the highest count.",
+        "why": "A cost equal to the budget is valid. Only a larger cost requires shrinking."
+      },
+      {
+        "id": "strings.replace.recount",
+        "guide": "The departing letter was an A.",
+        "prompt": "What is the new highest frequency?",
+        "code": "# Exact current-window counts\nwindow = 'AAAB'\nwindow = window[1:]",
+        "values": [],
+        "choices": [
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": "2",
+        "hint": "Count letters in AAB.",
+        "why": "There are now two As and one B. This version recomputes the exact current peak."
+      },
+      {
+        "id": "strings.replace.longest",
+        "guide": "Try the first four letters.",
+        "prompt": "What is the longest uniform length after at most one replacement?",
+        "code": "s = 'AABABBA'\nk = 1",
+        "values": [],
+        "choices": [
+          "5",
+          "3",
+          "4"
+        ],
+        "answer": "4",
+        "hint": "AABA needs one edit. Check every length-five block.",
+        "why": "AABA becomes AAAA. Every length-five window needs at least two edits, so four is optimal."
+      }
+    ]
+  }
+]

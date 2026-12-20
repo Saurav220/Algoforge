@@ -41,7 +41,7 @@ class ForgeModel(app:Application):AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 lessons=withContext(Dispatchers.IO) {
-                    listOf("arrays.json", "strings.json").flatMap { file ->
+                    listOf("arrays.json", "strings.json", "advanced_strings.json").flatMap { file ->
                         app.assets.open(file).bufferedReader().use { Json.decodeFromString<List<Lesson>>(it.readText()) }
                     }
                 }
