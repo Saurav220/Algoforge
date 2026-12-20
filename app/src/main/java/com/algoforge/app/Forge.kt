@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.*
             return@MaterialTheme
         }
         val save=model::update
+        val opponent=Opponent.entries.find { it.page==page }
         val lesson=lessons.find { it.id==p.current } ?: lessons.first()
         val next=lessons.firstOrNull { (p.positions[it.id]?:0)>0 && it.id==p.current }
             ?: lessons.firstOrNull { (p.positions[it.id]?:0)>0 }
@@ -58,12 +59,12 @@ import androidx.compose.ui.unit.*
                 }
             }
         }) { insets ->
-            key(tab,page,chapter,when(page){"boss"->p.boss.stage;"sentinel"->p.sentinel.stage;else->0},p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
+            key(tab,page,chapter,opponent?.let{p.encounter(it).stage}?:0,p.name.isBlank(),if(page=="lesson") lesson.id else "",if(page=="lesson")p.step else 0) {
                 Column(Modifier.fillMaxSize().padding(insets).imePadding().verticalScroll(rememberScrollState())
                     .padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     when {
                         p.name.isBlank()->Welcome(p,save)
-                        page=="boss" || page=="sentinel"->Guardian(p,page=="sentinel",save,{page="";tab=2},{id->
+                        opponent!=null->Guardian(p,opponent,save,{page="";tab=2},{id->
                             tab=2
                             start(lessons.first{it.id==id},true)
                         })
@@ -80,12 +81,28 @@ import androidx.compose.ui.unit.*
                         tab==0->Home(p,lessons,next,{start(next)},{tab=it})
                         tab==1->{
                             Label("LEARNING PATH   /   PYTHON")
-                            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                                listOf("Basics","Traversal","Pointers").forEachIndexed { index,title ->
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+                                listOf("Basics","Traversal","Pointers","Ranges").forEachIndexed { index,title ->
                                     FilterChip(chapter==index,{chapter=index},{Text(title,fontSize=13.sp)})
                                 }
                             }
-                            if(chapter==2) {
+                            if(chapter==3) {
+                                Heading("Subarrays, subsequences & subsets",24)
+                                Body("Select positions, compare patterns and trace sums across a range.")
+                                Panel {
+                                    Label("RANGE LABS")
+                                    val labels=listOf("Highlight","Enumerate","Fixed width","Running sum","Subsequence","Subsets","Bitmask","Mixed drill","Prefix sums","Growth")
+                                    labels.withIndex().toList().chunked(2).forEach { pair ->
+                                        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                                            pair.forEach { (n,text) ->
+                                                OutlinedButton(onClick={start(lessons.first{it.id==rangeModes[n]},true)},
+                                                    modifier=Modifier.weight(1f),contentPadding=PaddingValues(6.dp)){Text(text)}
+                                            }
+                                        }
+                                    }
+                                }
+                                BossEntry(p,Opponent.WARDEN){page="warden"}
+                            } else if(chapter==2) {
                                 Heading("In-place & two pointers",24)
                                 Body("Watch each swap or write. Compare pair searches on the same sorted input.")
                                 Panel {
@@ -98,7 +115,7 @@ import androidx.compose.ui.unit.*
                                         }
                                     }
                                 }
-                                BossEntry(p,true){page="sentinel"}
+                                BossEntry(p,Opponent.SENTINEL){page="sentinel"}
                             } else if(chapter==1) {
                                 Heading("Traversal & aggregation",25)
                                 Body("Choose a loop to trace. Edit the values, predict the next state and step through the Python code.")
@@ -129,8 +146,9 @@ import androidx.compose.ui.unit.*
                             }
                             }
                             lessons.forEachIndexed { i,l ->
-                                val section=when(l.id){in pointerModes->2;in modes->1;else->0}
+                                val section=when(l.id){in rangeModes->3;in pointerModes->2;in modes->1;else->0}
                                 if(section!=chapter) return@forEachIndexed
+                                if(i==30) Label("31–40    /    RANGES AND SELECTIONS")
                                 if(i==20) Label("21–30    /    IN-PLACE & POINTERS")
                                 if(i in listOf(0,5)) Label(if(i==0)"01–05    /    INDEXING" else "06–10    /    OPERATIONS")
                                 Panel(Modifier.clickable{start(l)}) {
@@ -143,7 +161,7 @@ import androidx.compose.ui.unit.*
                                 }
                             }
                         }
-                        tab==2->Arena(p,save){page=if(it)"sentinel" else "boss"}
+                        tab==2->Arena(p,save){page=it.page}
                         tab==3->Library(p,lessons,save)
                         else->Profile(p,lessons,save)
                     }
@@ -213,7 +231,7 @@ import androidx.compose.ui.unit.*
         IconButton(onClick=exit){Icon(Icons.Default.Close,"Close lesson")}
         Label("ARRAYS   /   ${p.step+1} OF ${l.tasks.size}")
         Spacer(Modifier.weight(1f))
-        if(l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
+        if(l.id in rangeModes || l.id in modes || l.id in pointerModes || l.id in setOf("arrays.insert","arrays.delete","arrays.slice","arrays.copy","arrays.cost"))
             TextButton(onClick=toggleLab){Text(if(lab)"Close lab" else "Open lab")}
     }
     LinearProgressIndicator(progress={(p.step+1f)/l.tasks.size},modifier=Modifier.fillMaxWidth().height(6.dp).clip(rounded),trackColor=colors.surfaceVariant)

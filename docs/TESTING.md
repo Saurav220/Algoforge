@@ -17,6 +17,9 @@ Use a disposable emulator upgraded from v0.3 with one completed lesson, four due
 ## Version 0.5 checks
 On an emulator with a single completed lesson, four due cards and a Guardian victory, upgrade in place and run python tools/sentinel.py from Home before starting Sentinel. The script exercises a wrong answer, restart, typed answers, victory, rematch and combined 545 XP. Run python tools/pointers.py from Home on a Pixel 5 emulator for comparison, rotation and compaction. JVM tests include empty inputs, duplicate values, negative targets, modulo rotations and both boss awards across merge and backup.
 
+## Version 0.6 checks
+With an emulator upgraded from v0.5 (545 XP, four due cards, Guardian and Sentinel victories), run `python tools/warden.py` from Home before starting Warden. Set `FORGE_EMULATOR` when multiple ADB devices are attached. The script verifies a wrong answer, retry, forced restart, typed answers, victory, rematch and 795 XP. Run `python tools/ranges.py` from Home to check Prefix sums, Enumerate step/back, Bitmask selection, Mixed drill and Growth counts. JVM tests in RangeTest.kt cover the 10 new lessons, unique non-empty intervals, invalid interval and prefix bounds, duplicate-value bitmasks, prefix/cost summation invariants, 50 deterministic Warden runs, a v0.5 JSON backup fixture without `warden` and independent three-boss merge/backup checks.
+
 ## Offline Python feasibility
 The optional :probe project is a separate test application with a fixed sum and no external source input. Run `./gradlew -Pprobe :probe:assembleDebug` to build it. The ordinary app build excludes the module.
 

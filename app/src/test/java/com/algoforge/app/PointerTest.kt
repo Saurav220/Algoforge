@@ -44,7 +44,7 @@ class PointerTest {
     }
     @Test fun independentBossProgressAndRewards() {
         val old=Progress(name="Me",boss=Boss(stage=5))
-        var p=old.strike("wrong",true)
+        var p=old.strike("wrong",Opponent.SENTINEL)
         assertEquals(0,p.sentinel.stage)
         assertEquals(1,p.sentinel.misses)
         assertEquals(250,p.xp)
@@ -52,13 +52,13 @@ class PointerTest {
             for(q in sentinelBattle(p.sentinel.run)) {
                 assertTrue(q.lesson in pointerModes)
                 assertEquals(1,q.options.count{it==q.answer})
-                p=restore(export(p.strike(q.answer,true)),lessons)
+                p=restore(export(p.strike(q.answer,Opponent.SENTINEL)),lessons)
                 assertEquals(old.boss,p.boss)
             }
             assertEquals(500,p.xp)
             assertEquals(500,p.merge(old).xp)
             assertEquals(500,old.merge(p).xp)
-            p=p.rematch(true)
+            p=p.rematch(Opponent.SENTINEL)
             assertEquals(0,p.sentinel.stage)
         }
         assertThrows(Exception::class.java){restore(export(old.copy(sentinel=Boss(stage=7))),lessons)}

@@ -16,6 +16,7 @@ import kotlinx.coroutines.delay
 @Composable fun Lab(id:String) {
     when(id) {
         in modes -> LoopLab(id)
+        in rangeModes -> RangeLab(id)
         in pointerModes -> PointerLab(id)
         "arrays.insert","arrays.delete" -> ShiftLab(id=="arrays.insert")
         "arrays.slice" -> SliceLab()

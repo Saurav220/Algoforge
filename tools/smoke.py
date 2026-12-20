@@ -2,7 +2,7 @@
 import os, subprocess, time, re, xml.etree.ElementTree as ET
 adb=os.path.join(os.environ["LOCALAPPDATA"],"Android","Sdk","platform-tools","adb.exe")
 def shell(*args):
-    return subprocess.check_output([adb,"-e","shell",*args],timeout=20).decode("utf-8")
+    return subprocess.check_output([adb,"-s",os.getenv("FORGE_EMULATOR","emulator-5554"),"shell",*args],timeout=20).decode("utf-8")
 def find(label,tap=True):
     for _ in range(6):
         time.sleep(.35)

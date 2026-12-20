@@ -1,6 +1,6 @@
 # AlgoForge
 
-An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.5 has 30 lessons with 123 questions across Basics, Traversal and Pointers. Arena includes Array Guardian, Shift Sentinel and Pointer Pilot.
+An offline Android trainer for learning Python algorithms through short, interactive challenges. Version 0.6 has 40 lessons with 163 questions across Basics, Traversal, Pointers and Ranges. Arena includes Range Warden, Shift Sentinel, Array Guardian and Pointer Pilot.
 
 ## Try it
 Open Home and tap Start lesson. Tap a score in the array, then use Continue to save your place. Finish all five questions to earn 45 XP and unlock five recall cards in Library. Open Arena → Pointer Pilot to steer the two pointers. Try explaining why the discarded number cannot be part of any remaining solution.
@@ -20,7 +20,13 @@ For compaction, R reads the next candidate and W marks the write destination. Ke
 Open Arena → Challenge Guardian. Clear five stages without a timer. Wrong answers offer a retry or a related lesson. Return via Arena → Resume battle. The last two stages require typing a Python keyword and a number. Clearing all five awards a badge and 250 XP once. Rematches change the inputs and keep the award. The app uses checked answers and built-in traces. There is no free-form Python execution.
 
 ## Second mini-boss
-Open Arena → Challenge Sentinel. Identify stable movement, discard a pair endpoint, repair the reversal guard, predict a rotated value and count a compacted prefix. A miss offers practice in the related lab. Use Arena → Resume Sentinel to continue. Both bosses have independent badges, saved stages and a one-time 250 XP award each.
+Open Arena → Challenge Sentinel. Identify stable movement, discard a pair endpoint, repair the reversal guard, predict a rotated value and count a compacted prefix. A miss offers practice in the related lab. Use Arena → Resume Sentinel to continue.
+
+## Subarrays, subsequences and subsets
+Open Learn → Ranges. Start with Highlight to tap two endpoints and inspect Python half-open slices `a[start:stop]`. Use Enumerate and Fixed width to step through intervals and sliding-window updates, and Running sum to compare additions against rescanning reads. Subsequence, Subsets and Bitmask map positions to bits (`0b...`, rightmost bit controls index 0) and show how repeated values collapse in a set. Mixed drill quizzes nine prompts across all three concepts, Prefix sums builds the `P` table with `P[stop] − P[start]`, and Growth compares quadratic intervals, cubic rescanning and exponential masks. Labs accept one to five integers from −9 to 9.
+
+## Third mini-boss
+Open Arena → Challenge Warden. Classify a prompt, pick a Python slice range, choose the prefix-sum formula, count non-empty contiguous ranges and count set bits in a mask. A miss offers practice in the related lab. Use Arena → Resume Warden to continue. All three bosses have independent badges, saved stages and a one-time 250 XP award each.
 
 ## Build
 Use JDK 17 and Android SDK 37. Set ANDROID_HOME or sdk.dir in local.properties. On Windows run

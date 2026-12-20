@@ -70,22 +70,38 @@ fun battle(run:Int):List<Challenge> {
     )
 }
 
-fun Progress.encounter(second:Boolean)=if(second) sentinel else boss
-fun challenges(second:Boolean,run:Int)=if(second) sentinelBattle(run) else battle(run)
-
-private fun Progress.recordEncounter(second:Boolean,value:Boss)=
-    if(second) copy(sentinel=value) else copy(boss=value)
-
-fun Progress.strike(response:String,second:Boolean=false):Progress {
-    val state=encounter(second)
-    if(state.stage==5) return this
-    val q=challenges(second,state.run)[state.stage]
-    if(response.trim()!=q.answer) return recordEncounter(second,state.copy(misses=state.misses+1))
-    val next=state.copy(stage=state.stage+1)
-    return recordEncounter(second,next).copy(dates=if(next.stage==5) dates+today() else dates)
+enum class Opponent(val title:String,val nickname:String,val page:String) {
+    GUARDIAN("Array Guardian","Guardian","boss"),
+    SENTINEL("Shift Sentinel","Sentinel","sentinel"),
+    WARDEN("Range Warden","Warden","warden")
 }
 
-fun Progress.rematch(second:Boolean=false):Progress {
-    val state=encounter(second)
-    return if(state.stage==5) recordEncounter(second,Boss(run=state.run+1)) else this
+fun Progress.encounter(opponent:Opponent)=when(opponent) {
+    Opponent.GUARDIAN->boss
+    Opponent.SENTINEL->sentinel
+    Opponent.WARDEN->warden
+}
+fun challenges(opponent:Opponent,run:Int)=when(opponent) {
+    Opponent.GUARDIAN->battle(run)
+    Opponent.SENTINEL->sentinelBattle(run)
+    Opponent.WARDEN->wardenBattle(run)
+}
+private fun Progress.recordEncounter(opponent:Opponent,value:Boss)=when(opponent) {
+    Opponent.GUARDIAN->copy(boss=value)
+    Opponent.SENTINEL->copy(sentinel=value)
+    Opponent.WARDEN->copy(warden=value)
+}
+
+fun Progress.strike(response:String,opponent:Opponent=Opponent.GUARDIAN):Progress {
+    val state=encounter(opponent)
+    if(state.stage==5) return this
+    val q=challenges(opponent,state.run)[state.stage]
+    if(response.trim()!=q.answer) return recordEncounter(opponent,state.copy(misses=state.misses+1))
+    val next=state.copy(stage=state.stage+1)
+    return recordEncounter(opponent,next).copy(dates=if(next.stage==5) dates+today() else dates)
+}
+
+fun Progress.rematch(opponent:Opponent=Opponent.GUARDIAN):Progress {
+    val state=encounter(opponent)
+    return if(state.stage==5) recordEncounter(opponent,Boss(run=state.run+1)) else this
 }

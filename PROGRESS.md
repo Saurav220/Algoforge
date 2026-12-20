@@ -1,5 +1,17 @@
 # AlgoForge progress
 
+## 0.6.0 • Subarrays, subsequences and subsets
+- Learn → Ranges adds ten lessons and ten interactive labs. The catalogue now has 40 lessons and 163 questions. All original questions and IDs remain intact.
+- Endpoint highlighting, subarray enumeration, fixed-width sliding windows, running-sum versus rescanning work counts, subsequences and subsets with duplicate collapse, bitmask toggling, a nine-prompt mixed contrast drill, prefix-sum table queries and O(n²)/O(n³)/O(2ⁿ) growth comparison.
+- Range Warden adds a third mini-boss with a violet bracket-diamond badge, five independent stages, practice links, rematches and a one-time 250 XP reward. All three encounters persist and merge independently in backups.
+- Signed debug APK in dist/AlgoForge-0.6.0-debug.apk. Install over v0.5 with the same key. Export progress before uninstalling.
+
+## Verified on 0.6.0
+32 JVM tests passed, including v0.3 and v0.5 backup fixtures, 50 deterministic Warden runs, invalid interval and prefix bounds, prefix/cost invariants and independent three-boss merge checks. The Android 15 AlgoForge35 emulator retained 545 XP, four due cards and the Guardian and Sentinel victories on upgrade from v0.5. `tools/warden.py` verified a mistake, retry, forced restart, typed answers, first win, rematch and 795 XP. After reinstalling the rebuilt APK over v0.6, Home retained 795 XP, four due cards and 1 of 40 lessons complete; `tools/ranges.py` passed (prefix sums, enumeration step/back, bitmask selection, mixed drill and growth counts); Subsets duplicate-collapse copy and Running sum singular/plural labels were verified; and six screenshots plus the Warden battle screen were visually checked. APK v2 signature verified. Physical devices, other API levels, screen readers and exhaustive checks of every lesson remain untested.
+
+## Next
+Continue with hashing, sliding windows and prefix sums with hashing. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
+
 ## 0.5.0 • In-place manipulation and two pointers
 - Learn → Pointers contains ten lessons and ten interactive labs. The updated catalogue has 30 lessons and 123 questions. All original questions and IDs remain intact.
 - Animated swap, reversal and rotation, side-by-side check counts on shared sorted inputs, read/write compaction, moving zeroes, sorted deduplication, removing values and pattern selection.
@@ -8,9 +20,6 @@
 
 ## Verified on 0.5.0
 24 JVM tests passed. The Android 15 emulator retained 295 XP, four due cards and the Guardian victory on upgrade. The Sentinel test covered a mistake, retry, forced restart, typed responses, first win and rematch at 545 XP. The final pointer test verified 6 versus 3 checks, a match at indices 1 and 3, rotation, stable zero movement and the unique prefix. The APK signature verified. No physical device testing or exhaustive screen coverage.
-
-## Next
-Continue with subarrays and subsequences. Free-form Python execution remains pending. See docs/TESTING.md for the separate runtime probe.
 
 ## 0.4.0 • Traversal and aggregation
 - 21 lessons and 87 questions. Running totals retains its original IDs and joins nine additional traversal lessons. Ten labs show loop state with step, rewind, play and editable examples.

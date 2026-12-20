@@ -16,5 +16,8 @@ Pointers.kt records snapshots for each comparison, swap or compaction decision. 
 
 The second encounter uses the same stage rules as the Guardian and a separate defaulted sentinel field. Old JSON checksums remain readable because default state is omitted. Merge selects the furthest run and stage separately for each boss. Independent victories contribute 250 XP each. Rematches use seeded inputs.
 
+## Ranges, selections and Range Warden
+Ranges.kt defines interval generation (`intervals`), bitmask position selection (`selected`), prefix sums (`prefix` and `query`), cubic rescan cost (`directCost`), the nine contrast drills and `wardenBattle`. RangeLab.kt renders endpoint highlighting, step-by-step range enumeration, fixed-width windows, bitmask toggles, the mixed drill, prefix tables and growth bars. Traversal.kt and Guardian.kt share an `Opponent` enum (`GUARDIAN`, `SENTINEL`, `WARDEN`) so all three encounters use the same stage progression, save/resume, retry and rematch flow. `Progress.warden` defaults to an untouched `Boss()`, keeping v0.3 and v0.5 backup checksums valid when default values are omitted. Merge compares each boss independently and awards 250 XP once per victory.
+
 ## Visual system
 Midnight background #0D1117, graphite panels, orange primary actions, cyan active cells and green completion. Paper, OLED and system options are available. Plus Jakarta Sans for prose and JetBrains Mono for code. Byte is an original Android vector. Buttons, index labels, pointer letters and sum feedback work together to explain the active positions.

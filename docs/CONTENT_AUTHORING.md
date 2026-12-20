@@ -17,3 +17,5 @@ Keep existing lesson IDs and task order stable. The 18 original IDs retain their
 - Two pointers (10) covers motivation, opposite ends, reversal, pairs, correctness, duplicates, read and write pointers, moving zeroes, recognition and an unfamiliar challenge.
 
 Version 0.5 includes ten lessons per chapter. The original arrays.pairs ID and five questions now sit alongside nine in-place and pointer lessons. Keep pointerModes and the lab shortcuts in the same order. Running totals retains arrays.traversal and all four original keys. The nine additional lessons use explicit question IDs. Use the order in Traversal.kt for lab shortcuts. Both mini-bosses have challenges separate from the 123 recall cards.
+
+Version 0.6 adds a fourth chapter of ten lessons for subarrays, subsequences and subsets (40 lessons and 163 questions total). Keep `rangeModes` in Ranges.kt aligned with the Range Labs shortcut labels in Forge.kt. All 40 new tasks use explicit semantic IDs (`arrays.<lesson>.<task>`). All three mini-bosses keep their challenges separate from the 163 recall cards.

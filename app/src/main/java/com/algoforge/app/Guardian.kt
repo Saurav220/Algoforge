@@ -16,7 +16,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalFocusManager
 
-@Composable internal fun GuardianBadge(won:Boolean,second:Boolean=false) {
+@Composable internal fun GuardianBadge(won:Boolean,opponent:Opponent=Opponent.GUARDIAN) {
     val glow=if(won) colors.tertiary else colors.primary
     val colorsForSentinel=colors.secondary
     Canvas(Modifier.size(68.dp)) {
@@ -29,7 +29,16 @@ import androidx.compose.ui.platform.LocalFocusManager
             p.close()
             drawPath(p,color)
         }
-        if(second) {
+        if(opponent==Opponent.WARDEN) {
+            val violet=if(won)glow else Color(0xffb59bff)
+            plate(violet,50,1,96,30,85,79,50,99,15,79,4,30)
+            plate(ink,50,13,85,36,76,71,50,86,24,71,15,36)
+            plate(violet,23,32,39,32,39,39,31,39,31,61,39,61,39,68,23,68)
+            plate(violet,77,32,61,32,61,39,69,39,69,61,61,61,61,68,77,68)
+            plate(glow,50,32,61,50,50,68,39,50)
+            return@Canvas
+        }
+        if(opponent==Opponent.SENTINEL) {
             val cyan=if(won)glow else colorsForSentinel
             plate(cyan,50,2,94,23,91,72,50,98,9,72,6,23)
             plate(ink,50,12,85,29,81,66,50,86,19,66,15,29)
@@ -47,36 +56,36 @@ import androidx.compose.ui.platform.LocalFocusManager
     }
 }
 
-@Composable fun BossEntry(p:Progress,second:Boolean=false,open:()->Unit) {
-    val state=p.encounter(second)
+@Composable fun BossEntry(p:Progress,opponent:Opponent=Opponent.GUARDIAN,open:()->Unit) {
+    val state=p.encounter(opponent)
     Panel(Modifier.clickable(onClick=open)) {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            GuardianBadge(state.cleared,second)
+            GuardianBadge(state.cleared,opponent)
             Column {
                 Label(if(state.cleared)"VICTORY   /   250 XP" else "MINI-BOSS   /   +250 XP",colors.primary)
-                Heading(if(second)"Shift Sentinel" else "Array Guardian",20)
+                Heading(opponent.title,20)
             }
         }
         Body("Five challenges • No timer • Progress saved")
         Action(when(state.stage) {
-            0->if(second)"Challenge Sentinel" else "Challenge Guardian"
-            5->if(second)"Sentinel victory" else "View victory"
-            else->if(second)"Resume Sentinel" else "Resume battle"
+            0->"Challenge ${opponent.nickname}"
+            5->if(opponent==Opponent.GUARDIAN)"View victory" else "${opponent.nickname} victory"
+            else->if(opponent==Opponent.GUARDIAN)"Resume battle" else "Resume ${opponent.nickname}"
         },open)
     }
 }
 
-@Composable fun Guardian(p:Progress,second:Boolean,save:(Progress)->Unit,exit:()->Unit,train:(String)->Unit) {
-    val boss=p.encounter(second)
+@Composable fun Guardian(p:Progress,opponent:Opponent,save:(Progress)->Unit,exit:()->Unit,train:(String)->Unit) {
+    val boss=p.encounter(opponent)
     val done=boss.stage==5
     Row(verticalAlignment=Alignment.CenterVertically) {
         IconButton(onClick=exit){ Icon(androidx.compose.material.icons.Icons.Default.Close,"Leave battle") }
         Label("MINI-BOSS   /   RUN ${boss.run+1}")
     }
     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
-        GuardianBadge(done,second)
+        GuardianBadge(done,opponent)
         Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            Heading(if(second)"Shift Sentinel" else "Array Guardian",22)
+            Heading(opponent.title,22)
             Row(horizontalArrangement=Arrangement.spacedBy(4.dp)) {
                 repeat(5) { i ->
                     Box(Modifier.weight(1f).height(9.dp).background(if(i<5-boss.stage)colors.primary else colors.surfaceVariant,rounded))
@@ -88,23 +97,23 @@ import androidx.compose.ui.platform.LocalFocusManager
     if(done) {
         Panel {
             Label(if(boss.misses==0)"FLAWLESS VICTORY" else "VICTORY",colors.tertiary)
-            Heading(if(second)"Sentinel defeated" else "Guardian defeated",25)
+            Heading("${opponent.nickname} defeated",25)
             Body(if(boss.run==0)"First victory earned 250 XP. Your badge is in Profile." else "Rematch cleared. First-victory XP is already yours.")
             Body("Mistakes this run   ${boss.misses}   •   Total XP   ${p.xp}")
-            Action("Rematch"){save(p.rematch(second))}
+            Action("Rematch"){save(p.rematch(opponent))}
             TextButton(onClick=exit){Text("Back to Arena")}
         }
         return
     }
-    val q=remember(boss.run,boss.stage){challenges(second,boss.run)[boss.stage]}
-    var response by rememberSaveable(boss.stage){mutableStateOf("")}
-    var missed by rememberSaveable(boss.stage){mutableStateOf(false)}
+    val q=remember(opponent,boss.run,boss.stage){challenges(opponent,boss.run)[boss.stage]}
+    var response by rememberSaveable(opponent.name,boss.run,boss.stage){mutableStateOf("")}
+    var missed by rememberSaveable(opponent.name,boss.run,boss.stage){mutableStateOf(false)}
     val focus=LocalFocusManager.current
     fun attempt(value:String) {
         if(missed || value.isBlank()) return
         focus.clearFocus()
-        val updated=p.strike(value,second)
-        missed=updated.encounter(second).stage==boss.stage
+        val updated=p.strike(value,opponent)
+        missed=updated.encounter(opponent).stage==boss.stage
         save(updated)
     }
     Panel {

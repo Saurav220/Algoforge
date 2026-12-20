@@ -71,17 +71,16 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     }
 }
 
-@Composable fun Arena(p:Progress,save:(Progress)->Unit,battle:(Boolean)->Unit) {
+@Composable fun Arena(p:Progress,save:(Progress)->Unit,battle:(Opponent)->Unit) {
     var pilot by rememberSaveable { mutableStateOf(false) }
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         FilterChip(!pilot,{pilot=false},{Text("Mini-boss")})
         FilterChip(pilot,{pilot=true},{Text("Pointer Pilot")})
     }
     if(!pilot) {
-        BossEntry(p){battle(false)}
-        BossEntry(p,true){battle(true)}
+        Opponent.entries.reversed().forEach { opponent -> BossEntry(p,opponent){battle(opponent)} }
         Heading("Prepare for battle",20)
-        Body("Train for the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
+        Body("Train for the Warden in Ranges and the Guardian in Traversal. For the Sentinel, practise pair elimination, rotation and stable filtering in Pointers. Retry any missed stage.")
         return
     }
     var round by remember { mutableStateOf(PairRound.generate()) }
@@ -134,8 +133,14 @@ fun cards(p:Progress,lessons:List<Lesson>)=lessons.filter { it.id in p.completed
     }
     if(p.sentinel.cleared) Panel {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            GuardianBadge(true,true)
+            GuardianBadge(true,Opponent.SENTINEL)
             Column { Label("FIRST VICTORY  •  250 XP");Heading("Shift Sentinel",18) }
+        }
+    }
+    if(p.warden.cleared) Panel {
+        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            GuardianBadge(true,Opponent.WARDEN)
+            Column { Label("FIRST VICTORY  •  250 XP");Heading("Range Warden",18) }
         }
     }
     Heading("Theme",20)

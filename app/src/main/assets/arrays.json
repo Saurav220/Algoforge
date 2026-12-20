@@ -2109,5 +2109,675 @@
         "why": "Equal values at two distinct positions form a valid pair."
       }
     ]
+  },
+  {
+    "id": "arrays.range",
+    "title": "What makes a subarray?",
+    "intro": "Choose a starting position and an ending position. A non-empty subarray keeps every item in between. In Python a[l:r] stops just before r.",
+    "tasks": [
+      {
+        "id": "arrays.range.gap",
+        "prompt": "Which selection is a contiguous subarray?",
+        "code": "a = [3, 8, 2, 6]",
+        "choices": [
+          "[3, 2]",
+          "[8, 2]",
+          "[6, 2]"
+        ],
+        "answer": "[8, 2]",
+        "values": [],
+        "guide": "Can you cover it with one uninterrupted highlight?",
+        "hint": "Read adjacent values from left to right.",
+        "why": "8 and 2 occupy consecutive positions. The others skip or reverse positions."
+      },
+      {
+        "id": "arrays.range.single",
+        "prompt": "Is one item a non-empty subarray?",
+        "code": "a = [4, 9, 2]\na[1:2]",
+        "choices": [
+          "No",
+          "Only at index 0",
+          "Yes"
+        ],
+        "answer": "Yes",
+        "values": [],
+        "guide": "How many values are in this slice?",
+        "hint": "There is no gap inside a single position.",
+        "why": "A range of length one is contiguous."
+      },
+      {
+        "id": "arrays.range.stop",
+        "prompt": "Which items does a[1:4] select?",
+        "code": "a = [9, 3, 1, 7, 8]",
+        "choices": [
+          "[3, 1, 7]",
+          "[3, 1, 7, 8]",
+          "[9, 3, 1, 7]"
+        ],
+        "answer": "[3, 1, 7]",
+        "values": [],
+        "guide": "Which endpoint is excluded?",
+        "hint": "Visit indices 1, 2 and 3.",
+        "why": "The slice ends before index 4. Its length is 4 − 1."
+      },
+      {
+        "id": "arrays.range.empty",
+        "prompt": "What is the length of a[2:2]?",
+        "code": "a = [1, 4, 7]",
+        "choices": [
+          "1",
+          "0",
+          "2"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Is any index both at least 2 and below 2?",
+        "hint": "Subtract the start from the stop.",
+        "why": "The empty slice is valid Python but excluded when counting non-empty ranges."
+      }
+    ]
+  },
+  {
+    "id": "arrays.enumerateRanges",
+    "title": "Enumerate every range",
+    "intro": "Fix the left endpoint. Extend the right boundary one slot at a time. Then advance the left endpoint and repeat.",
+    "tasks": [
+      {
+        "id": "arrays.enumerateRanges.first",
+        "prompt": "How many non-empty ranges start at index 0?",
+        "code": "a = [4, 7, 3, 1]",
+        "choices": [
+          "3",
+          "10",
+          "4"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "How far can the right end move?",
+        "hint": "A slice can stop at 1, 2, 3 or 4.",
+        "why": "Each possible stop determines one range from index 0."
+      },
+      {
+        "id": "arrays.enumerateRanges.inner",
+        "prompt": "Fill the blank to include every non-empty slice once.",
+        "code": "for l in range(n):\n    for r in range(___):\n        visit(l, r)",
+        "choices": [
+          "l + 1, n + 1",
+          "l, n",
+          "l + 1, n"
+        ],
+        "answer": "l + 1, n + 1",
+        "values": [],
+        "guide": "Can r equal n?",
+        "hint": "The smallest stop is l + 1 and the largest is n.",
+        "why": "The range stop is exclusive, so n + 1 allows r to reach n."
+      },
+      {
+        "id": "arrays.enumerateRanges.triangle",
+        "prompt": "How many non-empty subarrays exist by position?",
+        "code": "a = [2, 2, 2]",
+        "choices": [
+          "3",
+          "6",
+          "8"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Do equal values merge two different index ranges?",
+        "hint": "Count 3 starts at length one, 2 at length two and 1 at length three.",
+        "why": "The six intervals contain only three different value lists. We count intervals here."
+      },
+      {
+        "id": "arrays.enumerateRanges.total",
+        "prompt": "How many non-empty subarrays are there for n = 8?",
+        "code": "count = n * (n + 1) // 2",
+        "choices": [
+          "28",
+          "64",
+          "36"
+        ],
+        "answer": "36",
+        "values": [],
+        "guide": "Can both endpoints select just one item?",
+        "hint": "Add the integers from 1 to 8.",
+        "why": "Each left index has n − l valid stops. Their sum is 36."
+      }
+    ]
+  },
+  {
+    "id": "arrays.fixed",
+    "title": "Slide a fixed range",
+    "intro": "A window is a contiguous range. When its width stays fixed, each step loses one left value and gains one right value.",
+    "tasks": [
+      {
+        "id": "arrays.fixed.number",
+        "prompt": "How many windows of length 3 fit?",
+        "code": "a = [2, 5, 1, 4, 8]",
+        "choices": [
+          "3",
+          "2",
+          "5"
+        ],
+        "answer": "3",
+        "values": [],
+        "guide": "Which index starts the last window?",
+        "hint": "Starts can be 0, 1 and 2.",
+        "why": "For 1 ≤ k ≤ n there are n − k + 1 starts."
+      },
+      {
+        "id": "arrays.fixed.update",
+        "prompt": "The first width-3 sum is 8. What is the next sum?",
+        "code": "a = [2, 5, 1, 4]\ntotal = 8",
+        "choices": [
+          "12",
+          "10",
+          "6"
+        ],
+        "answer": "10",
+        "values": [],
+        "guide": "Which value leaves and which arrives?",
+        "hint": "Subtract 2 and add 4.",
+        "why": "The new range [5, 1, 4] sums to 10."
+      },
+      {
+        "id": "arrays.fixed.edges",
+        "prompt": "How many width-4 windows fit in three items?",
+        "code": "n = 3\nk = 4",
+        "choices": [
+          "1",
+          "3",
+          "0"
+        ],
+        "answer": "0",
+        "values": [],
+        "guide": "Can a full window be formed?",
+        "hint": "The width exceeds the length.",
+        "why": "There are no valid starts. Handle this case before computing the first sum."
+      },
+      {
+        "id": "arrays.fixed.negative",
+        "prompt": "Does subtracting the outgoing value and adding the incoming one work with negative numbers at fixed width?",
+        "code": "a = [4, -6, 3]\nk = 2",
+        "choices": [
+          "Yes",
+          "Only with sorted input",
+          "No"
+        ],
+        "answer": "Yes",
+        "values": [],
+        "guide": "Does adding a negative number change the identity?",
+        "hint": "Both windows share the middle item.",
+        "why": "The first sum is −2. Subtract 4 and add 3 to get −3. No monotonicity is required."
+      }
+    ]
+  },
+  {
+    "id": "arrays.rangeTotals",
+    "title": "Reuse a running sum",
+    "intro": "Start a sum at zero for each new left endpoint. Adding the next value extends that range in constant time, even with negative numbers.",
+    "tasks": [
+      {
+        "id": "arrays.rangeTotals.extend",
+        "prompt": "What is total after visiting indices 1 and 2?",
+        "code": "a = [4, -2, 7, 1]\ntotal = 0\nfor r in range(1, 3):\n    total += a[r]",
+        "choices": [
+          "9",
+          "5",
+          "10"
+        ],
+        "answer": "5",
+        "values": [],
+        "guide": "Which item is outside the range?",
+        "hint": "Start at −2 and add 7.",
+        "why": "The value at index 0 never enters this range."
+      },
+      {
+        "id": "arrays.rangeTotals.reset",
+        "prompt": "Where should total = 0 go to enumerate sums for every start?",
+        "code": "for l in range(n):\n    for r in range(l, n):\n        total += a[r]",
+        "choices": [
+          "Inside the inner loop",
+          "Before both loops",
+          "Inside the outer loop before the inner loop"
+        ],
+        "answer": "Inside the outer loop before the inner loop",
+        "values": [],
+        "guide": "When does an independent range begin?",
+        "hint": "Each new left endpoint needs a fresh total.",
+        "why": "Reset once per left endpoint. Then extend the total without discarding earlier values in that row."
+      },
+      {
+        "id": "arrays.rangeTotals.visits",
+        "prompt": "How many additions does the running method use for all non-empty ranges of four items?",
+        "code": "n = 4",
+        "choices": [
+          "10",
+          "20",
+          "4"
+        ],
+        "answer": "10",
+        "values": [],
+        "guide": "How much work adds one new endpoint?",
+        "hint": "Each of the 10 ranges needs one addition.",
+        "why": "The running method uses 4 + 3 + 2 + 1 additions. Summing each slice from scratch reads 20 values."
+      },
+      {
+        "id": "arrays.rangeTotals.bug",
+        "prompt": "Which statement avoids copying a slice for every range?",
+        "code": "for r in range(l, n):\n    ___",
+        "choices": [
+          "total = sum(a[l:r+1])",
+          "total += a[r]",
+          "total = 0"
+        ],
+        "answer": "total += a[r]",
+        "values": [],
+        "guide": "What work did the previous iteration already do?",
+        "hint": "Only one new item appeared.",
+        "why": "Extending a running sum avoids allocating and rescanning each slice."
+      }
+    ]
+  },
+  {
+    "id": "arrays.sequence",
+    "title": "Keep order and allow gaps",
+    "intro": "A subsequence keeps selected positions in their original order. Think of deleting items while leaving the others in place.",
+    "tasks": [
+      {
+        "id": "arrays.sequence.gaps",
+        "prompt": "Which is a subsequence with a gap?",
+        "code": "a = [8, 1, 3, 6]",
+        "choices": [
+          "[3, 8]",
+          "[8, 1]",
+          "[8, 3]"
+        ],
+        "answer": "[8, 3]",
+        "values": [],
+        "guide": "Which choice skips a position but keeps order?",
+        "hint": "Use indices 0 and 2.",
+        "why": "The 1 may be deleted. Reversing 3 and 8 is forbidden."
+      },
+      {
+        "id": "arrays.sequence.empty",
+        "prompt": "Can a subsequence contain no elements?",
+        "code": "a = [2, 7]",
+        "choices": [
+          "Yes",
+          "No",
+          "Only for an empty input"
+        ],
+        "answer": "Yes",
+        "values": [],
+        "guide": "Can you discard every position?",
+        "hint": "Each item can be skipped.",
+        "why": "Skipping everything yields the empty subsequence. Exclude it only when the task requires a non-empty answer."
+      },
+      {
+        "id": "arrays.sequence.count",
+        "prompt": "How many non-empty position selections exist?",
+        "code": "a = [1, 2, 3, 4]",
+        "choices": [
+          "16",
+          "15",
+          "10"
+        ],
+        "answer": "15",
+        "values": [],
+        "guide": "How many choices does each position have?",
+        "hint": "Take or skip each item, then remove the all-skip case.",
+        "why": "There are 2⁴ − 1 = 15 non-empty choices."
+      },
+      {
+        "id": "arrays.sequence.match",
+        "prompt": "Can the target be formed in order?",
+        "code": "a = [1, 5, 2, 7]\ntarget = [2, 5]",
+        "choices": [
+          "Yes",
+          "Only with contiguous indices",
+          "No"
+        ],
+        "answer": "No",
+        "values": [],
+        "guide": "Where is 5 relative to 2?",
+        "hint": "After picking 2, only 7 remains.",
+        "why": "Both items exist, but no 5 follows 2. Membership alone cannot establish order."
+      }
+    ]
+  },
+  {
+    "id": "arrays.subsets",
+    "title": "Choose a subset",
+    "intro": "A subset records membership. Order is irrelevant. For repeated input values, check whether the problem distinguishes positions, values or multiplicities.",
+    "tasks": [
+      {
+        "id": "arrays.subsets.order",
+        "prompt": "Are these different subsets of the same set?",
+        "code": "{2, 7} and {7, 2}",
+        "choices": [
+          "No",
+          "Yes",
+          "Only for sorted inputs"
+        ],
+        "answer": "No",
+        "values": [],
+        "guide": "Which members occur in each set?",
+        "hint": "Listing order does not change membership.",
+        "why": "The two sets have the same members."
+      },
+      {
+        "id": "arrays.subsets.size",
+        "prompt": "How many subsets does this set have, including the empty set?",
+        "code": "S = {1, 3, 8}",
+        "choices": [
+          "7",
+          "8",
+          "6"
+        ],
+        "answer": "8",
+        "values": [],
+        "guide": "What can you decide for each member?",
+        "hint": "There are three independent yes or no decisions.",
+        "why": "Two choices per distinct member give 2³ = 8."
+      },
+      {
+        "id": "arrays.subsets.duplicates",
+        "prompt": "How many distinct subsets of the set of values exist here?",
+        "code": "a = [2, 2, 4]\nS = set(a)",
+        "choices": [
+          "6",
+          "8",
+          "4"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "How many members remain after set conversion?",
+        "hint": "The set contains just 2 and 4.",
+        "why": "The subsets are {}, {2}, {4} and {2, 4}. Position selections would give eight masks."
+      },
+      {
+        "id": "arrays.subsets.cardinality",
+        "prompt": "How many subsets of exactly two members exist?",
+        "code": "S = {1, 2, 3, 4}",
+        "choices": [
+          "6",
+          "12",
+          "16"
+        ],
+        "answer": "6",
+        "values": [],
+        "guide": "Does choosing 1 then 2 differ from choosing 2 then 1?",
+        "hint": "Count unordered pairs.",
+        "why": "There are 4 × 3 ordered choices. Divide by 2 to remove reversal duplicates."
+      }
+    ]
+  },
+  {
+    "id": "arrays.mask",
+    "title": "Read a bitmask",
+    "intro": "Use one bit per input position. In these labs the rightmost bit selects index 0. A one keeps that position. A zero skips it.",
+    "tasks": [
+      {
+        "id": "arrays.mask.read",
+        "prompt": "Which positions are selected?",
+        "code": "mask = 0b1010",
+        "choices": [
+          "0 and 2",
+          "1 and 3",
+          "2 and 3"
+        ],
+        "answer": "1 and 3",
+        "values": [],
+        "guide": "Which side contains bit zero?",
+        "hint": "Count bits from the right starting at zero.",
+        "why": "The second and fourth bits from the right are set."
+      },
+      {
+        "id": "arrays.mask.values",
+        "prompt": "Which values survive in source order?",
+        "code": "a = [7, 3, 9, 4]\nmask = 0b0101",
+        "choices": [
+          "[3, 4]",
+          "[9, 7]",
+          "[7, 9]"
+        ],
+        "answer": "[7, 9]",
+        "values": [],
+        "guide": "Which powers of two add to 5?",
+        "hint": "Select indices 0 and 2.",
+        "why": "Read the chosen positions from low index to high index."
+      },
+      {
+        "id": "arrays.mask.test",
+        "prompt": "Which condition tests whether bit i is set?",
+        "code": "if ___:\n    keep(a[i])",
+        "choices": [
+          "mask & (1 << i)",
+          "mask == i",
+          "mask + i"
+        ],
+        "answer": "mask & (1 << i)",
+        "values": [],
+        "guide": "How can one bit be isolated?",
+        "hint": "Shift a single one into position i and use bitwise AND.",
+        "why": "The expression is nonzero exactly when that bit is set."
+      },
+      {
+        "id": "arrays.mask.limit",
+        "prompt": "Which loop visits every mask for n positions once?",
+        "code": "for mask in ___:\n    visit(mask)",
+        "choices": [
+          "range(n)",
+          "range(1 << n)",
+          "range(1, 1 << n)"
+        ],
+        "answer": "range(1 << n)",
+        "values": [],
+        "guide": "Which mask represents selecting nothing?",
+        "hint": "Include zero and exclude 2 raised to n.",
+        "why": "There are 2ⁿ masks from 0 through 2ⁿ − 1."
+      }
+    ]
+  },
+  {
+    "id": "arrays.distinguish",
+    "title": "Spot the difference",
+    "intro": "Ask whether gaps are allowed, then whether the original order matters. Pick the most specific structure the problem requires.",
+    "tasks": [
+      {
+        "id": "arrays.distinguish.span",
+        "prompt": "Choose the largest total for three consecutive days.",
+        "code": "Days in recorded order",
+        "choices": [
+          "Subsequence with gaps",
+          "Unordered subset",
+          "Subarray"
+        ],
+        "answer": "Subarray",
+        "values": [],
+        "guide": "Which word forbids skipping a day?",
+        "hint": "The selected days must be neighbours.",
+        "why": "A fixed-length contiguous window captures exactly three consecutive days."
+      },
+      {
+        "id": "arrays.distinguish.spell",
+        "prompt": "Delete letters to spell a target without moving any survivors. Which structure describes the allowed choices?",
+        "code": "source = \"FORGE\"\ntarget = \"FOE\"",
+        "choices": [
+          "Subsequence",
+          "Contiguous slice only",
+          "Unordered subset"
+        ],
+        "answer": "Subsequence",
+        "values": [],
+        "guide": "May you skip R and G?",
+        "hint": "Keep F, O and E in that order.",
+        "why": "The target uses a gap and preserves the order of letters."
+      },
+      {
+        "id": "arrays.distinguish.team",
+        "prompt": "Select any three distinct people for a team. Which structure fits?",
+        "code": "No roles or ranking",
+        "choices": [
+          "Subarray",
+          "Subset",
+          "Ordered permutation"
+        ],
+        "answer": "Subset",
+        "values": [],
+        "guide": "Would listing teammates backwards matter?",
+        "hint": "Only membership counts.",
+        "why": "The team is a size-three subset. No adjacency or ordering is required."
+      },
+      {
+        "id": "arrays.distinguish.overlap",
+        "prompt": "Is every non-empty contiguous slice also a subsequence?",
+        "code": "a = [3, 8, 1]\na[1:3]",
+        "choices": [
+          "No",
+          "Only if sorted",
+          "Yes"
+        ],
+        "answer": "Yes",
+        "values": [],
+        "guide": "Can a subsequence keep consecutive positions?",
+        "hint": "Gaps are optional.",
+        "why": "Contiguous selections preserve order. The converse fails when a subsequence skips an interior position."
+      }
+    ]
+  },
+  {
+    "id": "arrays.prefix",
+    "title": "Build a prefix sum",
+    "intro": "P[i] is the total of the first i items. Start with P[0] = 0. For a half-open range [l, r), remove the first l items from the first r.",
+    "tasks": [
+      {
+        "id": "arrays.prefix.build",
+        "prompt": "Which prefix table is correct?",
+        "code": "a = [3, -2, 5]",
+        "choices": [
+          "[0, 3, 1, 6]",
+          "[3, 1, 6]",
+          "[0, 3, -2, 5]"
+        ],
+        "answer": "[0, 3, 1, 6]",
+        "values": [],
+        "guide": "What is the total before any visit?",
+        "hint": "Begin at zero and add one item per step.",
+        "why": "The extra zero lets every range use the same subtraction."
+      },
+      {
+        "id": "arrays.prefix.query",
+        "prompt": "What is the sum of a[1:4]?",
+        "code": "a = [3, -2, 5, 1]\nP = [0, 3, 1, 6, 7]",
+        "choices": [
+          "7",
+          "4",
+          "3"
+        ],
+        "answer": "4",
+        "values": [],
+        "guide": "Which prefix includes exactly the first four items?",
+        "hint": "Subtract P[1] from P[4].",
+        "why": "7 − 3 = 4. The slice includes indices 1, 2 and 3."
+      },
+      {
+        "id": "arrays.prefix.inclusive",
+        "prompt": "Which expression sums indices l through r inclusive?",
+        "code": "P[0] = 0",
+        "choices": [
+          "P[r] - P[l]",
+          "P[l] - P[r + 1]",
+          "P[r + 1] - P[l]"
+        ],
+        "answer": "P[r + 1] - P[l]",
+        "values": [],
+        "guide": "What exclusive stop includes index r?",
+        "hint": "Move the right boundary one step forward.",
+        "why": "P[r + 1] includes the value at index r."
+      },
+      {
+        "id": "arrays.prefix.cost",
+        "prompt": "Once P is built, what is the time per range sum?",
+        "code": "answer = P[r] - P[l]",
+        "choices": [
+          "O(1)",
+          "O(n)",
+          "O(n²)"
+        ],
+        "answer": "O(1)",
+        "values": [],
+        "guide": "Does the range length change the number of reads?",
+        "hint": "Two lookups and one subtraction.",
+        "why": "Building the table costs O(n) time and space. Each static range sum then takes constant time."
+      }
+    ]
+  },
+  {
+    "id": "arrays.growth",
+    "title": "Compare the work",
+    "intro": "Count what the algorithm must actually produce. Describing each interval by two endpoints is cheaper than copying all of its values.",
+    "tasks": [
+      {
+        "id": "arrays.growth.ranges",
+        "prompt": "What is the growth rate of the number of non-empty intervals?",
+        "code": "n * (n + 1) // 2",
+        "choices": [
+          "O(n)",
+          "O(n²)",
+          "O(2ⁿ)"
+        ],
+        "answer": "O(n²)",
+        "values": [],
+        "guide": "Which power dominates after expanding?",
+        "hint": "The expression contains n squared.",
+        "why": "The interval count grows quadratically."
+      },
+      {
+        "id": "arrays.growth.copy",
+        "prompt": "What is the total work to copy every contiguous slice?",
+        "code": "for l in range(n):\n    for r in range(l+1, n+1):\n        b = a[l:r]",
+        "choices": [
+          "O(n²)",
+          "O(n)",
+          "O(n³)"
+        ],
+        "answer": "O(n³)",
+        "values": [],
+        "guide": "Is slicing constant time?",
+        "hint": "Across all ranges the average copied length grows linearly.",
+        "why": "There are quadratically many ranges and a linear average length. Copying all of them takes cubic time."
+      },
+      {
+        "id": "arrays.growth.double",
+        "prompt": "What happens to the number of masks when you add one position?",
+        "code": "choices = 2 ** n",
+        "choices": [
+          "It doubles",
+          "It increases by one",
+          "It stays the same"
+        ],
+        "answer": "It doubles",
+        "values": [],
+        "guide": "How many options does the extra bit add to each existing mask?",
+        "hint": "Every old choice can include or exclude the new item.",
+        "why": "Multiplying by two gives 2 raised to n + 1."
+      },
+      {
+        "id": "arrays.growth.many",
+        "prompt": "Which approach supports many sum queries on an unchanged list in O(n + q) total time?",
+        "code": "n values, q range queries",
+        "choices": [
+          "Scan every range again",
+          "Build one prefix table",
+          "Enumerate all subsets"
+        ],
+        "answer": "Build one prefix table",
+        "values": [],
+        "guide": "Can you reuse earlier additions?",
+        "hint": "Precompute totals up to every boundary.",
+        "why": "One linear pass builds P. Each of the q queries then uses a single subtraction."
+      }
+    ]
   }
 ]

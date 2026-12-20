@@ -16,10 +16,11 @@ data class Progress(
     val best: Int = 0,
     val dates: Set<String> = emptySet(),
     val boss: Boss = Boss(),
-    val sentinel: Boss = Boss()
+    val sentinel: Boss = Boss(),
+    val warden: Boss = Boss()
 ) {
     val step get() = positions[current] ?: 0
-    val xp get() = completed.size * 45 + 250 * listOf(boss,sentinel).count { it.cleared }
+    val xp get() = completed.size * 45 + 250 * listOf(boss,sentinel,warden).count { it.cleared }
 
     fun answer(id:String, correct:Boolean, count:Int):Progress {
         val index = positions[id] ?: 0
